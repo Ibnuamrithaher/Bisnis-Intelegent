@@ -132,6 +132,16 @@ details summary{cursor:pointer;font-weight:600}
 footer{text-align:center;color:var(--mut);font-size:.82rem;padding:24px 0 40px}
 .themebtn{position:fixed;right:14px;bottom:14px;z-index:30;border-radius:99px;box-shadow:var(--shadow)}
 @media print{nav.tabs,.themebtn,.btn{display:none}.pane{display:block!important}}
+
+/* panduan bergambar (screenshot langkah praktikum) */
+figure.shot{margin:12px 0 18px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+figure.shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+figure.shot.sm{max-width:560px}
+figure.shot figcaption{font-size:.86em;color:var(--mut);padding:8px 12px;border-top:1px solid var(--line);background:var(--soft)}
+figure.shot.zoom{position:fixed;inset:2vh 2vw;z-index:99;max-width:none;overflow:auto;box-shadow:0 10px 60px rgba(0,0,0,.5)}
+figure.shot.zoom img{cursor:zoom-out}
+.guide ol.sub{margin:6px 0 4px;padding-left:22px}.guide ol.sub li{margin:4px 0}
+.guide .tip{border-left:4px solid var(--warn);background:var(--soft);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;font-size:.92em}
 </style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"><style>/* Tema "high-end visual design" (Soft Structuralism + Editorial), hanya untuk halaman ber-class .hv.
    Prinsip skill: double-bezel, pill nav melayang, eyebrow tag, ruang lega, gerak cubic-bezier, tanpa border abu 1px kasar. */
 .hv{
@@ -1120,11 +1130,12 @@ BI.quiz('#quiz', [
 
 </script>
 <script>/* Scroll reveal dengan IntersectionObserver (bukan listener scroll). Bertahap per induk agar terasa bergelombang. */
+/* threshold 0: kartu yang lebih tinggi dari layar (mis. langkah praktikum bergambar) tetap muncul */
 (function () {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
   var seen = new WeakMap();
   document.querySelectorAll('.hv main .card, .hv main h2, .hv main .callout, .hv main .step, .hv main details').forEach(function (el) {
     if (el.closest('.card') && el.closest('.card') !== el) return; // elemen di dalam kartu ikut kartunya

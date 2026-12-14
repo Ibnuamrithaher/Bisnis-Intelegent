@@ -40,9 +40,6 @@
  <div class="callout ok"><b class="t">Output</b>Dashboard minggu 7/8 ditambah: ≥3 slicer (sinkron), pengaturan Edit interactions, 1 hierarki drill-down, 1 halaman drill-through, 2 tombol navigasi, 2 bookmark.</div>
  <div class="card"><h3>Dataset</h3><div class="row" id="dl"></div></div>
  <div class="card"><h3>Langkah kerja</h3><div id="steps"></div></div>
- <div class="card"><h3>Uji UX bersama teman (5 tugas)</h3><p class="small muted">Minta teman menyelesaikan tiap tugas tanpa bantuan. Tekan Mulai saat ia mulai dan Selesai saat ia menemukan jawabannya.</p><div id="ux"></div><div id="ux-out" class="callout"></div></div>
- <div class="card"><h3>Checklist</h3><div id="chk"></div></div>
- <div class="callout"><b class="t">Padanan Tableau</b>Filter actions, Highlight actions, Go to Sheet actions (Dashboard → Actions); Hierarchy untuk drill; Parameter + tombol navigasi.</div>
 </section>
 
 <section class="pane" id="kuis"><h2>Kuis Pertemuan 9</h2><div id="quiz"></div></section>
@@ -125,20 +122,92 @@ $('#dt-back').onclick = () => { $('#dt-main').style.display = ''; $('#dt-detail'
 /* Praktik */
 const dl = $('#dl');
 [['penjualan_fakta.csv', star.fakta], ['dim_produk.csv', star.dimProduk], ['dim_wilayah.csv', star.dimWilayah], ['dim_pelanggan.csv', star.dimPelanggan], ['dim_tanggal.csv', star.dimTanggal]].forEach(([n, r]) => dl.append(h('button', { class: 'btn pri', onclick: () => BI.download(n, r) }, '' + n)));
+/* Langkah kerja bergambar: screenshot diambil langsung dari Power BI Desktop saat mengerjakan praktikum ini */
+let figN = 0; // nomor gambar otomatis berurutan
+const fig = (n, img, cap, sm) => `<figure class="shot${sm ? ' sm' : ''}">${img}<figcaption><b>Gambar ${++figN}.</b> ${cap}</figcaption></figure>`;
+const tip = t => `<div class="tip"><b>Perhatikan:</b> ${t}</div>`;
+document.addEventListener('click', e => { const f = e.target.closest('figure.shot'); if (f) f.classList.toggle('zoom'); });
+$('#steps').classList.add('guide');
 BI.steps('#steps', [
-  { t: 'Siapkan', tm: '5\'', b: 'Buka dashboard sebelumnya. Duplikat halaman sebagai cadangan (klik kanan tab halaman → Duplicate page).' },
-  { t: 'Slicer & sinkronisasi', tm: '20\'', b: 'Tambah slicer Tahun (Between/Tile), Wilayah (Dropdown), Kategori (Tile). <b>View → Sync slicers</b> agar berlaku di semua halaman.' },
-  { t: 'Edit interactions', tm: '20\'', b: 'Pilih visual bar → <b>Format → Edit interactions</b>; atur ikon Filter / Highlight / None pada tiap visual lain. Jelaskan pilihan Anda.' },
-  { t: 'Hierarki drill-down', tm: '20\'', b: 'Di Dim_Tanggal buat hierarki Tahun › Kuartal › Bulan. Letakkan di sumbu line/bar; gunakan panah drill (↓, ⇊, ↑).' },
-  { t: 'Drill-through & tombol', tm: '20\'', b: 'Halaman baru "Detail Produk": tambahkan field Produk ke <i>Drill through</i>. Tambah tombol Back dan tombol navigasi (Insert → Buttons → Page navigator).' },
-  { t: 'Bookmark', tm: '5\'', b: 'View → Bookmarks: simpan 2 tampilan (mis. "Elektronik 2024") dan hubungkan ke tombol.' },
-  { t: 'Uji UX', tm: '10\'', b: 'Gunakan alat uji di bawah dengan seorang teman.' }
+  { t: 'Siapkan: buka dashboard P07 dan buat cadangan (5\')', b: `
+<p>Praktikum ini melanjutkan file <code>P07_SalesDashboard.pbix</code> dari Pertemuan 7 (dataset sama). Buka file tersebut, lalu <b>File → Save as</b> dengan nama <code>P09_DashboardInteraktif.pbix</code> agar file P07 tetap utuh.</p>
+<ol class="sub"><li>Klik kanan tab halaman di bawah kanvas, pilih <b>Duplicate</b>.</li></ol>
+${fig(1, '<img src="img/p09/h01.jpg" alt="Duplicate page">', 'Klik kanan tab halaman → Duplicate. Salinan halaman menjadi cadangan sebelum dashboard diubah.', true)}
+<ol class="sub" start="2"><li>Klik dua kali nama tab untuk mengganti nama: halaman utama menjadi <b>Ringkasan</b>, salinannya <b>Cadangan P07</b>.</li></ol>
+${fig(2, '<img src="img/p09/h02.jpg" alt="Nama halaman">', 'Tab halaman setelah diganti namanya.', true)}` },
+
+  { t: 'Slicer: Wilayah (Dropdown) dan Kategori (Tile) (20\')', b: `
+<p>Slicer Tahun sudah ada dari P07 (gaya <i>Between</i>). Tambahkan dua slicer lagi sehingga total ada 3.</p>
+<ol class="sub"><li>Klik area kosong kanvas, pilih ikon <b>Slicer</b>, lalu seret <b>dim_wilayah[Wilayah]</b> ke <b>Field</b>.</li>
+<li>Buka <b>Format visual → Visual → Slicer settings → Options → Style</b> dan pilih <b>Dropdown</b>.</li></ol>
+${fig(3, '<img src="img/p09/h03.jpg" alt="Style slicer">', 'Slicer Wilayah awalnya berupa daftar (Vertical list). Pilihan Dropdown menghemat ruang.')}
+<ol class="sub" start="3"><li>Agar posisinya rapi, buka <b>Format visual → General → Properties</b>: Height 75, Width 300, Horizontal 640, Vertical 5.</li></ol>
+${fig(4, '<img src="img/p09/h04.jpg" alt="Properties slicer">', 'Ukuran dan posisi diisi angka. Slicer Wilayah kini berada di baris atas, di samping judul.')}
+<ol class="sub" start="4"><li>Ulangi untuk <b>dim_produk[Kategori]</b> dengan Style <b>Tile</b> (Height 75, Width 560, Horizontal 955, Vertical 5). Jika judul dashboard tertimpa, kecilkan lebar text box judul menjadi 600.</li></ol>
+<ol class="sub" start="5"><li>Ubah juga slicer <b>Tahun</b> dari P07. Gaya <i>Between</i> (penggeser) sulit diklik karena hanya ada dua tahun dan kotaknya sempit. Pilih slicer Tahun, lalu ganti <b>Style</b> menjadi <b>Tile</b>.</li></ol>
+${fig(5, '<img src="img/p09/h27.jpg" alt="Style Tile untuk Tahun">', 'Slicer Tahun bergaya Between. Ganti Style menjadi Tile.', true)}
+<ol class="sub" start="6"><li>Masih di <b>Slicer settings</b>, buka <b>Selection</b> dan aktifkan <b>Single select</b> agar satu klik langsung berpindah tahun. Klik tile <b>2024</b>.</li></ol>
+${fig(5, '<img src="img/p09/h28.jpg" alt="Single select">', 'Tahun kini berupa dua tombol 2023 dan 2024. Single select memastikan hanya satu tahun aktif.', true)}
+${fig(5, '<img src="img/p09/h05.jpg" alt="Tiga slicer">', 'Tiga slicer di baris atas: Wilayah (Dropdown), Kategori (Tile), dan Tahun (Tile, 2024 terpilih).')}
+<ol class="sub" start="7"><li>Uji: klik <b>Elektronik</b>. Semua KPI dan grafik langsung tersaring. Klik lagi untuk membatalkan.</li></ol>
+${fig(6, '<img src="img/p09/h06.jpg" alt="Uji slicer Elektronik">', 'Kategori Elektronik: Revenue 524M, Top 5 menyisakan 4 produk elektronik.')}
+${tip('Pencapaian turun menjadi 81% karena revenue <i>satu kategori</i> dibandingkan dengan target <i>seluruh perusahaan</i>. Target di dataset ini tidak dirinci per kategori/wilayah, jadi KPI Pencapaian hanya bermakna tanpa filter kategori atau wilayah.')}` },
+
+  { t: 'Edit interactions: atur efek klik antar-visual (20\')', b: `
+<ol class="sub"><li>Klik visual <b>Revenue per Wilayah</b>, lalu buka tab <b>Format → Edit interactions</b>. Ikon kecil muncul di pojok kanan atas visual lain: <b>Filter</b> (ikon grafik), <b>Highlight</b>, dan <b>None</b> (lingkaran dicoret).</li>
+<li>Pada line chart <b>Revenue vs Target</b>, klik ikon <b>None</b>. Biarkan Top 5 produk dan KPI card tetap pada bawaannya.</li></ol>
+${fig(7, '<img src="img/p09/h07.jpg" alt="Edit interactions">', 'Mode Edit interactions. Kotak tengah: ikon pada line chart (None dipilih). Kotak kanan bawah: ikon pada Top 5 produk.')}
+<p>Alasannya: target hanya tersedia per bulan secara nasional. Jika tren ikut tersaring wilayah, garis revenue satu wilayah akan dibandingkan dengan target nasional sehingga menyesatkan. Klik lagi <b>Edit interactions</b> untuk keluar dari mode ini.</p>
+<ol class="sub" start="3"><li>Uji: klik batang <b>Jawa</b>.</li></ol>
+${fig(8, '<img src="img/p09/h08.jpg" alt="Klik Jawa">', 'Setelah klik Jawa: KPI tersaring (Revenue 305M), Top 5 menyorot porsi Jawa (biru tua), dan tren tetap menampilkan total nasional.')}` },
+
+  { t: 'Hierarki drill-down Tahun › Kuartal › Bulan (15\')', b: `
+<ol class="sub"><li>Urutkan dahulu <b>dim_tanggal[Bulan]</b>: pilih kolom Bulan di panel Data, lalu <b>Column tools → Sort by column → BulanNo</b> (sama seperti P07).</li>
+<li>Klik kanan <b>Tahun</b> di dim_tanggal, lalu pilih <b>Create hierarchy</b>.</li></ol>
+${fig(9, '<img src="img/p09/h09.jpg" alt="Create hierarchy">', 'Klik kanan kolom Tahun → Create hierarchy. Muncul field baru bernama Tahun Hierarchy.', true)}
+<ol class="sub" start="3"><li>Klik kanan <b>Kuartal</b> → <b>Add to hierarchy → Tahun Hierarchy</b>. Ulangi untuk <b>Bulan</b>.</li></ol>
+${fig(10, '<img src="img/p09/h10.jpg" alt="Add to hierarchy">', 'Menambahkan Kuartal ke hierarki yang sudah ada.', true)}
+${fig(11, '<img src="img/p09/h11.jpg" alt="Isi hierarki">', 'Urutan level: Tahun → Kuartal → Bulan.', true)}
+<ol class="sub" start="4"><li>Tambahkan halaman baru (tombol <b>+</b>) bernama <b>Tren Periode</b>. Buat <b>Clustered column chart</b>: seret <b>Tahun Hierarchy</b> ke X-axis dan <b>Revenue</b> ke Y-axis.</li></ol>
+${fig(12, '<img src="img/p09/h12.jpg" alt="Column chart hierarki">', 'Ketiga level hierarki masuk ke X-axis. Panah drill (kotak bawah) muncul di bawah visual.')}
+<ol class="sub" start="5"><li>Klik panah <b>↓</b> (Drill down) sampai aktif, lalu klik batang <b>2024</b>.</li></ol>
+${fig(13, '<img src="img/p09/h13.jpg" alt="Drill ke kuartal">', 'Masuk ke level Kuartal 2024. Q4 paling tinggi.', true)}
+<ol class="sub" start="6"><li>Klik batang <b>Q4</b> untuk turun ke level bulan. Gunakan panah <b>↑</b> untuk naik kembali ke level sebelumnya.</li></ol>
+${fig(14, '<img src="img/p09/h14.jpg" alt="Drill ke bulan">', 'Level Bulan pada Q4 2024: Desember menjadi puncak, November terlemah.', true)}
+<p>Panah <b>⇊</b> menampilkan level berikutnya untuk <i>semua</i> batang sekaligus. Beri judul yang menjelaskan cara pakai, misalnya <i>"aktifkan panah bawah lalu klik batang untuk drill-down"</i>.</p>` },
+
+  { t: 'Drill-through ke halaman Detail Produk (20\')', b: `
+<ol class="sub"><li>Tambahkan halaman baru bernama <b>Detail Produk</b>. Tanpa memilih visual apa pun, seret <b>dim_produk[Produk]</b> ke kotak <b>Drill through → Add drill-through fields here</b>. Tombol <b>Back</b> (panah kiri) otomatis muncul di pojok kiri atas.</li></ol>
+${fig(15, '<img src="img/p09/h15.jpg" alt="Drill-through field">', 'Field Produk menjadi filter drill-through, dan tombol Back ditambahkan otomatis.')}
+<ol class="sub" start="2"><li>Isi halaman: <b>Table</b> (OrderID, Tanggal, Channel, Qty, Revenue, Wilayah, Produk), dua <b>Card</b> (Revenue dan Qty), serta text box judul <i>Detail Transaksi per Produk</i>.</li></ol>
+${fig(16, '<img src="img/p09/h16.jpg" alt="Halaman detail">', 'Halaman Detail Produk sebelum dipakai: masih menampilkan semua transaksi.')}
+<ol class="sub" start="3"><li>Uji di halaman <b>Ringkasan</b>: klik kanan batang <b>Smartphone X1</b> pada Top 5 produk, lalu pilih <b>Drill through → Detail Produk</b>.</li></ol>
+${fig(17, '<img src="img/p09/h17.jpg" alt="Menu drill through">', 'Menu Drill through muncul pada setiap visual yang memuat field Produk.', true)}
+${fig(18, '<img src="img/p09/h18.jpg" alt="Hasil drill-through">', 'Hasil: hanya transaksi Smartphone X1 tahun 2024 (Revenue 333M, Qty 112). Filter Tahun ikut terbawa karena opsi Keep all filters aktif.')}
+${tip('di Power BI Desktop, tombol (Back, navigator, bookmark) dijalankan dengan <b>Ctrl + klik</b>. Klik biasa hanya memilih tombol untuk diedit. Setelah dipublikasikan, cukup klik biasa.')}` },
+
+  { t: 'Tombol navigasi dan Sync slicers (10\')', b: `
+<ol class="sub"><li>Sembunyikan halaman yang tidak perlu dibuka langsung: klik kanan tab <b>Cadangan P07</b> dan <b>Detail Produk</b> → <b>Hide</b>.</li>
+<li>Di halaman Ringkasan: <b>Insert → Buttons → Navigator → Page navigator</b>.</li></ol>
+${fig(19, '<img src="img/p09/h19.jpg" alt="Page navigator">', 'Menu Navigator berisi Page navigator dan Bookmark navigator.', true)}
+<ol class="sub" start="3"><li>Navigator otomatis berisi tombol untuk setiap halaman. Pada <b>Format navigator → Visual → Pages</b>, matikan <b>Show hidden pages</b> agar hanya tersisa Ringkasan dan Tren Periode. Pindahkan navigator ke kiri bawah (Properties: H 60, W 500, Horizontal 12, Vertical 1005).</li></ol>
+${fig(20, '<img src="img/p09/h20.jpg" alt="Show hidden pages off">', 'Show hidden pages = Off, sehingga halaman tersembunyi tidak menjadi tombol.')}
+<ol class="sub" start="4"><li>Ulangi pembuatan Page navigator di halaman <b>Tren Periode</b> agar pengguna bisa kembali.</li></ol>
+${fig(21, '<img src="img/p09/h21.jpg" alt="Navigator di Tren Periode">', 'Tombol halaman yang sedang aktif berwarna biru.')}
+<ol class="sub" start="5"><li>Buka <b>View → Sync slicers</b>. Pilih slicer <b>Wilayah</b>, lalu centang kolom sinkron (ikon panah melingkar) untuk <b>Ringkasan</b> dan <b>Tren Periode</b>. Lakukan hal yang sama untuk slicer <b>Kategori</b>.</li></ol>
+${fig(22, '<img src="img/p09/h22.jpg" alt="Sync slicers">', 'Kolom kiri = sinkronkan pilihan, kolom kanan (ikon mata) = tampilkan slicer di halaman itu.')}
+<p>Slicer Tahun sengaja <b>tidak</b> disinkronkan agar halaman Tren Periode tetap bisa membandingkan 2023 dan 2024. Karena slicer ikut tampil di Tren Periode, geser grafik di halaman itu ke bawah (Vertical 100) agar tidak tertimpa.</p>
+${fig(23, '<img src="img/p09/h23.jpg" alt="Uji sinkronisasi">', 'Uji: memilih Fashion di Tren Periode. Saat kembali ke Ringkasan, Fashion tetap terpilih.')}` },
+
+  { t: 'Bookmark dan tombol bookmark (10\')', b: `
+<ol class="sub"><li>Di halaman Ringkasan, klik Kategori <b>Elektronik</b>. Buka <b>View → Bookmarks</b>, klik <b>Add</b>, lalu klik dua kali nama "Bookmark 1" dan ganti menjadi <b>Elektronik 2024</b>.</li></ol>
+${fig(24, '<img src="img/p09/h24.jpg" alt="Tambah bookmark">', 'Bookmark menyimpan kondisi tampilan saat itu, termasuk pilihan slicer Elektronik.')}
+<ol class="sub" start="2"><li>Klik Elektronik lagi untuk membatalkan pilihan, lalu <b>Add</b> bookmark kedua bernama <b>Semua Kategori</b>.</li>
+<li><b>Insert → Buttons → Navigator → Bookmark navigator</b>. Letakkan di samping navigator halaman (Horizontal 540, Vertical 1005). Jika tombol tertutup text box insight, kecilkan tinggi text box tersebut.</li>
+<li>Uji dengan <b>Ctrl + klik</b> tombol <b>Elektronik 2024</b>.</li></ol>
+${fig(25, '<img src="img/p09/h25.jpg" alt="Uji bookmark">', 'Satu klik tombol bookmark langsung menerapkan filter Elektronik. Tombol Semua Kategori mengembalikan tampilan awal.')}
+${fig(26, '<img src="img/p09/h26.jpg" alt="Dashboard akhir P09">', 'Dashboard akhir: 3 slicer, interaksi yang diatur, tombol navigasi halaman, tombol bookmark, dan format Rupiah (Rp jt) dari Pertemuan 7. Simpan dengan Ctrl+S.')}` }
 ]);
-const tasks = ['Temukan revenue Kuartal 4 tahun 2024', 'Lihat hanya data wilayah Jawa', 'Temukan produk terlaris di kategori Fashion', 'Buka detail transaksi suatu produk', 'Kembalikan dashboard ke tampilan awal'];
-const times = [];
-tasks.forEach((t, i) => { let t0 = 0; const out = h('span', { class: 'chip' }, '—'); $('#ux').append(h('div', { class: 'row', style: 'border-bottom:1px dashed var(--line);padding:6px 0' }, h('span', { style: 'flex:1;min-width:200px' }, `${i + 1}. ${t}`), h('button', { class: 'btn sm', onclick() { t0 = performance.now(); out.textContent = '⏱ berjalan…'; } }, 'Mulai'), h('button', { class: 'btn sm pri', onclick() { if (!t0) return; times[i] = (performance.now() - t0) / 1000; out.textContent = times[i].toFixed(1) + ' dtk'; const v = times.filter(x => x != null); $('#ux-out').innerHTML = `<b class="t">Rata-rata ${BI.avg(v).toFixed(1)} dtk</b>${BI.avg(v) > 20 ? 'Terlalu lama: sederhanakan navigasi atau beri petunjuk.' : 'Cukup intuitif. Catat tugas yang paling lama untuk diperbaiki.'}`; } }, 'Selesai'), out)); });
-$('#ux-out').textContent = 'Hasil akan tampil di sini.';
-BI.checklist('#chk', ['3 slicer & sinkron antar halaman', 'Edit interactions diatur & dijelaskan', 'Hierarki drill-down berfungsi', 'Halaman drill-through + tombol Back', '2 bookmark & tombol navigasi', 'Uji UX dengan 5 tugas'], 'p9');
 
 BI.quiz('#quiz', [
   { q: 'Mode "Highlight" pada klik batang kategori…', o: ['Menghapus visual lain', 'Menyorot bagian terkait dan mempertahankan total sebagai konteks', 'Menyembunyikan data', 'Menutup laporan'], a: 1, e: 'Highlight menjaga konteks keseluruhan.' },

@@ -25,7 +25,9 @@ const COURSE = 'Bisnis Intelegent · Bisnis Digital';
 
 meta.forEach(m => {
   const fp = path.join(__dirname, 'src/content', `p${pad(m.n)}.html`);
-  const frag = fs.existsSync(fp) ? fs.readFileSync(fp, 'utf8') : `<section class="pane" id="teori"><p>Konten belum dibuat.</p></section><section class="pane" id="praktik"></section><section class="pane" id="kuis"></section>`;
+  const raw = fs.existsSync(fp) ? fs.readFileSync(fp, 'utf8') : `<section class="pane" id="teori"><p>Konten belum dibuat.</p></section><section class="pane" id="praktik"></section><section class="pane" id="kuis"></section>`;
+  // gambar src="img/..." disematkan sebagai base64 agar tiap file HTML tetap mandiri
+  const frag = raw.replace(/src="(img\/[^"]+\.(jpe?g|png))"/g, (_, p, ext) => `src="data:image/${ext === 'png' ? 'png' : 'jpeg'};base64,${fs.readFileSync(path.join(__dirname, 'src', p)).toString('base64')}"`);
   const P = PREMIUM.has(m.n);
   const html = `<!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

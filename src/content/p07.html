@@ -38,9 +38,6 @@
  <div class="card"><h3>Dataset</h3><div class="row" id="dl"></div></div>
  <div class="card"><h3>Langkah kerja</h3><div id="steps"></div></div>
  <div class="card"><h3>Wireframe yang disarankan</h3><div id="wire" class="chart"></div></div>
- <div class="card"><h3>Penilaian mandiri (rubrik)</h3><div id="rb"></div><div id="rb-out" class="score"></div></div>
- <div class="card"><h3>Persiapan UTS (Minggu 8)</h3><p class="small">UTS = praktik mandiri: relasi data, measure, dan visualisasi dasar dari studi kasus baru. Pastikan Anda bisa:</p><div id="chk"></div></div>
- <div class="callout"><b class="t">Padanan Tableau</b>KPI Card: Worksheet teks besar + Show Me; target: Reference Line; layout: Dashboard → Layout containers (Horizontal/Vertical).</div>
 </section>
 
 <section class="pane" id="kuis"><h2>Kuis Pertemuan 7</h2><div id="quiz"></div></section>
@@ -115,25 +112,144 @@ dash();
 const mt = BI.MON.map((m, i) => ({ BulanNo: i + 1, Bulan: m, Target2023: Math.round(sum(E.filter(r => r.Bln === i && r.Tahun === '2023').map(r => r.Pendapatan)) * 1.0), Target2024: Math.round(sum(E.filter(r => r.Bln === i).map(r => r.Pendapatan)) / 2 * 1.05 * 1.1) }));
 const dl = $('#dl');
 [['penjualan_fakta.csv', star.fakta], ['dim_produk.csv', star.dimProduk], ['dim_wilayah.csv', star.dimWilayah], ['dim_tanggal.csv', star.dimTanggal], ['target_bulanan.csv', mt]].forEach(([n, r]) => dl.append(h('button', { class: 'btn pri', onclick: () => BI.download(n, r) }, '' + n)));
+/* Langkah kerja bergambar: screenshot diambil langsung dari Power BI Desktop saat mengerjakan praktikum ini */
+let figN = 0; // nomor gambar otomatis berurutan
+const fig = (n, img, cap, sm) => `<figure class="shot${sm ? ' sm' : ''}">${img}<figcaption><b>Gambar ${++figN}.</b> ${cap}</figcaption></figure>`;
+const tip = t => `<div class="tip"><b>Perhatikan:</b> ${t}</div>`;
+document.addEventListener('click', e => { const f = e.target.closest('figure.shot'); if (f) f.classList.toggle('zoom'); });
+$('#steps').classList.add('guide');
 BI.steps('#steps', [
-  { t: 'Siapkan model', tm: '5\'', b: 'Muat tabel + relasi bintang (Pertemuan 4). Muat <code>target_bulanan.csv</code> dan hubungkan lewat BulanNo (atau gabungkan ke Dim_Tanggal).' },
-  { t: 'KPI Card', tm: '15\'', b: 'Measure: <code>Revenue = SUM(Fakta[Pendapatan])</code>, <code>Target = SUM(Target[Target2024])</code>, <code>Pencapaian = DIVIDE([Revenue],[Target])</code>, <code>Growth YoY</code> (ringkas, detail Pertemuan 13). Pakai visual Card/KPI.' },
-  { t: 'Tren bulanan', tm: '20\'', b: 'Line chart: Axis = Bulan (urut BulanNo), Values = Revenue + Target (garis putus-putus di Format → Lines). Tambah anotasi puncak.' },
-  { t: 'Breakdown', tm: '20\'', b: 'Bar wilayah (urut menurun), Top 5 produk (filter Top N), donut kategori opsional.' },
-  { t: 'Layout & format', tm: '20\'', b: 'Susun sesuai wireframe; tema satu warna aksen; hapus gridline berlebih; judul berupa insight.' },
-  { t: 'Insight & rekomendasi', tm: '15\'', b: 'Tulis di text box: 3 insight dan 1 rekomendasi (format: temuan → penyebab → aksi).' },
-  { t: 'Persiapan UTS', tm: '5\'', b: 'Cek daftar kemampuan UTS di bawah.' }
+  { t: 'Siapkan model: impor 5 CSV, perbaiki header, buat relasi (10\')', b: `
+<p>Unduh kelima CSV dari tombol <b>Dataset</b> di atas dan simpan dalam satu folder. Buka Power BI Desktop, pilih <b>Blank report</b>.</p>
+<ol class="sub"><li>Di tab <b>Home</b>, klik panah di bawah <b>Get data</b>, lalu pilih <b>Text/CSV</b>.</li></ol>
+${fig(1, '<img src="img/p07/f01.jpg" alt="Menu Get data">', 'Home → Get data → Text/CSV. Menu ini dipakai untuk mengimpor setiap file CSV.', true)}
+<ol class="sub" start="2"><li>Pilih <code>penjualan_fakta.csv</code>, lalu klik <b>Open</b>.</li></ol>
+${fig(2, '<img src="img/p07/f02.jpg" alt="Memilih file CSV">', 'Pilih file tabel fakta terlebih dahulu.')}
+<ol class="sub" start="3"><li>Jendela pratinjau muncul. Pastikan <b>Delimiter = Comma</b> dan nama kolom (OrderID, Tanggal, ... Pendapatan) terbaca di baris judul. Klik <b>Load</b>.</li></ol>
+${fig(3, '<img src="img/p07/f03.jpg" alt="Pratinjau CSV">', 'Pratinjau yang benar: baris pertama sudah menjadi judul kolom. Klik Load.')}
+<p>Ulangi langkah 1–3 untuk <code>dim_produk.csv</code>, <code>dim_wilayah.csv</code>, <code>dim_tanggal.csv</code>, dan <code>target_bulanan.csv</code>.</p>
+${tip('saat memuat <code>dim_wilayah.csv</code>, kolomnya bernama <b>Column1, Column2, Column3</b> dan nama kolom asli turun menjadi baris data (Gambar 4). Ini terjadi karena semua kolomnya teks, sehingga Power BI tidak bisa membedakan baris judul dari isi.')}
+${fig(4, '<img src="img/p07/f04.jpg" alt="Header tidak terbaca">', 'Masalah header: WilayahID, Wilayah, Zona terbaca sebagai baris data, bukan judul kolom.')}
+<ol class="sub" start="4"><li>Perbaiki: <b>Home → Transform data</b> (Power Query Editor terbuka). Pilih query <b>dim_wilayah</b> di kiri, klik <b>Use First Row as Headers</b>, lalu <b>Close &amp; Apply</b>.</li></ol>
+${fig(5, '<img src="img/p07/f05.jpg" alt="Use First Row as Headers">', 'Setelah Use First Row as Headers, judul kolom menjadi WilayahID, Wilayah, Zona dan tersisa 5 baris data.')}
+<ol class="sub" start="5"><li>Buka <b>Model view</b> (ikon ketiga di kiri), lalu klik <b>Manage relationships</b>. Power BI biasanya sudah mendeteksi 3 relasi otomatis, tetapi relasi <b>penjualan_fakta[Tanggal] → dim_tanggal[Tanggal]</b> belum ada. Klik <b>New relationship</b>.</li></ol>
+${fig(6, '<img src="img/p07/f06.jpg" alt="Manage relationships">', 'Tiga relasi hasil deteksi otomatis. Relasi tanggal harus dibuat manual.', true)}
+<ol class="sub" start="6"><li>Isi: <b>From table</b> = penjualan_fakta, lalu klik judul kolom <b>Tanggal</b> (geser tabel pratinjau ke kanan). <b>To table</b> = dim_tanggal, klik kolom <b>Tanggal</b>. Pastikan <b>Many to one (*:1)</b> dan <b>Single</b>, lalu <b>Save</b>.</li></ol>
+${fig(7, '<img src="img/p07/f07.jpg" alt="New relationship">', 'Kolom yang dipilih ditandai bingkai hijau. Banyak transaksi (*) menunjuk ke satu tanggal (1).', true)}
+${fig(8, '<img src="img/p07/f08.jpg" alt="Model star schema">', 'Model akhir: tabel fakta di kiri terhubung ke dim_produk, dim_wilayah, dan dim_tanggal; target_bulanan terhubung ke dim_tanggal lewat BulanNo.')}
+<ol class="sub" start="7"><li>Urutkan nama bulan: buka <b>Table view</b> (ikon kedua), pilih tabel <b>target_bulanan</b>, klik kolom <b>Bulan</b>, lalu <b>Column tools → Sort by column → BulanNo</b>.</li></ol>
+${fig(9, '<img src="img/p07/f09.jpg" alt="Sort by column">', 'Sort by column membuat Bulan berurutan Jan→Des. Tanpa langkah ini, grafik mengurutkan bulan menurut abjad (Agu, Apr, Des, ...).')}` },
+
+  { t: 'KPI Card: buat measure, card, dan slicer tahun (15\')', b: `
+<ol class="sub"><li>Kembali ke <b>Report view</b>. Di panel <b>Data</b>, klik nama tabel <b>penjualan_fakta</b>, lalu <b>Table tools → New measure</b>. Hapus teks <code>Measure =</code>, ketik rumus di formula bar, lalu tekan <b>Enter</b>.</li></ol>
+${fig(10, '<img src="img/p07/f10.jpg" alt="Formula bar measure">', 'Measure pertama diketik di formula bar. Tombol New measure ada di tab Measure tools atau Table tools.')}
+<p>Buat 6 measure berikut, satu per satu (New measure → ketik → Enter):</p>
+<pre><code>Revenue    = SUM(penjualan_fakta[Pendapatan])
+Target     = SUM(target_bulanan[Target2024])
+Pencapaian = DIVIDE([Revenue], [Target])
+Revenue LY = CALCULATE([Revenue], SAMEPERIODLASTYEAR(dim_tanggal[Tanggal]))
+Growth YoY = DIVIDE([Revenue] - [Revenue LY], [Revenue LY])
+Margin %   = DIVIDE([Revenue] - SUMX(penjualan_fakta, penjualan_fakta[Qty] * penjualan_fakta[HPP]), [Revenue])</code></pre>
+<ol class="sub" start="2"><li>Atur format: klik measure di panel Data, lalu pada <b>Measure tools</b> klik tombol <b>%</b> untuk Pencapaian, Growth YoY, dan Margin %. Untuk Revenue, Target, dan Revenue LY, klik tombol <b>koma</b> (pemisah ribuan).</li></ol>
+${fig(11, '<img src="img/p07/f11.jpg" alt="Format measure">', 'Format Percentage untuk Pencapaian. Measure ditandai ikon kalkulator di panel Data (kotak merah kanan).')}
+${tip('secara bawaan Power BI menyingkat uang dengan satuan Inggris (<b>720M</b> = 720 million) dan memakai titik desimal (111.85%). Untuk laporan Indonesia, ubah ke Rupiah dengan dua langkah berikut.')}
+<ol class="sub" start="3"><li><b>File → Options and settings → Options → CURRENT FILE → Regional Settings</b>. Pada <b>Default format string locale</b> pilih <b>Indonesian (Indonesia)</b> dan centang <b>Default display units to 'none'</b>, lalu OK. Hasilnya: desimal memakai koma (111,85%) dan singkatan "M" tidak dipakai lagi.</li></ol>
+${fig(0, '<img src="img/p07/f24.jpg" alt="Regional settings Indonesia">', 'Regional Settings untuk file ini: locale Indonesia dan display units = none.')}
+<ol class="sub" start="4"><li>Pilih measure <b>Revenue</b>, klik kotak <b>Format</b> di Measure tools, ketik format kustom berikut lalu Enter. Ulangi untuk <b>Target</b> dan <b>Revenue LY</b>.</li></ol>
+<pre><code>"Rp "#,##0,,.0" jt"</code></pre>
+<p>Arti format: dua koma setelah <code>0</code> membagi nilai dengan 1.000.000 (juta), <code>.0</code> menampilkan satu angka desimal, lalu teks <code>"Rp "</code> dan <code>" jt"</code> ditempelkan di depan dan belakang. Tulis format ini apa adanya (dengan koma), karena Power BI menerjemahkannya sesuai locale Indonesia.</p>
+${fig(0, '<img src="img/p07/f25.jpg" alt="Format Rupiah">', 'Hasil: kartu menjadi Rp 720,1 jt dan sumbu grafik menjadi Rp 100 jt, Rp 80 jt, dan seterusnya.')}
+<p><b>Mengapa tidak memakai tombol mata uang ($)?</b> Di Measure tools ada tombol <b>$ ▾</b>, dan di daftar <i>All currency symbols</i> memang tersedia <b>Rp Indonesian (Indonesia)</b>.</p>
+${fig(0, '<img src="img/p07/f26.jpg" alt="Pilihan Rp Indonesian">', 'Tombol $ → All currency symbols → Rp Indonesian (Indonesia).', true)}
+<p>Namun tombol ini hanya menambahkan simbol "Rp" dan tidak punya satuan "juta". Akibatnya angka tampil penuh dan label sumbu grafik terpotong (bagian A). Format kustom pada langkah 4 meringkasnya menjadi juta (bagian B).</p>
+${fig(0, '<img src="img/p07/f27.jpg" alt="Perbandingan format">', 'Perbandingan pada dashboard yang sama. A: Rp Indonesian dari tombol $. B: format kustom "Rp jt".')}
+<table class="small" style="border-collapse:collapse;margin:8px 0 14px">
+<tr><th style="text-align:left;padding:4px 10px;border-bottom:1px solid var(--line)"></th><th style="text-align:left;padding:4px 10px;border-bottom:1px solid var(--line)">Tombol $ → Rp Indonesian</th><th style="text-align:left;padding:4px 10px;border-bottom:1px solid var(--line)">Format kustom <code>"Rp "#,##0,,.0" jt"</code></th></tr>
+<tr><td style="padding:4px 10px">Kartu Revenue</td><td style="padding:4px 10px">Rp720.089.250</td><td style="padding:4px 10px"><b>Rp 720,1 jt</b></td></tr>
+<tr><td style="padding:4px 10px">Sumbu grafik</td><td style="padding:4px 10px">Rp100.000.000 (sering terpotong)</td><td style="padding:4px 10px"><b>Rp 100 jt</b></td></tr>
+<tr><td style="padding:4px 10px">Cocok untuk</td><td style="padding:4px 10px">Tabel transaksi, ketika angka lengkap perlu terlihat</td><td style="padding:4px 10px">Kartu KPI dan grafik</td></tr>
+</table>
+${tip('jika setting <i>Default display units to none</i> tidak dicentang, tombol Rp Indonesian akan menghasilkan "Rp720M". Huruf M adalah singkatan Inggris (million), jadi tetap tidak sesuai untuk laporan Indonesia.')}
+${tip('jika <code>.0</code> dihapus (misalnya <code>"Rp "#,##0,," jt"</code>), pembagian juta tidak berjalan dan angka tampil penuh. Gambar-gambar berikutnya diambil sebelum format Rupiah diterapkan, sehingga masih tertulis "M".')}
+<ol class="sub" start="5"><li>Klik area kosong kanvas, klik ikon <b>Card</b> di panel Visualizations, lalu seret <b>Revenue</b> ke kotak <b>Value</b>.</li></ol>
+${fig(12, '<img src="img/p07/f12.jpg" alt="Card Revenue">', 'Card Revenue. Angka 1bn masih gabungan 2023 dan 2024 dan akan dibatasi dengan slicer pada langkah 5.')}
+<ol class="sub" start="6"><li>Ulangi untuk <b>Pencapaian</b>, <b>Growth YoY</b>, dan <b>Margin %</b>. Seret tiap card agar keempatnya sejajar di bagian atas.</li></ol>
+${fig(13, '<img src="img/p07/f13.jpg" alt="Empat KPI">', 'Empat KPI sebelum difilter. Growth 182% dan Pencapaian 173% belum masuk akal karena 2023 ikut terhitung.')}
+<ol class="sub" start="7"><li>Klik area kosong, pilih ikon <b>Slicer</b>, lalu seret <b>dim_tanggal[Tahun]</b> ke <b>Field</b>. Pada kotak angka kiri, ketik <b>2024</b> lalu Enter.</li></ol>
+${fig(14, '<img src="img/p07/f14.jpg" alt="Slicer tahun">', 'Setelah slicer = 2024: Revenue 720M, Pencapaian 111,85%, Growth YoY 82,45%, Margin 34,20%.')}
+<p>Slicer wajib karena <code>Target</code> hanya berisi target 2024 dan <code>Revenue LY</code> membutuhkan konteks satu tahun untuk dibandingkan dengan tahun sebelumnya.</p>` },
+
+  { t: 'Tren bulanan: Revenue vs Target (20\')', b: `
+<ol class="sub"><li>Klik area kosong, pilih ikon <b>Line chart</b>. Seret <b>target_bulanan[Bulan]</b> ke <b>X-axis</b>, lalu <b>Revenue</b> dan <b>Target</b> ke <b>Y-axis</b>. Perbesar visual dengan menarik sudut kanan bawahnya.</li></ol>
+${fig(15, '<img src="img/p07/f15.jpg" alt="Line chart">', 'Line chart dengan dua garis: Revenue (biru muda) dan Target (biru tua).')}
+${tip('gunakan <b>Bulan dari target_bulanan</b>, bukan dari dim_tanggal. Relasi target_bulanan → dim_tanggal hanya satu arah, sehingga jika sumbu memakai dim_tanggal[Bulan], garis Target menjadi datar (setiap bulan menampilkan total target setahun).')}
+<ol class="sub" start="2"><li>Buat garis target putus-putus: klik ikon <b>Format visual</b> (kuas) → tab <b>Visual</b> → <b>Lines</b>. Pada <b>Series</b> pilih <b>Target</b>, lalu ubah <b>Line style</b> menjadi <b>Dashed</b>.</li></ol>
+${fig(16, '<img src="img/p07/f16.jpg" alt="Garis putus-putus">', 'Target kini putus-putus, sehingga mata langsung membedakan rencana (target) dari realisasi (revenue).')}
+<ol class="sub" start="3"><li>Ganti judul menjadi insight: <b>Format visual → General → Title → Text</b>, ketik <i>Revenue 2024 memuncak di Desember, di bawah target pada Jun-Jul dan Nov</i>.</li></ol>
+${fig(17, '<img src="img/p07/f17.jpg" alt="Judul insight">', 'Kotak Text pada bagian Title. Judul berupa kalimat temuan lebih informatif daripada "Revenue and Target".')}` },
+
+  { t: 'Breakdown: wilayah dan Top 5 produk (20\')', b: `
+<ol class="sub"><li>Klik area kosong, pilih ikon <b>Clustered bar chart</b>. Seret <b>dim_wilayah[Wilayah]</b> ke <b>Y-axis</b> dan <b>Revenue</b> ke <b>X-axis</b>. Batang otomatis terurut dari terbesar.</li></ol>
+${fig(18, '<img src="img/p07/f18.jpg" alt="Bar wilayah">', 'Revenue per wilayah. Jawa paling besar (± 305M dari 720M = 42%). Ubah judulnya menjadi "Jawa menyumbang 42% revenue 2024".')}
+<ol class="sub" start="2"><li>Buat bar chart kedua: <b>dim_produk[Produk]</b> di Y-axis dan <b>Revenue</b> di X-axis. Grafik menampilkan 16 produk, padahal yang diminta hanya Top 5.</li>
+<li>Buka panel <b>Filters</b> (sisi kanan kanvas). Pada kartu <b>Produk</b>: <b>Filter type → Top N</b>, <b>Show items → Top 5</b>, seret <b>Revenue</b> ke <b>By value</b>, lalu klik <b>Apply filter</b>.</li></ol>
+${fig(19, '<img src="img/p07/f19.jpg" alt="Filter Top N">', 'Pengaturan Top N di panel Filters. Setelah Apply filter, hanya 5 produk dengan revenue tertinggi yang tampil.')}
+<p>Ubah judulnya menjadi <i>Top 5 produk: Smartphone X1 sendiri = 46% revenue</i>.</p>` },
+
+  { t: 'Layout (10\')', b: `
+<p>Susun visual sesuai wireframe di bawah: judul dan slicer di baris atas, 4 KPI sejajar, tren (visual terbesar) di kiri, lalu wilayah dan Top 5 bertumpuk di kanan.</p>
+${fig(20, '<img src="img/p07/f20.jpg" alt="Layout">', 'Hasil penyusunan. Mata membaca KPI di kiri atas terlebih dahulu, lalu tren, lalu rincian.')}
+<ul><li><b>Memindahkan visual:</b> seret area kosong pada visual. <b>Mengubah ukuran:</b> tarik titik sudutnya.</li>
+<li>Untuk posisi yang presisi (terutama text box), gunakan <b>Format → General → Properties → Size / Position</b>.</li>
+<li>Warna, tema, dan header diatur pada langkah 7 setelah semua visual dan text box selesai.</li></ul>` },
+
+  { t: 'Insight & rekomendasi di text box (10\')', b: `
+<ol class="sub"><li>Klik <b>Home → Text box</b>. Klik di dalam kotak, lalu ketik 3 insight dan 1 rekomendasi. Gunakan pola <b>temuan → penyebab → aksi</b>. Tarik tepi kotak agar selebar halaman.</li></ol>
+${fig(21, '<img src="img/p07/f21.jpg" alt="Text box insight">', 'Text box di bagian bawah dashboard. Tombol Text box ada di grup Insert pada tab Home.')}
+<p>Contoh isi (angka dari dataset praktikum ini):</p>
+<div class="callout small"><b>INSIGHT &amp; REKOMENDASI 2024</b><br>1. Revenue 2024 Rp720 jt = 112% dari target dan tumbuh 82% dibanding 2023, dengan margin 34%.<br>2. Juni, Juli, dan November hanya mencapai 77% target, padahal Agustus, Oktober, dan Desember di atas 139%.<br>3. Jawa menyumbang 42% revenue dan Smartphone X1 46% revenue: penjualan bergantung pada satu wilayah dan satu produk.<br><b>REKOMENDASI:</b> Temuan: 3 bulan lemah (Jun, Jul, Nov) → Dugaan penyebab: permintaan turun di luar musim belanja → Aksi: jalankan promo bundling Smartphone X1 + Smartwatch S2 di wilayah luar Jawa pada Juni–Juli dan November.</div>
+<ol class="sub" start="2"><li>Tambahkan text box kedua di kiri atas sebagai judul dashboard (misalnya <i>Dashboard Penjualan 2024 – Direktur Penjualan</i>, ukuran 18, tebal).</li></ol>
+${fig(22, '<img src="img/p07/f22.jpg" alt="Dashboard akhir">', 'Isi dashboard lengkap: judul, slicer tahun, 4 KPI, tren vs target, wilayah, Top 5 produk, serta insight dan rekomendasi. Tampilannya masih memakai tema bawaan.')}` },
+
+  { t: 'Desain visual: tema, header, dan warna bersyarat (10\')', b: `
+<p>Isi dashboard sudah benar, tetapi tampilannya masih bawaan: semua visual biru terang, latar polos, dan tidak ada hierarki visual. Langkah ini memakai fitur desain Power BI agar dashboard tampak profesional dan mengikuti prinsip <b>satu warna aksen</b>.</p>
+${fig(0, '<img src="img/p07/d00.jpg" alt="Sebelum dan sesudah">', 'Perbandingan tampilan sebelum dan sesudah langkah ini.')}
+<p><b>A. Tema laporan</b> (berlaku untuk semua visual sekaligus)</p>
+<ol class="sub"><li>Buka tab <b>Design</b>. Bagian <b>Themes</b> berisi tema siap pakai. Tema bawaan berwarna-warni, jadi kita membuat tema sendiri: klik <b>Customize theme</b>.</li></ol>
+${fig(0, '<img src="img/p07/d01.jpg" alt="Tab Design">', 'Tab Design: galeri tema bawaan dan tombol Customize theme.')}
+<ol class="sub" start="2"><li>Pengaturan tema terbuka di panel kanan. Buka <b>Colors → Color palette</b> dan pilih <b>Storm</b> (palet satu warna biru).</li></ol>
+${fig(0, '<img src="img/p07/d02.jpg" alt="Color palette">', 'Pilihan Color palette. Storm berisi gradasi satu warna, sesuai prinsip satu aksen.', true)}
+<ol class="sub" start="3"><li>Warna Storm terlalu pucat untuk data utama. Buka <b>Data colors → Color 1 → More colors</b>, ketik Hex <code>#1F4E79</code> (navy), lalu Enter. Color 1 dipakai seri pertama, yaitu Revenue dan semua batang. Target memakai Color 2 (biru muda), sehingga tetap terbedakan dari Revenue.</li></ol>
+${fig(0, '<img src="img/p07/d03.jpg" alt="Data color navy">', 'Color 1 diganti navy. Garis Revenue dan batang langsung berubah.')}
+<ol class="sub" start="4"><li>Buka <b>Visual properties</b>. <b>Border</b> sudah aktif dengan <i>Rounded corners</i> 8 px. Aktifkan <b>Shadow</b> agar setiap kartu tampak "terangkat" dari latar.</li></ol>
+${fig(0, '<img src="img/p07/d04.jpg" alt="Border dan shadow">', 'Border bersudut bulat dan Shadow On untuk semua visual.')}
+<ol class="sub" start="5"><li>Buka <b>Page → Canvas background</b>. Ganti Color menjadi <code>#E8EEF6</code> (abu kebiruan) dan Transparency 0%. Latar yang sedikit gelap membuat kartu putih menonjol.</li></ol>
+${fig(0, '<img src="img/p07/d05.jpg" alt="Canvas background">', 'Warna latar halaman diatur melalui tema, sehingga semua halaman ikut berubah.')}
+${tip('beri nama tema di <b>Theme settings → Custom theme name</b>, lalu <b>Design → Download theme</b> untuk menyimpannya sebagai file JSON. File ini dapat diimpor (Import theme) di laporan lain agar tampilannya seragam.')}
+<p><b>B. Header dashboard</b></p>
+<ol class="sub" start="6"><li><b>Insert → Shapes → Rectangle</b>. Persegi panjang otomatis berwarna navy (Color 1 tema). Atur di <b>Format shape → General → Properties</b>: Height 85, Width 1920, Horizontal 0, Vertical 0.</li></ol>
+${fig(0, '<img src="img/p07/d06.jpg" alt="Shapes">', 'Insert → Shapes → Rectangle.', true)}
+<ol class="sub" start="7"><li>Shape menutupi judul. Dengan shape terpilih, klik <b>Format → Send backward → Send to back</b>. Lalu klik judul, blok teksnya, dan ubah warna huruf menjadi <b>putih</b>.</li></ol>
+${fig(0, '<img src="img/p07/d07.jpg" alt="Send to back">', 'Send to back memindahkan shape ke lapisan paling bawah sehingga judul dan slicer tampil di atasnya.', true)}
+<ol class="sub" start="8"><li>Pada slicer Tahun: <b>Slicer settings → Style = Tile</b>, <b>Selection → Single select = On</b>, <b>Slicer header = Off</b>, lalu letakkan di kanan header (Properties: H 56, W 340, Horizontal 1560, Vertical 14). Klik tile <b>2024</b>. Untuk text box insight, aktifkan <b>Effects → Background</b> dan <b>Visual border</b> agar sama dengan kartu lain.</li></ol>
+<p><b>C. Warna bersyarat (conditional formatting) pada KPI Pencapaian</b></p>
+<ol class="sub" start="9"><li>Pilih card <b>Pencapaian</b>, lalu buka <b>Format visual → Callout → Value</b> dan klik tombol <b>fx</b> di sebelah <b>Color</b>.</li>
+<li>Ubah <b>Format style</b> menjadi <b>Rules</b>, dengan dasar field <b>Pencapaian</b>. Isi dua aturan:
+ <ul><li>If value ≥ Min dan &lt; <b>1</b> → merah <code>#C0392B</code> (di bawah target)</li>
+ <li>If value ≥ <b>1</b> dan &lt; <b>100</b> → hijau <code>#1E8449</code> (target tercapai)</li></ul>Klik <b>OK</b>. Angka 1 berarti 100%, karena Pencapaian disimpan sebagai rasio.</li></ol>
+${fig(0, '<img src="img/p07/d08.jpg" alt="Conditional formatting rules">', 'Dua aturan warna. Saat filter diubah (misalnya kategori Fashion), warna KPI ikut berubah otomatis.')}
+${fig(0, '<img src="img/p07/d09.jpg" alt="Dashboard akhir berdesain">', 'Dashboard akhir: header navy dengan slicer tahun, kartu putih bershadow, satu warna aksen navy, dan Pencapaian berwarna hijau karena target tercapai.')}
+<p>Prinsip yang diterapkan: (1) satu warna aksen, sehingga mata tidak terpecah; (2) kontras latar–kartu untuk memisahkan kelompok informasi; (3) warna merah/hijau hanya dipakai untuk <b>makna</b> (tercapai/tidak), bukan dekorasi.</p>` },
+
+  { t: 'Simpan file (5\')', b: `
+<ol class="sub"><li>Tekan <b>Ctrl+S</b>, isi nama <code>P07_SalesDashboard</code>, lalu klik <b>Save</b>. Untuk memilih folder lain, klik <b>More options… → Browse this device</b>.</li></ol>
+${fig(23, '<img src="img/p07/f23.jpg" alt="Simpan file">', 'Dialog Save this file. Ekstensi .pbix ditambahkan otomatis.', true)}` }
 ]);
 (function () {
   const svg = BI.S('svg', { viewBox: '0 0 400 260' });
   [[10, 10, 380, 45, 'Judul dashboard + filter tahun/kategori'], [10, 65, 90, 60, 'KPI 1'], [105, 65, 90, 60, 'KPI 2'], [200, 65, 90, 60, 'KPI 3'], [295, 65, 95, 60, 'KPI 4'], [10, 135, 240, 115, 'Tren bulanan vs target'], [260, 135, 130, 55, 'Bar wilayah'], [260, 195, 130, 55, 'Top 5 produk']].forEach(([x, y, w, hh, t]) => { BI.S('rect', { x, y, width: w, height: hh, rx: 6, fill: 'var(--soft)', stroke: 'var(--acc)' }, svg); BI.T(svg, x + 6, y + 18, t, { class: 'lbl', style: 'font-size:10px' }); });
   $('#wire').append(svg);
 })();
-const rubric = ['KPI utama terlihat < 5 detik', 'Ada pembanding (target / periode lalu)', 'Tren dibaca mudah, target terlihat', 'Warna konsisten, ada satu aksen', 'Insight &amp; rekomendasi tertulis jelas'];
-const rv = rubric.map(() => 0);
-rubric.forEach((t, i) => BI.slider('#rb', t, 0, 4, 1, 0, v => { rv[i] = v; const s = sum(rv) / (rubric.length * 4) * 100; $('#rb-out').textContent = `Skor mandiri: ${Math.round(s)} / 100 ${s >= 80 ? '· siap dikumpulkan' : '· perbaiki aspek bernilai rendah'}`; }, v => ['—', 'kurang', 'cukup', 'baik', 'sangat baik'][v]));
-$('#rb').querySelectorAll('label').forEach(l => l.style.display = 'flex');
-BI.checklist('#chk', ['Mengimpor & membersihkan data CSV', 'Membuat relasi star schema', 'Membuat measure SUM, COUNT, DIVIDE, CALCULATE', 'Memilih dan memformat grafik yang tepat', 'Membuat KPI card dan slicer', 'Menyimpan &amp; menamai file sesuai instruksi'], 'p7uts');
 
 BI.quiz('#quiz', [
   { q: 'Informasi paling penting pada dashboard eksekutif ditempatkan di…', o: ['Kanan bawah', 'Kiri atas', 'Tengah acak', 'Footer'], a: 1, e: 'Mata memulai dari kiri atas.' },
