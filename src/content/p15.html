@@ -40,10 +40,10 @@
  <div class="card"><h3>Dataset</h3><div class="row" id="dl"></div></div>
  <div class="card"><h3>Langkah kerja</h3><div id="steps"></div></div>
  <div class="card"><h3>Aturan RLS</h3>
-  <pre><code>-- RLS statis: role "Manajer Jawa" pada tabel Dim_Wilayah
+  <pre><code>-- RLS statis: role "Manajer Jawa" pada tabel Wilayah
 [Wilayah] = "Jawa"
 
--- RLS dinamis: tabel Akses (Email, Wilayah) + role "Manajer" pada Dim_Wilayah
+-- RLS dinamis: tabel Akses (Email, Wilayah) + role "Manajer (dinamis)" pada tabel Wilayah
 [Wilayah] = LOOKUPVALUE ( Akses[Wilayah], Akses[Email], USERPRINCIPALNAME () )</code></pre>
   <p class="small muted">Catatan: RLS hanya berlaku bagi pengguna dengan peran Viewer. Admin/Member/Contributor workspace melihat semua data.</p></div>
  <div class="card"><h3>Skenario uji</h3><div id="test"></div></div>
@@ -128,17 +128,82 @@ rfr();
 /* Praktik */
 const dl = $('#dl');
 [['penjualan_fakta.csv', star.fakta], ['dim_wilayah.csv', star.dimWilayah], ['dim_produk.csv', star.dimProduk], ['dim_tanggal.csv', star.dimTanggal], ['akses_wilayah.csv', ACC.filter(a => a.Wilayah && a.Wilayah !== '*').map(a => ({ Email: a.Email, Wilayah: a.Wilayah === 'Jawa' ? 'Jawa' : a.Wilayah }))]].forEach(([n, r]) => dl.append(h('button', { class: 'btn pri', onclick: () => BI.download(n, r) }, '' + n)));
+/* Langkah kerja bergambar: screenshot diambil langsung dari Power BI Desktop saat mengerjakan praktikum ini */
+let figN = 0; // nomor gambar otomatis berurutan
+const fig = (n, img, cap, sm) => `<figure class="shot${sm ? ' sm' : ''}">${img}<figcaption><b>Gambar ${++figN}.</b> ${cap}</figcaption></figure>`;
+const tip = t => `<div class="tip"><b>Perhatikan:</b> ${t}</div>`;
+document.addEventListener('click', e => { const f = e.target.closest('figure.shot'); if (f) f.classList.toggle('zoom'); });
+$('#steps').classList.add('guide');
 BI.steps('#steps', [
-  { t: 'Siapkan akun', tm: '5\'', b: 'Masuk ke app.powerbi.com dengan akun institusi. Buat workspace "BI-NamaAnda" (jika diizinkan).' },
-  { t: 'Publish', tm: '15\'', b: 'Di Desktop: <b>Home → Publish → pilih workspace</b>. Buka tautan hasil. Periksa bahwa dataset dan report muncul.' },
-  { t: 'Bagikan', tm: '15\'', b: 'Report → Share → masukkan email rekan (atau tambahkan sebagai Viewer pada workspace). Coba juga membuat App.' },
-  { t: 'Buat RLS', tm: '25\'', b: 'Desktop: <b>Modeling → Manage roles</b> → New: "Manajer Jawa" (Dim_Wilayah: [Wilayah] = "Jawa") dan "Manajer Sumatera". Uji dengan <b>View as</b>. Publish ulang, lalu di Service: Dataset → Security → tambahkan anggota ke role.' },
-  { t: 'Refresh terjadwal', tm: '20\'', b: 'Dataset → Settings → Data source credentials → Scheduled refresh (aktifkan, 1–2 kali sehari). Catat bila membutuhkan gateway.' },
-  { t: 'Uji skenario', tm: '15\'', b: 'Kerjakan tabel uji di bawah dengan teman sebagai pengguna Viewer.' },
-  { t: 'Refleksi', tm: '5\'', b: 'Risiko apa bila laporan dibagikan lewat file .pbix?' }
+  { t: 'Muat lima CSV dan rapikan model (10\')', b: `
+<p>Unduh kelima berkas di atas (<code>penjualan_fakta.csv</code> 900 transaksi, <code>dim_wilayah.csv</code>, <code>dim_produk.csv</code>, <code>dim_tanggal.csv</code>, <code>akses_wilayah.csv</code>), lalu buka Power BI Desktop pada laporan kosong.</p>
+<ol class="sub"><li>Tab <b>Home</b> → panah kecil di bawah <b>Get data</b> (kotak 1) → <b>Text/CSV</b> (kotak 2). Ulangi untuk kelima berkas, dengan File Origin <i>65001: Unicode (UTF-8)</i> dan Delimiter <i>Comma</i>.</li></ol>
+${fig(1, '<img src="img/p15/s01.jpg" alt="Menu Get data Text/CSV">', 'Lima berkas dimuat satu per satu lewat menu yang sama.')}
+<ol class="sub" start="2"><li>Berkas kecil yang semua kolomnya berupa teks — di sini <code>dim_wilayah.csv</code> dan <code>akses_wilayah.csv</code> — sering masuk tanpa judul kolom. Buka <b>Home → Transform data</b>, pilih query-nya, lalu tab <b>Transform</b> (kotak 1) → <b>Use First Row as Headers</b> (kotak 2).</li></ol>
+${fig(2, '<img src="img/p15/s02.jpg" alt="Tombol Use First Row as Headers">', 'Power BI hanya bisa menebak baris judul bila ada kolom bertipe angka atau tanggal. Pada tabel yang seluruhnya teks, tebakan itu gagal dan harus dipromosikan manual.')}
+${fig(3, '<img src="img/p15/s03.jpg" alt="Query Wilayah setelah header dipromosikan">', 'Query <b>Wilayah</b> (kotak 1) setelah dipromosikan: judul kolom menjadi WilayahID, Wilayah, Zona (kotak 2). Lakukan hal sama pada query Akses, lalu <b>Close &amp; Apply</b>.')}
+<ol class="sub" start="3"><li>Klik ganda nama tiap tabel di panel <b>Data</b> dan ubah menjadi <b>Akses</b>, <b>Fakta</b>, <b>Produk</b>, <b>Tanggal</b>, dan <b>Wilayah</b>.</li></ol>
+${fig(4, '<img src="img/p15/s04.jpg" alt="Lima tabel setelah diganti nama">', 'Nama tabel yang pendek membuat rumus RLS jauh lebih mudah dibaca.', 1)}
+${tip('Tabel <b>Akses</b> adalah daftar siapa boleh melihat wilayah apa. Ia tidak dihubungkan ke tabel mana pun: isinya dibaca lewat LOOKUPVALUE, bukan lewat relasi.')}
+` },
+  { t: 'Relasi bintang dan dua measure (10\')', b: `
+<ol class="sub"><li><b>Modeling → Manage relationships → New relationship</b>. Buat <code>Fakta[Tanggal] → Tanggal[Tanggal]</code>: From table <i>Fakta</i> (kotak 1), kolom <b>Tanggal</b> (kotak 2); To table <i>Tanggal</i> (kotak 3), kolom <b>Tanggal</b> (kotak 4); Cardinality <i>Many to one (*:1)</i>, lalu <b>Save</b> (kotak 5).</li></ol>
+${fig(5, '<img src="img/p15/s05.jpg" alt="Dialog New relationship">', 'Pratinjau tabel digeser ke kanan lewat scrollbar horizontal untuk mencapai kolom Tanggal.')}
+<ol class="sub" start="2"><li>Pastikan akhirnya ada tiga relasi aktif: ProdukID, Tanggal, dan WilayahID. Hapus relasi yang dibuat otomatis antara <code>Akses[Wilayah]</code> dan <code>Wilayah[Wilayah]</code> bila muncul — tabel Akses sengaja dibiarkan lepas.</li></ol>
+${fig(6, '<img src="img/p15/s06.jpg" alt="Tiga relasi aktif">', 'Hanya relasi dari tabel fakta ke tabel dimensi yang dibutuhkan. Relasi Akses–Wilayah justru akan membuat filter RLS merembet ke arah yang tidak diinginkan.')}
+<ol class="sub" start="3"><li>Pilih tabel <b>Fakta</b>, lalu <b>Home → New measure</b> dua kali untuk <code>Revenue = SUM ( Fakta[Pendapatan] )</code> dan <code>Jumlah Order = DISTINCTCOUNT ( Fakta[OrderID] )</code>.</li></ol>
+${fig(7, '<img src="img/p15/s07.jpg" alt="Dua measure pada panel Data">', 'Dua measure cukup untuk menguji RLS: satu nilai uang, satu cacah baris.', 1)}
+` },
+  { t: 'Visual penguji RLS (10\')', b: `
+<p>RLS tidak terlihat sampai ada visual yang menampilkan data per wilayah. Bangun satu halaman kecil sebagai alat uji.</p>
+<ol class="sub"><li>Dua <b>Card</b>: Revenue dan Jumlah Order (Height 88, Width 300, Vertical 64, Horizontal 16 dan 330).</li><li>Satu <b>Table</b>: Wilayah[Wilayah], Revenue, Jumlah Order (Height 300, Width 500, posisi 16, 164).</li><li>Satu <b>Clustered bar chart</b>: Y-axis Wilayah[Wilayah], X-axis Revenue (Height 300, Width 620, posisi 540, 164).</li></ol>
+${fig(8, '<img src="img/p15/s08.jpg" alt="Halaman penguji sebelum RLS">', 'Tanpa role aktif, seluruh data terlihat: 900 order senilai 1.114.761.550 pada lima wilayah. Catat angka ini sebagai pembanding.')}
+${tip('Catat dulu angka totalnya. Pengujian RLS pada dasarnya adalah membandingkan angka sebelum dan sesudah role diterapkan.')}
+` },
+  { t: 'Role statis: Manajer Jawa (20\')', b: `
+<ol class="sub"><li>Tab <b>Modeling</b> (kotak 1) → <b>Manage roles</b> (kotak 2). Tombol <b>View as</b> (kotak 3) di sebelahnya dipakai nanti untuk menguji.</li></ol>
+${fig(9, '<img src="img/p15/s09.jpg" alt="Tombol Manage roles dan View as">', 'Keduanya ada di grup <i>Security</i> pada pita Modeling.')}
+<ol class="sub" start="2"><li>Klik <b>New</b>, klik ganda nama role dan ubah menjadi <b>Manajer Jawa</b> (kotak 1). Pada kolom <b>Tables</b> pilih tabel <b>Wilayah</b> (kotak 2), lalu klik <b>Switch to DAX editor</b> (kotak 3).</li></ol>
+${fig(10, '<img src="img/p15/s10.jpg" alt="Membuat role Manajer Jawa">', 'Filter dipasang pada tabel <b>dimensi</b> (Wilayah), bukan pada tabel fakta. Filter lalu merembet ke Fakta lewat relasi.')}
+<ol class="sub" start="3"><li>Tulis <code>[Wilayah] = "Jawa"</code> (kotak 1) lalu klik tanda centang (kotak 2) untuk menyimpan aturan.</li></ol>
+${fig(11, '<img src="img/p15/s11.jpg" alt="Aturan DAX role Manajer Jawa">', 'Ekspresi RLS harus menghasilkan TRUE/FALSE per baris. Baris yang bernilai FALSE dibuang dari sudut pandang pengguna itu.')}
+${tip('RLS hanya berlaku untuk pengguna berperan <b>Viewer</b> di workspace. Admin, Member, dan Contributor tetap melihat semua data — jadi jangan uji RLS dengan akun Anda sendiri sebagai pemilik laporan.')}
+` },
+  { t: 'Role kedua dan role dinamis (20\')', b: `
+<ol class="sub"><li>Ulangi langkah sebelumnya untuk role <b>Manajer Sumatera</b> dengan aturan <code>[Wilayah] = "Sumatera"</code>.</li><li>Buat role ketiga bernama <b>Manajer (dinamis)</b>, juga pada tabel <b>Wilayah</b>, dengan aturan <code>[Wilayah] = LOOKUPVALUE ( Akses[Wilayah], Akses[Email], USERPRINCIPALNAME () )</code>.</li></ol>
+${fig(12, '<img src="img/p15/s12.jpg" alt="Tiga role dan aturan RLS dinamis">', 'Tiga role (kotak 1) dan aturan dinamis (kotak 2). Dengan pola ini satu role melayani berapa pun jumlah manajer: cukup tambah baris di tabel Akses, tidak perlu role baru.')}
+<ol class="sub" start="3"><li>Klik <b>Save</b>. Tunggu pesan konfirmasi muncul, lalu <b>Close</b>.</li></ol>
+${fig(13, '<img src="img/p15/s13.jpg" alt="Pesan role berhasil disimpan">', 'Selama pesan ini belum muncul, aturan belum tersimpan ke dalam model.')}
+${tip('<code>USERPRINCIPALNAME()</code> di Power BI Desktop mengembalikan akun Windows/Power BI yang sedang masuk. Karena itu role dinamis hanya bisa diuji lewat <b>View as → Other user</b>, bukan dengan membuka laporan biasa.')}
+` },
+  { t: 'Uji dengan View as (15\')', b: `
+<ol class="sub"><li><b>Modeling → View as</b>. Centang <b>Manajer Jawa</b> (kotak 1) lalu <b>OK</b> (kotak 2).</li></ol>
+${fig(14, '<img src="img/p15/s14.jpg" alt="Dialog View as roles">', 'Beberapa role boleh dicentang sekaligus; hasilnya gabungan (OR) dari semua filter. Hapus centang role lama sebelum menguji role berikutnya.')}
+${fig(15, '<img src="img/p15/s15.jpg" alt="Hasil View as Manajer Jawa">', 'Bilah kuning menandai mode pengujian. Angka turun dari 1.114.761.550/900 menjadi <b>481.191.550 dan 416 order</b>, dan tabel maupun grafik hanya menyisakan baris Jawa. Tombol <b>Stop viewing</b> di kanan mengakhiri mode ini.')}
+<ol class="sub" start="2"><li>Uji role dinamis: buka <b>View as</b> lagi, hapus centang role sebelumnya, centang <b>Other user</b> dan ketik <code>andi@perusahaan.co.id</code> (kotak 1), centang <b>Manajer (dinamis)</b> (kotak 2), lalu <b>OK</b> (kotak 3).</li></ol>
+${fig(16, '<img src="img/p15/s16.jpg" alt="View as Other user dengan role dinamis">', 'Centang <b>Other user</b> wajib disertai centang role yang memakai USERPRINCIPALNAME; tanpa role, email itu tidak dipakai.')}
+<ol class="sub" start="3"><li>Ganti email menjadi <code>sari@perusahaan.co.id</code> dan ulangi. Hasilnya harus berbeda tanpa mengubah satu baris DAX pun.</li></ol>
+${fig(17, '<img src="img/p15/s17.jpg" alt="Hasil View as sari@perusahaan.co.id">', 'Dengan email sari: <b>224.988.400 dan 199 order</b>, hanya Sumatera. Itu bukti tabel Akses benar-benar menentukan apa yang terlihat.')}
+${tip('Uji juga email yang tidak terdaftar, misalnya <code>tamu@gmail.com</code>. LOOKUPVALUE tidak menemukan apa pun sehingga tidak ada baris lolos filter dan semua visual kosong — perilaku yang memang diinginkan.')}
+` },
+  { t: 'Publish dan berbagi di Power BI Service (10\')', b: `
+<div class="callout warn"><b class="t">Tanpa akun</b>Langkah pada bagian ini berlangsung di <b>app.powerbi.com</b> dan menuntut akun institusi. Komputer tempat panduan ini dibuat tidak masuk ke Power BI Service, sehingga tangkapan layar untuk langkah-langkah Service harus Anda buat sendiri dan lampirkan ke laporan praktikum.</div>
+<ol class="sub"><li>Di Desktop: <b>Home → Publish</b> (kotak merah). Jika belum masuk, Power BI akan meminta login lebih dulu.</li></ol>
+${fig(18, '<img src="img/p15/s18.jpg" alt="Tombol Publish pada pita Home">', 'Publish mengunggah dua item sekaligus ke workspace: sebuah <i>semantic model</i> (dataset) dan sebuah <i>report</i>.')}
+<ol class="sub" start="2"><li>Pilih workspace tim, bukan <b>My workspace</b> — isi My workspace tidak bisa dibagikan dengan rapi.</li><li>Di Service: <b>Workspace → Access</b>, tambahkan rekan sebagai <b>Viewer</b>.</li><li>Yang penting: <b>Semantic model → Security</b>, lalu masukkan email anggota ke dalam role <i>Manajer Jawa</i>, <i>Manajer Sumatera</i>, atau <i>Manajer (dinamis)</i>. Role yang dibuat di Desktop kosong sampai anggotanya diisi di Service.</li><li>Ambil tangkapan layar halaman Security sebagai bukti.</li></ol>
+${tip('Urutannya tidak boleh dibalik: beri peran <b>Viewer</b> dan masukkan ke role RLS. Memberi peran Member atau Admin membuat RLS tidak berlaku bagi orang itu.')}
+` },
+  { t: 'Refresh terjadwal, simpan, dan dokumentasi (5\')', b: `
+<ol class="sub"><li>Di Service: <b>Semantic model → Settings → Data source credentials</b>, lalu <b>Scheduled refresh</b> — aktifkan dan atur 1–2 kali sehari. Sumber data yang berada di komputer lokal membutuhkan <b>gateway</b>.</li><li>Kembali ke Desktop, simpan pekerjaan: <b>Ctrl+S</b>, isi <b>Name</b> (kotak merah), lalu <b>More options… → Browse this device</b> bila ingin memilih folder sendiri.</li></ol>
+${fig(19, '<img src="img/p15/s19.jpg" alt="Dialog Save this file">', 'Simpan sebagai <code>P15_RLS.pbix</code>.', 1)}
+${fig(20, '<img src="img/p15/s20.jpg" alt="Bilah judul setelah penyimpanan">', 'Bilah judul berubah menjadi nama berkas disertai waktu penyimpanan terakhir.', 1)}
+${fig(21, '<img src="img/p15/s21.jpg" alt="Halaman penguji RLS versi akhir">', 'Berkas akhir berisi model bintang, dua measure, satu halaman penguji, dan tiga role keamanan.')}
+<ol class="sub" start="3"><li>Lengkapi <i>Skenario uji</i> dan <i>Checklist</i> di bawah, lalu kumpulkan <code>P15_RLS.pbix</code> beserta tangkapan layar Service.</li></ol>
+${tip('Satu risiko yang sering terlewat: membagikan berkas .pbix berarti membagikan <b>seluruh</b> data. RLS hanya melindungi laporan yang diakses lewat Service, tidak melindungi berkasnya sendiri.')}
+` }
 ]);
 [['Pengguna Jawa membuka laporan', 'Hanya data Jawa tampil'], ['Pengguna Sumatera membuka laporan', 'Hanya data Sumatera tampil'], ['Pengguna tanpa role dibuka', 'Tidak ada data / akses ditolak'], ['Admin membuka laporan', 'Melihat semua (RLS tidak berlaku)'], ['Refresh dijadwalkan', 'Status refresh berhasil di Refresh history']].forEach(([a, b], i) => { const r = h('div', { class: 'row', style: 'border-bottom:1px dashed var(--line);padding:6px 0' }, h('label', { style: 'flex:1;min-width:220px' }, h('input', { type: 'checkbox' }), ' ' + a), h('span', { class: 'chip' }, 'Hasil harapan: ' + b)); $('#test').append(r); });
-BI.checklist('#chk', ['Laporan ter-publish di workspace', 'Dibagikan ke rekan (Viewer)', 'Dua role RLS dibuat & diuji View as', 'Anggota ditambahkan ke role di Service', 'Refresh terjadwal diatur', 'Screenshot bukti dikumpulkan'], 'p15');
+BI.checklist('#chk', ['Lima CSV termuat; header dipromosikan pada Wilayah &amp; Akses', 'Tabel dinamai Akses, Fakta, Produk, Tanggal, Wilayah', 'Tiga relasi aktif; tabel Akses sengaja tidak berelasi', 'Measure Revenue dan Jumlah Order dibuat', 'Halaman penguji (2 kartu, tabel, bar chart) selesai', 'Role Manajer Jawa dan Manajer Sumatera dibuat', 'Role Manajer (dinamis) memakai USERPRINCIPALNAME', 'View as role statis diuji dan angkanya turun sesuai wilayah', 'View as Other user diuji untuk 2 email berbeda', 'File disimpan sebagai P15_RLS.pbix', 'Laporan ter-publish di workspace (bukan My workspace)', 'Rekan ditambahkan sebagai Viewer', 'Anggota dimasukkan ke role pada Semantic model → Security', 'Refresh terjadwal diatur', 'Screenshot bukti Service dikumpulkan'], 'p15');
 
 BI.quiz('#quiz', [
   { q: 'Keuntungan utama publish ke cloud dibanding mengirim file .pbix:', o: ['Ukuran file kecil', 'Satu sumber kebenaran, refresh, dan kontrol akses', 'Grafik lebih bagus', 'Tidak perlu data'], a: 1, e: 'Kolaborasi & tata kelola.' },

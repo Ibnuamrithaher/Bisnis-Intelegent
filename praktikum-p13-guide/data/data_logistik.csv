@@ -1,0 +1,501 @@
+﻿Resi,Kurir,KotaTujuan,JarakSkala,EstimasiHari,AktualHari,Status,Biaya
+RSI80001,Garuda Cargo,Jakarta,1,2,2,Dalam Perjalanan,18000
+RSI80002,Nusa Kirim,Bandung,1.2,2,1,Terkirim,17000
+RSI80003,Garuda Cargo,Medan,4,4,3,Terkirim,38500
+RSI80004,Nusa Kirim,Balikpapan,4,4,3,Terkirim,35000
+RSI80005,Lintas Cepat,Surabaya,2,3,2,Terkirim,25500
+RSI80006,Kilat Express,Surabaya,2,3,3,Terkirim,24500
+RSI80007,Lintas Cepat,Makassar,4.5,4,3,Terkirim,41000
+RSI80008,Kilat Express,Surabaya,2,3,2,Terkirim,24500
+RSI80009,Nusa Kirim,Makassar,4.5,4,3,Terkirim,40000
+RSI80010,Garuda Cargo,Balikpapan,4,4,3,Tertunda,38500
+RSI80011,Garuda Cargo,Jayapura,7,6,6,Terkirim,57000
+RSI80012,Lintas Cepat,Surabaya,2,3,3,Terkirim,25000
+RSI80013,Garuda Cargo,Medan,4,4,4,Gagal/Retur,38000
+RSI80014,Lintas Cepat,Denpasar,3,3,5,Terkirim,32000
+RSI80015,Lintas Cepat,Makassar,4.5,4,3,Gagal/Retur,41000
+RSI80016,Lintas Cepat,Jayapura,7,6,6,Terkirim,59000
+RSI80017,Nusa Kirim,Makassar,4.5,4,6,Terkirim,39500
+RSI80018,Lintas Cepat,Jakarta,1,2,2,Terkirim,20000
+RSI80019,Kilat Express,Balikpapan,4,4,5,Gagal/Retur,37500
+RSI80020,Kilat Express,Jakarta,1,2,1,Terkirim,19500
+RSI80021,Garuda Cargo,Denpasar,3,3,3,Terkirim,31500
+RSI80022,Garuda Cargo,Makassar,4.5,4,4,Gagal/Retur,38500
+RSI80023,Lintas Cepat,Bandung,1.2,2,2,Terkirim,19500
+RSI80024,Nusa Kirim,Balikpapan,4,4,6,Dalam Perjalanan,36500
+RSI80025,Nusa Kirim,Surabaya,2,3,3,Terkirim,23000
+RSI80026,Kilat Express,Denpasar,3,3,2,Terkirim,29000
+RSI80027,Nusa Kirim,Surabaya,2,3,4,Terkirim,23000
+RSI80028,Kilat Express,Makassar,4.5,4,4,Gagal/Retur,42500
+RSI80029,Lintas Cepat,Surabaya,2,3,3,Terkirim,26000
+RSI80030,Kilat Express,Bandung,1.2,2,1,Terkirim,19500
+RSI80031,Kilat Express,Makassar,4.5,4,4,Gagal/Retur,40000
+RSI80032,Kilat Express,Jakarta,1,2,1,Tertunda,18000
+RSI80033,Garuda Cargo,Denpasar,3,3,2,Tertunda,31500
+RSI80034,Nusa Kirim,Makassar,4.5,4,3,Terkirim,39000
+RSI80035,Garuda Cargo,Bandung,1.2,2,1,Terkirim,21000
+RSI80036,Garuda Cargo,Surabaya,2,3,2,Dalam Perjalanan,24000
+RSI80037,Lintas Cepat,Medan,4,4,4,Terkirim,39000
+RSI80038,Nusa Kirim,Balikpapan,4,4,7,Terkirim,38500
+RSI80039,Lintas Cepat,Jayapura,7,6,6,Terkirim,55000
+RSI80040,Kilat Express,Balikpapan,4,4,3,Terkirim,38500
+RSI80041,Nusa Kirim,Denpasar,3,3,3,Terkirim,32500
+RSI80042,Lintas Cepat,Jakarta,1,2,2,Tertunda,20000
+RSI80043,Garuda Cargo,Balikpapan,4,4,4,Terkirim,38000
+RSI80044,Garuda Cargo,Makassar,4.5,4,4,Tertunda,42000
+RSI80045,Garuda Cargo,Denpasar,3,3,2,Gagal/Retur,32500
+RSI80046,Kilat Express,Medan,4,4,4,Terkirim,38000
+RSI80047,Lintas Cepat,Balikpapan,4,4,6,Terkirim,36000
+RSI80048,Kilat Express,Surabaya,2,3,3,Terkirim,25000
+RSI80049,Garuda Cargo,Bandung,1.2,2,4,Terkirim,18500
+RSI80050,Kilat Express,Surabaya,2,3,2,Terkirim,25500
+RSI80051,Nusa Kirim,Jayapura,7,6,5,Dalam Perjalanan,58500
+RSI80052,Lintas Cepat,Denpasar,3,3,2,Terkirim,30500
+RSI80053,Nusa Kirim,Surabaya,2,3,2,Terkirim,24500
+RSI80054,Nusa Kirim,Medan,4,4,5,Terkirim,39000
+RSI80055,Garuda Cargo,Jayapura,7,6,6,Dalam Perjalanan,55500
+RSI80056,Nusa Kirim,Medan,4,4,3,Terkirim,36000
+RSI80057,Lintas Cepat,Surabaya,2,3,2,Terkirim,23500
+RSI80058,Lintas Cepat,Surabaya,2,3,3,Terkirim,22000
+RSI80059,Kilat Express,Bandung,1.2,2,1,Terkirim,18000
+RSI80060,Garuda Cargo,Denpasar,3,3,3,Terkirim,29000
+RSI80061,Kilat Express,Surabaya,2,3,3,Terkirim,22500
+RSI80062,Kilat Express,Balikpapan,4,4,4,Terkirim,35500
+RSI80063,Kilat Express,Jakarta,1,2,4,Dalam Perjalanan,16000
+RSI80064,Garuda Cargo,Bandung,1.2,2,2,Terkirim,21000
+RSI80065,Nusa Kirim,Surabaya,2,3,2,Dalam Perjalanan,23500
+RSI80066,Garuda Cargo,Denpasar,3,3,3,Gagal/Retur,31500
+RSI80067,Lintas Cepat,Balikpapan,4,4,3,Terkirim,36500
+RSI80068,Kilat Express,Jayapura,7,6,6,Terkirim,57000
+RSI80069,Garuda Cargo,Balikpapan,4,4,3,Terkirim,39000
+RSI80070,Nusa Kirim,Jakarta,1,2,2,Terkirim,20000
+RSI80071,Garuda Cargo,Medan,4,4,3,Terkirim,35500
+RSI80072,Nusa Kirim,Bandung,1.2,2,4,Terkirim,20000
+RSI80073,Kilat Express,Balikpapan,4,4,3,Terkirim,37000
+RSI80074,Garuda Cargo,Balikpapan,4,4,4,Terkirim,38500
+RSI80075,Nusa Kirim,Medan,4,4,4,Terkirim,39000
+RSI80076,Kilat Express,Denpasar,3,3,3,Tertunda,33500
+RSI80077,Lintas Cepat,Medan,4,4,4,Terkirim,36000
+RSI80078,Kilat Express,Makassar,4.5,4,3,Tertunda,38500
+RSI80079,Garuda Cargo,Medan,4,4,4,Terkirim,39500
+RSI80080,Nusa Kirim,Medan,4,4,7,Dalam Perjalanan,39500
+RSI80081,Nusa Kirim,Medan,4,4,3,Terkirim,38000
+RSI80082,Garuda Cargo,Bandung,1.2,2,1,Terkirim,18500
+RSI80083,Lintas Cepat,Surabaya,2,3,3,Tertunda,22500
+RSI80084,Garuda Cargo,Bandung,1.2,2,3,Terkirim,17500
+RSI80085,Nusa Kirim,Balikpapan,4,4,4,Terkirim,39000
+RSI80086,Kilat Express,Jayapura,7,6,5,Terkirim,58000
+RSI80087,Lintas Cepat,Balikpapan,4,4,4,Tertunda,38500
+RSI80088,Garuda Cargo,Makassar,4.5,4,4,Dalam Perjalanan,41500
+RSI80089,Garuda Cargo,Jakarta,1,2,2,Terkirim,19000
+RSI80090,Kilat Express,Balikpapan,4,4,4,Terkirim,35000
+RSI80091,Lintas Cepat,Surabaya,2,3,2,Terkirim,24000
+RSI80092,Kilat Express,Makassar,4.5,4,4,Dalam Perjalanan,39000
+RSI80093,Garuda Cargo,Jayapura,7,6,5,Gagal/Retur,55500
+RSI80094,Nusa Kirim,Denpasar,3,3,2,Terkirim,33500
+RSI80095,Nusa Kirim,Bandung,1.2,2,1,Dalam Perjalanan,20000
+RSI80096,Garuda Cargo,Surabaya,2,3,2,Terkirim,22500
+RSI80097,Garuda Cargo,Balikpapan,4,4,4,Terkirim,37000
+RSI80098,Nusa Kirim,Denpasar,3,3,4,Gagal/Retur,30500
+RSI80099,Lintas Cepat,Jayapura,7,6,6,Terkirim,56000
+RSI80100,Garuda Cargo,Makassar,4.5,4,3,Terkirim,39000
+RSI80101,Garuda Cargo,Denpasar,3,3,3,Dalam Perjalanan,29000
+RSI80102,Nusa Kirim,Jakarta,1,2,1,Terkirim,18000
+RSI80103,Lintas Cepat,Balikpapan,4,4,3,Terkirim,38000
+RSI80104,Garuda Cargo,Makassar,4.5,4,4,Dalam Perjalanan,40500
+RSI80105,Nusa Kirim,Jakarta,1,2,2,Tertunda,17500
+RSI80106,Kilat Express,Medan,4,4,7,Terkirim,40000
+RSI80107,Nusa Kirim,Bandung,1.2,2,2,Terkirim,17500
+RSI80108,Kilat Express,Jayapura,7,6,6,Terkirim,57000
+RSI80109,Kilat Express,Jayapura,7,6,6,Dalam Perjalanan,57500
+RSI80110,Nusa Kirim,Denpasar,3,3,2,Terkirim,32500
+RSI80111,Nusa Kirim,Medan,4,4,3,Terkirim,38000
+RSI80112,Nusa Kirim,Bandung,1.2,2,5,Gagal/Retur,20500
+RSI80113,Lintas Cepat,Jakarta,1,2,1,Terkirim,18000
+RSI80114,Garuda Cargo,Makassar,4.5,4,4,Terkirim,39500
+RSI80115,Kilat Express,Medan,4,4,3,Terkirim,35500
+RSI80116,Garuda Cargo,Balikpapan,4,4,4,Terkirim,35000
+RSI80117,Nusa Kirim,Denpasar,3,3,6,Terkirim,29500
+RSI80118,Nusa Kirim,Surabaya,2,3,3,Tertunda,26000
+RSI80119,Nusa Kirim,Surabaya,2,3,2,Dalam Perjalanan,27000
+RSI80120,Nusa Kirim,Bandung,1.2,2,1,Terkirim,19500
+RSI80121,Nusa Kirim,Balikpapan,4,4,4,Dalam Perjalanan,37000
+RSI80122,Nusa Kirim,Medan,4,4,4,Terkirim,39000
+RSI80123,Lintas Cepat,Makassar,4.5,4,4,Terkirim,42500
+RSI80124,Kilat Express,Bandung,1.2,2,1,Dalam Perjalanan,18500
+RSI80125,Garuda Cargo,Denpasar,3,3,5,Dalam Perjalanan,33500
+RSI80126,Garuda Cargo,Balikpapan,4,4,4,Terkirim,36500
+RSI80127,Garuda Cargo,Makassar,4.5,4,3,Gagal/Retur,42000
+RSI80128,Kilat Express,Surabaya,2,3,3,Terkirim,23000
+RSI80129,Lintas Cepat,Denpasar,3,3,3,Dalam Perjalanan,30500
+RSI80130,Kilat Express,Denpasar,3,3,2,Gagal/Retur,29500
+RSI80131,Lintas Cepat,Medan,4,4,3,Terkirim,39500
+RSI80132,Nusa Kirim,Medan,4,4,4,Terkirim,35500
+RSI80133,Nusa Kirim,Medan,4,4,7,Terkirim,35500
+RSI80134,Kilat Express,Bandung,1.2,2,1,Dalam Perjalanan,20000
+RSI80135,Garuda Cargo,Surabaya,2,3,2,Terkirim,22500
+RSI80136,Kilat Express,Jakarta,1,2,2,Terkirim,16500
+RSI80137,Kilat Express,Jakarta,1,2,4,Dalam Perjalanan,16500
+RSI80138,Garuda Cargo,Balikpapan,4,4,4,Terkirim,36000
+RSI80139,Garuda Cargo,Surabaya,2,3,3,Terkirim,23500
+RSI80140,Kilat Express,Surabaya,2,3,2,Dalam Perjalanan,26000
+RSI80141,Nusa Kirim,Surabaya,2,3,4,Terkirim,24000
+RSI80142,Garuda Cargo,Jakarta,1,2,2,Gagal/Retur,17500
+RSI80143,Garuda Cargo,Surabaya,2,3,3,Dalam Perjalanan,26500
+RSI80144,Kilat Express,Bandung,1.2,2,3,Tertunda,19500
+RSI80145,Nusa Kirim,Bandung,1.2,2,2,Dalam Perjalanan,17500
+RSI80146,Kilat Express,Jayapura,7,6,6,Terkirim,56500
+RSI80147,Nusa Kirim,Balikpapan,4,4,6,Terkirim,36000
+RSI80148,Kilat Express,Balikpapan,4,4,3,Gagal/Retur,37500
+RSI80149,Lintas Cepat,Denpasar,3,3,2,Terkirim,30000
+RSI80150,Nusa Kirim,Medan,4,4,5,Terkirim,38000
+RSI80151,Lintas Cepat,Denpasar,3,3,2,Terkirim,29500
+RSI80152,Kilat Express,Jayapura,7,6,9,Terkirim,58000
+RSI80153,Nusa Kirim,Medan,4,4,6,Terkirim,39000
+RSI80154,Garuda Cargo,Denpasar,3,3,3,Dalam Perjalanan,30500
+RSI80155,Lintas Cepat,Surabaya,2,3,3,Dalam Perjalanan,23000
+RSI80156,Kilat Express,Makassar,4.5,4,3,Terkirim,39000
+RSI80157,Lintas Cepat,Makassar,4.5,4,3,Terkirim,42000
+RSI80158,Lintas Cepat,Balikpapan,4,4,4,Terkirim,36000
+RSI80159,Garuda Cargo,Surabaya,2,3,2,Terkirim,22500
+RSI80160,Garuda Cargo,Medan,4,4,3,Dalam Perjalanan,38000
+RSI80161,Garuda Cargo,Jayapura,7,6,5,Terkirim,56000
+RSI80162,Garuda Cargo,Denpasar,3,3,3,Terkirim,29000
+RSI80163,Kilat Express,Jayapura,7,6,5,Tertunda,55500
+RSI80164,Nusa Kirim,Denpasar,3,3,2,Terkirim,33500
+RSI80165,Lintas Cepat,Jakarta,1,2,5,Terkirim,19000
+RSI80166,Kilat Express,Denpasar,3,3,2,Tertunda,31000
+RSI80167,Lintas Cepat,Balikpapan,4,4,4,Terkirim,39500
+RSI80168,Kilat Express,Jayapura,7,6,6,Terkirim,56000
+RSI80169,Kilat Express,Denpasar,3,3,6,Terkirim,30000
+RSI80170,Kilat Express,Bandung,1.2,2,1,Terkirim,17500
+RSI80171,Nusa Kirim,Jakarta,1,2,1,Terkirim,16500
+RSI80172,Lintas Cepat,Medan,4,4,3,Terkirim,38000
+RSI80173,Nusa Kirim,Balikpapan,4,4,3,Terkirim,37500
+RSI80174,Nusa Kirim,Surabaya,2,3,3,Terkirim,24000
+RSI80175,Lintas Cepat,Makassar,4.5,4,6,Terkirim,42500
+RSI80176,Nusa Kirim,Jayapura,7,6,7,Dalam Perjalanan,57000
+RSI80177,Lintas Cepat,Bandung,1.2,2,1,Terkirim,21500
+RSI80178,Kilat Express,Bandung,1.2,2,2,Terkirim,20500
+RSI80179,Kilat Express,Bandung,1.2,2,1,Dalam Perjalanan,20500
+RSI80180,Nusa Kirim,Makassar,4.5,4,4,Terkirim,41000
+RSI80181,Nusa Kirim,Bandung,1.2,2,1,Terkirim,20500
+RSI80182,Kilat Express,Jakarta,1,2,1,Terkirim,16000
+RSI80183,Garuda Cargo,Bandung,1.2,2,2,Terkirim,18500
+RSI80184,Nusa Kirim,Makassar,4.5,4,4,Dalam Perjalanan,39500
+RSI80185,Lintas Cepat,Denpasar,3,3,3,Dalam Perjalanan,31000
+RSI80186,Lintas Cepat,Balikpapan,4,4,3,Terkirim,36500
+RSI80187,Nusa Kirim,Makassar,4.5,4,3,Dalam Perjalanan,43000
+RSI80188,Lintas Cepat,Balikpapan,4,4,4,Terkirim,36500
+RSI80189,Lintas Cepat,Makassar,4.5,4,3,Tertunda,38500
+RSI80190,Garuda Cargo,Denpasar,3,3,3,Terkirim,31000
+RSI80191,Nusa Kirim,Surabaya,2,3,3,Terkirim,26000
+RSI80192,Nusa Kirim,Bandung,1.2,2,3,Terkirim,18000
+RSI80193,Nusa Kirim,Surabaya,2,3,2,Dalam Perjalanan,27000
+RSI80194,Lintas Cepat,Surabaya,2,3,3,Terkirim,22500
+RSI80195,Lintas Cepat,Balikpapan,4,4,5,Terkirim,36500
+RSI80196,Garuda Cargo,Medan,4,4,6,Terkirim,36500
+RSI80197,Nusa Kirim,Jayapura,7,6,6,Dalam Perjalanan,57000
+RSI80198,Garuda Cargo,Surabaya,2,3,2,Terkirim,22000
+RSI80199,Kilat Express,Surabaya,2,3,2,Tertunda,22500
+RSI80200,Lintas Cepat,Jakarta,1,2,1,Terkirim,19000
+RSI80201,Lintas Cepat,Jakarta,1,2,1,Dalam Perjalanan,20500
+RSI80202,Nusa Kirim,Bandung,1.2,2,2,Gagal/Retur,18000
+RSI80203,Nusa Kirim,Bandung,1.2,2,1,Dalam Perjalanan,18000
+RSI80204,Kilat Express,Jayapura,7,6,6,Terkirim,59000
+RSI80205,Kilat Express,Bandung,1.2,2,1,Tertunda,18000
+RSI80206,Kilat Express,Balikpapan,4,4,4,Dalam Perjalanan,37500
+RSI80207,Nusa Kirim,Makassar,4.5,4,4,Tertunda,42500
+RSI80208,Garuda Cargo,Balikpapan,4,4,3,Terkirim,36000
+RSI80209,Kilat Express,Balikpapan,4,4,4,Dalam Perjalanan,38500
+RSI80210,Kilat Express,Jayapura,7,6,6,Dalam Perjalanan,58000
+RSI80211,Kilat Express,Denpasar,3,3,3,Terkirim,31000
+RSI80212,Lintas Cepat,Bandung,1.2,2,2,Terkirim,21500
+RSI80213,Kilat Express,Surabaya,2,3,2,Terkirim,23000
+RSI80214,Garuda Cargo,Makassar,4.5,4,4,Dalam Perjalanan,39500
+RSI80215,Lintas Cepat,Surabaya,2,3,4,Terkirim,25000
+RSI80216,Lintas Cepat,Surabaya,2,3,2,Terkirim,23500
+RSI80217,Garuda Cargo,Bandung,1.2,2,2,Gagal/Retur,22000
+RSI80218,Nusa Kirim,Makassar,4.5,4,3,Dalam Perjalanan,42000
+RSI80219,Lintas Cepat,Jakarta,1,2,4,Terkirim,19000
+RSI80220,Kilat Express,Balikpapan,4,4,4,Terkirim,38500
+RSI80221,Garuda Cargo,Denpasar,3,3,3,Dalam Perjalanan,32000
+RSI80222,Kilat Express,Medan,4,4,3,Terkirim,36000
+RSI80223,Lintas Cepat,Medan,4,4,3,Terkirim,39500
+RSI80224,Kilat Express,Balikpapan,4,4,5,Gagal/Retur,40000
+RSI80225,Nusa Kirim,Bandung,1.2,2,1,Tertunda,21500
+RSI80226,Kilat Express,Medan,4,4,3,Tertunda,40000
+RSI80227,Kilat Express,Balikpapan,4,4,4,Terkirim,38000
+RSI80228,Garuda Cargo,Surabaya,2,3,3,Terkirim,22000
+RSI80229,Garuda Cargo,Jakarta,1,2,1,Terkirim,17000
+RSI80230,Kilat Express,Denpasar,3,3,3,Terkirim,30000
+RSI80231,Kilat Express,Balikpapan,4,4,3,Terkirim,36000
+RSI80232,Garuda Cargo,Surabaya,2,3,3,Dalam Perjalanan,25000
+RSI80233,Nusa Kirim,Medan,4,4,3,Dalam Perjalanan,38000
+RSI80234,Garuda Cargo,Jakarta,1,2,2,Dalam Perjalanan,18500
+RSI80235,Kilat Express,Makassar,4.5,4,3,Terkirim,38500
+RSI80236,Lintas Cepat,Bandung,1.2,2,2,Terkirim,19500
+RSI80237,Nusa Kirim,Bandung,1.2,2,2,Tertunda,20500
+RSI80238,Nusa Kirim,Jakarta,1,2,2,Terkirim,18000
+RSI80239,Kilat Express,Jayapura,7,6,6,Terkirim,58000
+RSI80240,Nusa Kirim,Denpasar,3,3,2,Terkirim,31000
+RSI80241,Lintas Cepat,Surabaya,2,3,4,Terkirim,26000
+RSI80242,Garuda Cargo,Balikpapan,4,4,3,Terkirim,37000
+RSI80243,Kilat Express,Bandung,1.2,2,1,Terkirim,21500
+RSI80244,Nusa Kirim,Surabaya,2,3,2,Terkirim,26500
+RSI80245,Kilat Express,Surabaya,2,3,5,Terkirim,24000
+RSI80246,Lintas Cepat,Balikpapan,4,4,4,Tertunda,37000
+RSI80247,Garuda Cargo,Surabaya,2,3,3,Terkirim,26500
+RSI80248,Kilat Express,Surabaya,2,3,3,Terkirim,26500
+RSI80249,Lintas Cepat,Surabaya,2,3,3,Dalam Perjalanan,27000
+RSI80250,Kilat Express,Jakarta,1,2,1,Terkirim,18000
+RSI80251,Lintas Cepat,Surabaya,2,3,2,Terkirim,22500
+RSI80252,Kilat Express,Makassar,4.5,4,3,Dalam Perjalanan,39000
+RSI80253,Lintas Cepat,Medan,4,4,4,Terkirim,36500
+RSI80254,Garuda Cargo,Makassar,4.5,4,3,Terkirim,43000
+RSI80255,Lintas Cepat,Bandung,1.2,2,4,Terkirim,19000
+RSI80256,Kilat Express,Balikpapan,4,4,4,Terkirim,38500
+RSI80257,Lintas Cepat,Balikpapan,4,4,3,Terkirim,38500
+RSI80258,Nusa Kirim,Jakarta,1,2,2,Dalam Perjalanan,20000
+RSI80259,Garuda Cargo,Surabaya,2,3,2,Dalam Perjalanan,23000
+RSI80260,Garuda Cargo,Balikpapan,4,4,3,Terkirim,39000
+RSI80261,Lintas Cepat,Surabaya,2,3,6,Terkirim,23000
+RSI80262,Kilat Express,Jakarta,1,2,2,Terkirim,18000
+RSI80263,Garuda Cargo,Jayapura,7,6,5,Terkirim,59500
+RSI80264,Lintas Cepat,Medan,4,4,4,Dalam Perjalanan,36000
+RSI80265,Kilat Express,Jayapura,7,6,5,Terkirim,55500
+RSI80266,Kilat Express,Jakarta,1,2,1,Tertunda,15500
+RSI80267,Lintas Cepat,Denpasar,3,3,3,Terkirim,29000
+RSI80268,Nusa Kirim,Denpasar,3,3,3,Terkirim,29000
+RSI80269,Kilat Express,Jayapura,7,6,6,Dalam Perjalanan,57500
+RSI80270,Kilat Express,Medan,4,4,4,Terkirim,37500
+RSI80271,Lintas Cepat,Denpasar,3,3,3,Tertunda,29500
+RSI80272,Garuda Cargo,Makassar,4.5,4,3,Terkirim,40000
+RSI80273,Lintas Cepat,Surabaya,2,3,3,Dalam Perjalanan,24000
+RSI80274,Kilat Express,Makassar,4.5,4,3,Terkirim,39500
+RSI80275,Nusa Kirim,Medan,4,4,4,Terkirim,37500
+RSI80276,Nusa Kirim,Balikpapan,4,4,4,Dalam Perjalanan,38000
+RSI80277,Garuda Cargo,Jayapura,7,6,5,Terkirim,59000
+RSI80278,Nusa Kirim,Surabaya,2,3,2,Dalam Perjalanan,26500
+RSI80279,Lintas Cepat,Medan,4,4,4,Terkirim,37000
+RSI80280,Lintas Cepat,Jayapura,7,6,8,Terkirim,56000
+RSI80281,Garuda Cargo,Medan,4,4,3,Terkirim,36000
+RSI80282,Garuda Cargo,Jayapura,7,6,6,Terkirim,55000
+RSI80283,Nusa Kirim,Balikpapan,4,4,7,Terkirim,35500
+RSI80284,Lintas Cepat,Bandung,1.2,2,2,Tertunda,19500
+RSI80285,Nusa Kirim,Jayapura,7,6,6,Terkirim,58500
+RSI80286,Garuda Cargo,Jakarta,1,2,2,Gagal/Retur,18000
+RSI80287,Nusa Kirim,Bandung,1.2,2,3,Terkirim,19000
+RSI80288,Lintas Cepat,Medan,4,4,3,Terkirim,37500
+RSI80289,Garuda Cargo,Denpasar,3,3,5,Terkirim,31500
+RSI80290,Nusa Kirim,Bandung,1.2,2,2,Terkirim,17000
+RSI80291,Lintas Cepat,Medan,4,4,4,Terkirim,37500
+RSI80292,Kilat Express,Bandung,1.2,2,2,Gagal/Retur,19000
+RSI80293,Garuda Cargo,Surabaya,2,3,3,Terkirim,22500
+RSI80294,Kilat Express,Bandung,1.2,2,1,Dalam Perjalanan,19000
+RSI80295,Nusa Kirim,Bandung,1.2,2,2,Dalam Perjalanan,20000
+RSI80296,Lintas Cepat,Denpasar,3,3,2,Dalam Perjalanan,32500
+RSI80297,Nusa Kirim,Jakarta,1,2,2,Terkirim,19000
+RSI80298,Kilat Express,Jakarta,1,2,2,Gagal/Retur,16500
+RSI80299,Nusa Kirim,Denpasar,3,3,3,Terkirim,31500
+RSI80300,Kilat Express,Surabaya,2,3,3,Terkirim,22500
+RSI80301,Nusa Kirim,Jayapura,7,6,5,Terkirim,56000
+RSI80302,Nusa Kirim,Surabaya,2,3,6,Tertunda,26500
+RSI80303,Garuda Cargo,Makassar,4.5,4,3,Tertunda,38500
+RSI80304,Garuda Cargo,Jayapura,7,6,6,Terkirim,57000
+RSI80305,Lintas Cepat,Balikpapan,4,4,4,Terkirim,40000
+RSI80306,Garuda Cargo,Denpasar,3,3,2,Terkirim,32000
+RSI80307,Nusa Kirim,Makassar,4.5,4,3,Terkirim,42000
+RSI80308,Nusa Kirim,Jakarta,1,2,1,Tertunda,19000
+RSI80309,Nusa Kirim,Denpasar,3,3,3,Dalam Perjalanan,29500
+RSI80310,Garuda Cargo,Makassar,4.5,4,4,Terkirim,42500
+RSI80311,Lintas Cepat,Balikpapan,4,4,4,Terkirim,39500
+RSI80312,Nusa Kirim,Surabaya,2,3,2,Dalam Perjalanan,25500
+RSI80313,Kilat Express,Bandung,1.2,2,2,Terkirim,20000
+RSI80314,Lintas Cepat,Jayapura,7,6,7,Terkirim,57000
+RSI80315,Kilat Express,Medan,4,4,7,Terkirim,38000
+RSI80316,Garuda Cargo,Jakarta,1,2,1,Terkirim,16500
+RSI80317,Lintas Cepat,Surabaya,2,3,2,Terkirim,25500
+RSI80318,Nusa Kirim,Bandung,1.2,2,3,Terkirim,21500
+RSI80319,Garuda Cargo,Balikpapan,4,4,3,Terkirim,35500
+RSI80320,Kilat Express,Jayapura,7,6,6,Terkirim,59000
+RSI80321,Lintas Cepat,Balikpapan,4,4,4,Tertunda,36500
+RSI80322,Kilat Express,Jayapura,7,6,5,Terkirim,56500
+RSI80323,Lintas Cepat,Jayapura,7,6,8,Terkirim,57000
+RSI80324,Lintas Cepat,Balikpapan,4,4,6,Terkirim,39500
+RSI80325,Garuda Cargo,Jayapura,7,6,5,Tertunda,58500
+RSI80326,Lintas Cepat,Jakarta,1,2,2,Gagal/Retur,19500
+RSI80327,Kilat Express,Makassar,4.5,4,4,Terkirim,42000
+RSI80328,Kilat Express,Balikpapan,4,4,3,Terkirim,36000
+RSI80329,Garuda Cargo,Makassar,4.5,4,4,Terkirim,42000
+RSI80330,Kilat Express,Denpasar,3,3,3,Terkirim,33000
+RSI80331,Kilat Express,Bandung,1.2,2,2,Tertunda,20000
+RSI80332,Garuda Cargo,Denpasar,3,3,3,Terkirim,32000
+RSI80333,Lintas Cepat,Jayapura,7,6,6,Terkirim,55000
+RSI80334,Lintas Cepat,Surabaya,2,3,3,Terkirim,23500
+RSI80335,Nusa Kirim,Surabaya,2,3,4,Terkirim,22500
+RSI80336,Lintas Cepat,Jayapura,7,6,5,Gagal/Retur,59500
+RSI80337,Kilat Express,Balikpapan,4,4,4,Gagal/Retur,36500
+RSI80338,Nusa Kirim,Surabaya,2,3,5,Terkirim,23000
+RSI80339,Nusa Kirim,Surabaya,2,3,2,Terkirim,24000
+RSI80340,Garuda Cargo,Medan,4,4,4,Terkirim,39500
+RSI80341,Kilat Express,Surabaya,2,3,4,Terkirim,22000
+RSI80342,Kilat Express,Jayapura,7,6,5,Terkirim,57500
+RSI80343,Garuda Cargo,Makassar,4.5,4,4,Terkirim,40000
+RSI80344,Garuda Cargo,Jayapura,7,6,8,Terkirim,58500
+RSI80345,Lintas Cepat,Bandung,1.2,2,5,Dalam Perjalanan,20000
+RSI80346,Nusa Kirim,Balikpapan,4,4,3,Dalam Perjalanan,39500
+RSI80347,Lintas Cepat,Jakarta,1,2,2,Dalam Perjalanan,19500
+RSI80348,Nusa Kirim,Denpasar,3,3,6,Terkirim,28500
+RSI80349,Garuda Cargo,Makassar,4.5,4,4,Terkirim,42000
+RSI80350,Garuda Cargo,Surabaya,2,3,3,Dalam Perjalanan,25000
+RSI80351,Garuda Cargo,Surabaya,2,3,2,Gagal/Retur,25500
+RSI80352,Lintas Cepat,Jayapura,7,6,5,Terkirim,58000
+RSI80353,Kilat Express,Medan,4,4,4,Terkirim,37500
+RSI80354,Nusa Kirim,Surabaya,2,3,2,Terkirim,26500
+RSI80355,Garuda Cargo,Surabaya,2,3,4,Terkirim,22000
+RSI80356,Nusa Kirim,Makassar,4.5,4,3,Terkirim,42500
+RSI80357,Lintas Cepat,Jayapura,7,6,6,Terkirim,54500
+RSI80358,Nusa Kirim,Jayapura,7,6,6,Terkirim,58000
+RSI80359,Garuda Cargo,Surabaya,2,3,3,Terkirim,23500
+RSI80360,Lintas Cepat,Jayapura,7,6,6,Gagal/Retur,57000
+RSI80361,Kilat Express,Denpasar,3,3,3,Dalam Perjalanan,31500
+RSI80362,Kilat Express,Jakarta,1,2,1,Terkirim,17500
+RSI80363,Kilat Express,Balikpapan,4,4,3,Tertunda,39000
+RSI80364,Nusa Kirim,Bandung,1.2,2,2,Terkirim,18500
+RSI80365,Garuda Cargo,Bandung,1.2,2,2,Terkirim,21500
+RSI80366,Lintas Cepat,Surabaya,2,3,3,Terkirim,27000
+RSI80367,Kilat Express,Surabaya,2,3,2,Terkirim,22500
+RSI80368,Kilat Express,Jayapura,7,6,6,Terkirim,55500
+RSI80369,Lintas Cepat,Surabaya,2,3,2,Tertunda,25000
+RSI80370,Nusa Kirim,Medan,4,4,3,Terkirim,35000
+RSI80371,Kilat Express,Medan,4,4,4,Terkirim,35000
+RSI80372,Lintas Cepat,Denpasar,3,3,4,Terkirim,33000
+RSI80373,Garuda Cargo,Medan,4,4,4,Terkirim,37500
+RSI80374,Lintas Cepat,Jayapura,7,6,5,Terkirim,57000
+RSI80375,Garuda Cargo,Bandung,1.2,2,2,Terkirim,17000
+RSI80376,Nusa Kirim,Surabaya,2,3,3,Terkirim,23000
+RSI80377,Garuda Cargo,Bandung,1.2,2,1,Terkirim,19000
+RSI80378,Garuda Cargo,Balikpapan,4,4,3,Terkirim,40000
+RSI80379,Kilat Express,Denpasar,3,3,6,Tertunda,32500
+RSI80380,Nusa Kirim,Medan,4,4,4,Terkirim,37500
+RSI80381,Lintas Cepat,Surabaya,2,3,3,Dalam Perjalanan,23000
+RSI80382,Nusa Kirim,Jakarta,1,2,1,Terkirim,20000
+RSI80383,Kilat Express,Medan,4,4,3,Tertunda,37500
+RSI80384,Kilat Express,Medan,4,4,4,Terkirim,35000
+RSI80385,Kilat Express,Denpasar,3,3,2,Terkirim,31500
+RSI80386,Garuda Cargo,Balikpapan,4,4,4,Terkirim,36000
+RSI80387,Nusa Kirim,Jakarta,1,2,1,Terkirim,20000
+RSI80388,Lintas Cepat,Jayapura,7,6,7,Terkirim,59000
+RSI80389,Garuda Cargo,Jakarta,1,2,2,Dalam Perjalanan,18500
+RSI80390,Nusa Kirim,Jakarta,1,2,1,Terkirim,20000
+RSI80391,Nusa Kirim,Surabaya,2,3,3,Terkirim,24500
+RSI80392,Lintas Cepat,Makassar,4.5,4,6,Terkirim,40500
+RSI80393,Lintas Cepat,Medan,4,4,4,Terkirim,38000
+RSI80394,Lintas Cepat,Balikpapan,4,4,3,Terkirim,39000
+RSI80395,Kilat Express,Medan,4,4,4,Terkirim,39500
+RSI80396,Garuda Cargo,Balikpapan,4,4,5,Dalam Perjalanan,36000
+RSI80397,Nusa Kirim,Medan,4,4,4,Terkirim,36500
+RSI80398,Nusa Kirim,Bandung,1.2,2,2,Terkirim,18500
+RSI80399,Kilat Express,Jayapura,7,6,6,Terkirim,55500
+RSI80400,Kilat Express,Surabaya,2,3,2,Gagal/Retur,25000
+RSI80401,Kilat Express,Denpasar,3,3,2,Terkirim,33000
+RSI80402,Kilat Express,Jakarta,1,2,1,Terkirim,19500
+RSI80403,Lintas Cepat,Jayapura,7,6,7,Terkirim,55500
+RSI80404,Kilat Express,Surabaya,2,3,5,Terkirim,25000
+RSI80405,Lintas Cepat,Jakarta,1,2,2,Terkirim,19000
+RSI80406,Lintas Cepat,Denpasar,3,3,2,Terkirim,32500
+RSI80407,Lintas Cepat,Bandung,1.2,2,1,Terkirim,21500
+RSI80408,Garuda Cargo,Jayapura,7,6,5,Terkirim,57500
+RSI80409,Kilat Express,Balikpapan,4,4,4,Dalam Perjalanan,39500
+RSI80410,Garuda Cargo,Makassar,4.5,4,4,Dalam Perjalanan,42500
+RSI80411,Nusa Kirim,Balikpapan,4,4,6,Dalam Perjalanan,36000
+RSI80412,Nusa Kirim,Jayapura,7,6,6,Terkirim,58000
+RSI80413,Lintas Cepat,Medan,4,4,6,Terkirim,37000
+RSI80414,Nusa Kirim,Balikpapan,4,4,4,Terkirim,39500
+RSI80415,Garuda Cargo,Bandung,1.2,2,2,Terkirim,20500
+RSI80416,Nusa Kirim,Bandung,1.2,2,4,Terkirim,17000
+RSI80417,Garuda Cargo,Denpasar,3,3,2,Terkirim,29500
+RSI80418,Kilat Express,Bandung,1.2,2,4,Dalam Perjalanan,18500
+RSI80419,Kilat Express,Makassar,4.5,4,4,Terkirim,40000
+RSI80420,Kilat Express,Denpasar,3,3,3,Terkirim,32500
+RSI80421,Kilat Express,Medan,4,4,4,Dalam Perjalanan,38500
+RSI80422,Garuda Cargo,Makassar,4.5,4,6,Dalam Perjalanan,40000
+RSI80423,Lintas Cepat,Makassar,4.5,4,4,Terkirim,39000
+RSI80424,Garuda Cargo,Makassar,4.5,4,3,Terkirim,41000
+RSI80425,Garuda Cargo,Jakarta,1,2,1,Terkirim,17500
+RSI80426,Lintas Cepat,Denpasar,3,3,3,Terkirim,30500
+RSI80427,Nusa Kirim,Medan,4,4,3,Terkirim,38500
+RSI80428,Garuda Cargo,Jayapura,7,6,6,Dalam Perjalanan,57000
+RSI80429,Nusa Kirim,Jakarta,1,2,5,Terkirim,16500
+RSI80430,Lintas Cepat,Denpasar,3,3,2,Terkirim,32500
+RSI80431,Kilat Express,Medan,4,4,5,Terkirim,36000
+RSI80432,Garuda Cargo,Balikpapan,4,4,4,Terkirim,37500
+RSI80433,Kilat Express,Jayapura,7,6,6,Tertunda,55000
+RSI80434,Nusa Kirim,Medan,4,4,3,Terkirim,39500
+RSI80435,Kilat Express,Balikpapan,4,4,4,Terkirim,38000
+RSI80436,Lintas Cepat,Jayapura,7,6,5,Dalam Perjalanan,59500
+RSI80437,Kilat Express,Makassar,4.5,4,4,Terkirim,43000
+RSI80438,Lintas Cepat,Medan,4,4,4,Terkirim,39500
+RSI80439,Kilat Express,Medan,4,4,4,Terkirim,38500
+RSI80440,Garuda Cargo,Jayapura,7,6,7,Terkirim,58000
+RSI80441,Garuda Cargo,Makassar,4.5,4,3,Terkirim,39500
+RSI80442,Lintas Cepat,Jakarta,1,2,2,Terkirim,18500
+RSI80443,Lintas Cepat,Bandung,1.2,2,2,Gagal/Retur,18000
+RSI80444,Nusa Kirim,Bandung,1.2,2,1,Terkirim,19000
+RSI80445,Nusa Kirim,Balikpapan,4,4,3,Terkirim,36000
+RSI80446,Garuda Cargo,Medan,4,4,4,Dalam Perjalanan,39500
+RSI80447,Nusa Kirim,Medan,4,4,4,Terkirim,36000
+RSI80448,Lintas Cepat,Jayapura,7,6,5,Gagal/Retur,56000
+RSI80449,Lintas Cepat,Surabaya,2,3,3,Terkirim,25000
+RSI80450,Lintas Cepat,Denpasar,3,3,3,Tertunda,33000
+RSI80451,Kilat Express,Balikpapan,4,4,4,Terkirim,35500
+RSI80452,Garuda Cargo,Surabaya,2,3,3,Terkirim,23500
+RSI80453,Lintas Cepat,Balikpapan,4,4,4,Terkirim,35000
+RSI80454,Garuda Cargo,Makassar,4.5,4,4,Dalam Perjalanan,39500
+RSI80455,Garuda Cargo,Medan,4,4,3,Terkirim,36000
+RSI80456,Kilat Express,Denpasar,3,3,3,Tertunda,30500
+RSI80457,Nusa Kirim,Jakarta,1,2,5,Terkirim,20500
+RSI80458,Garuda Cargo,Surabaya,2,3,2,Terkirim,22500
+RSI80459,Lintas Cepat,Balikpapan,4,4,3,Dalam Perjalanan,36500
+RSI80460,Kilat Express,Medan,4,4,7,Terkirim,36500
+RSI80461,Kilat Express,Denpasar,3,3,3,Terkirim,29000
+RSI80462,Garuda Cargo,Bandung,1.2,2,1,Tertunda,17500
+RSI80463,Garuda Cargo,Jayapura,7,6,6,Terkirim,57000
+RSI80464,Garuda Cargo,Makassar,4.5,4,3,Dalam Perjalanan,38500
+RSI80465,Nusa Kirim,Denpasar,3,3,2,Terkirim,29500
+RSI80466,Garuda Cargo,Denpasar,3,3,3,Terkirim,29500
+RSI80467,Nusa Kirim,Medan,4,4,4,Terkirim,37000
+RSI80468,Lintas Cepat,Balikpapan,4,4,5,Terkirim,37000
+RSI80469,Kilat Express,Balikpapan,4,4,3,Terkirim,38500
+RSI80470,Garuda Cargo,Medan,4,4,3,Terkirim,37500
+RSI80471,Garuda Cargo,Jayapura,7,6,6,Tertunda,56000
+RSI80472,Garuda Cargo,Bandung,1.2,2,1,Terkirim,18000
+RSI80473,Kilat Express,Jayapura,7,6,5,Terkirim,54500
+RSI80474,Garuda Cargo,Surabaya,2,3,3,Tertunda,24000
+RSI80475,Garuda Cargo,Balikpapan,4,4,4,Terkirim,37500
+RSI80476,Kilat Express,Jayapura,7,6,5,Tertunda,59000
+RSI80477,Nusa Kirim,Surabaya,2,3,6,Terkirim,26000
+RSI80478,Nusa Kirim,Jayapura,7,6,5,Terkirim,56500
+RSI80479,Kilat Express,Bandung,1.2,2,1,Terkirim,17000
+RSI80480,Garuda Cargo,Jakarta,1,2,1,Terkirim,19000
+RSI80481,Garuda Cargo,Makassar,4.5,4,4,Gagal/Retur,40500
+RSI80482,Lintas Cepat,Denpasar,3,3,6,Terkirim,32000
+RSI80483,Garuda Cargo,Medan,4,4,4,Terkirim,36000
+RSI80484,Nusa Kirim,Balikpapan,4,4,6,Terkirim,35500
+RSI80485,Lintas Cepat,Medan,4,4,4,Terkirim,36000
+RSI80486,Lintas Cepat,Bandung,1.2,2,1,Terkirim,21500
+RSI80487,Lintas Cepat,Makassar,4.5,4,6,Terkirim,40500
+RSI80488,Kilat Express,Surabaya,2,3,3,Terkirim,23000
+RSI80489,Nusa Kirim,Denpasar,3,3,3,Terkirim,33000
+RSI80490,Lintas Cepat,Jayapura,7,6,5,Terkirim,54500
+RSI80491,Nusa Kirim,Makassar,4.5,4,4,Tertunda,41500
+RSI80492,Lintas Cepat,Makassar,4.5,4,4,Terkirim,41000
+RSI80493,Lintas Cepat,Surabaya,2,3,5,Terkirim,25500
+RSI80494,Garuda Cargo,Balikpapan,4,4,3,Terkirim,38000
+RSI80495,Lintas Cepat,Medan,4,4,6,Terkirim,36000
+RSI80496,Garuda Cargo,Jakarta,1,2,2,Terkirim,17500
+RSI80497,Kilat Express,Jakarta,1,2,4,Terkirim,17500
+RSI80498,Kilat Express,Jayapura,7,6,6,Terkirim,55000
+RSI80499,Nusa Kirim,Denpasar,3,3,2,Terkirim,33000
+RSI80500,Kilat Express,Denpasar,3,3,2,Tertunda,32500

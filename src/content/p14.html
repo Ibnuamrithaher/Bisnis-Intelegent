@@ -52,7 +52,7 @@ YoY %          = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )
 Revenue PM     = CALCULATE ( [Revenue], DATEADD ( Dim_Tanggal[Date], -1, MONTH ) )
 MoM %          = DIVIDE ( [Revenue] - [Revenue PM], [Revenue PM] )
 Revenue YTD    = TOTALYTD ( [Revenue], Dim_Tanggal[Date] )
-Rata-rata 3 bln = AVERAGEX ( DATESINPERIOD ( Dim_Tanggal[Date], MAX ( Dim_Tanggal[Date] ), -3, MONTH ), [Revenue] )</code></pre></div>
+Rata-rata 3 bln = CALCULATE ( [Revenue], DATESINPERIOD ( Dim_Tanggal[Date], MAX ( Dim_Tanggal[Date] ), -3, MONTH ) ) / 3</code></pre></div>
  <div class="card"><h3>Daftar validasi</h3><div id="val"></div></div>
  <div class="card"><h3>Checklist</h3><div id="chk"></div></div>
  <div class="callout"><b class="t">Padanan Tableau</b>Table calculation: <i>Percent difference from</i> (previous), Year-over-Year growth quick table calc; atau <code>LOOKUP(SUM([Revenue]), -12)</code> pada data bulanan.</div>
@@ -133,17 +133,98 @@ $('#si-txt').innerHTML = `<b class="t">Pola musiman</b>Puncak <b>${BI.MON[hiI]}<
 /* Praktik */
 const dl = $('#dl');
 [['penjualan_fakta.csv', F], ['dim_produk.csv', star.dimProduk], ['dim_wilayah.csv', star.dimWilayah]].forEach(([n, r]) => dl.append(h('button', { class: 'btn pri', onclick: () => BI.download(n, r) }, '' + n)));
+/* Langkah kerja bergambar: screenshot diambil langsung dari Power BI Desktop saat mengerjakan praktikum ini */
+let figN = 0; // nomor gambar otomatis berurutan
+const fig = (n, img, cap, sm) => `<figure class="shot${sm ? ' sm' : ''}">${img}<figcaption><b>Gambar ${++figN}.</b> ${cap}</figcaption></figure>`;
+const tip = t => `<div class="tip"><b>Perhatikan:</b> ${t}</div>`;
+document.addEventListener('click', e => { const f = e.target.closest('figure.shot'); if (f) f.classList.toggle('zoom'); });
+$('#steps').classList.add('guide');
 BI.steps('#steps', [
-  { t: 'Muat penjualan', tm: '5\'', b: 'Muat <code>penjualan_fakta.csv</code> dan dimensi. Tipe Tanggal = Date.' },
-  { t: 'Buat tabel kalender', tm: '20\'', b: 'Modeling → New table → tempel DAX <i>Dim_Tanggal</i>. Tambah kolom Tahun, BulanNo, Bulan. <b>Sort by column</b>: Bulan oleh BulanNo.' },
-  { t: 'Relasi &amp; tandai', tm: '15\'', b: 'Hubungkan <code>Dim_Tanggal[Date]</code> 1→* <code>Fakta[Tanggal]</code>. Table tools → <b>Mark as date table</b>. Sembunyikan Fakta[Tanggal] dari tampilan laporan.' },
-  { t: 'Measure waktu', tm: '25\'', b: 'Revenue, Revenue LY, YoY %, Revenue PM, MoM %, Revenue YTD. Uji pada tabel (Bulan × measure) dan cocokkan dengan hitungan manual untuk 1 bulan.' },
-  { t: 'Grafik tren', tm: '20\'', b: 'Line chart: Axis = Bulan; Values = Revenue &amp; Revenue LY (garis putus-putus). Kartu YoY % dengan warna kondisional (hijau/merah).' },
-  { t: 'Validasi', tm: '10\'', b: 'Gunakan daftar validasi di bawah.' },
-  { t: 'Refleksi', tm: '5\'', b: 'Dalam kasus apa YoY menyesatkan? (mis. promo besar yang bergeser tanggal.)' }
+  { t: 'Muat tiga CSV dan rapikan nama tabel (10\')', b: `
+<p>Unduh <code>penjualan_fakta.csv</code> (1.500 transaksi 2023–2024), <code>dim_produk.csv</code>, dan <code>dim_wilayah.csv</code> lewat tombol di atas, lalu buka Power BI Desktop pada laporan kosong.</p>
+<ol class="sub"><li>Tab <b>Home</b> → panah kecil di bawah <b>Get data</b> (kotak 1) → <b>Text/CSV</b> (kotak 2). Ulangi untuk ketiga berkas.</li></ol>
+${fig(1, '<img src="img/p14/t01.jpg" alt="Menu Get data Text/CSV">', 'Klik panah kecil di bawah ikon <b>Get data</b>, bukan ikonnya. Ikonnya membuka jendela pencarian sumber yang jauh lebih panjang.')}
+<ol class="sub" start="2"><li>Pada jendela pratinjau pastikan <b>File Origin</b> = <i>65001: Unicode (UTF-8)</i> (kotak 1) dan <b>Delimiter</b> = <i>Comma</i> (kotak 2), lalu klik <b>Load</b> (kotak 3).</li></ol>
+${fig(2, '<img src="img/p14/t02.jpg" alt="Pratinjau penjualan_fakta.csv">', 'Pratinjau <code>penjualan_fakta.csv</code>: OrderID, Tanggal, WilayahID, ProdukID, PelangganID, Channel, Qty, HargaSatuan, Diskon, HPP, Pendapatan. Kolom angka rata kanan — tandanya tipe data sudah terbaca benar.')}
+<ol class="sub" start="3"><li>Bila sebuah berkas masuk dengan nama kolom <code>Column1, Column2, …</code>, baris judulnya belum dipromosikan. Buka <b>Home → Transform data</b>, pilih query yang bermasalah (kotak 1), lalu tab <b>Transform → Use First Row as Headers</b>. Nama kolom menjadi benar (kotak 2); tutup dengan <b>Close &amp; Apply</b> (kotak 3).</li></ol>
+${fig(3, '<img src="img/p14/t03.jpg" alt="Promosikan baris pertama menjadi judul kolom">', 'Pada percobaan ini <code>dim_wilayah.csv</code> masuk tanpa judul kolom. Setelah dipromosikan, kolomnya menjadi WilayahID, Wilayah, Zona.')}
+<ol class="sub" start="4"><li>Klik ganda nama tabel di panel <b>Data</b> dan ubah menjadi <b>Fakta</b>, <b>Produk</b>, dan <b>Wilayah</b>.</li></ol>
+${fig(4, '<img src="img/p14/t04.jpg" alt="Tiga tabel setelah diganti nama">', 'Tiga tabel siap pakai: Fakta, Produk, Wilayah.', 1)}
+${tip('Nama tabel ikut tertulis di setiap rumus DAX. Mengganti nama sekarang jauh lebih murah daripada setelah tujuh measure selesai ditulis.')}
+` },
+  { t: 'Tabel kalender Dim_Tanggal (15\')', b: `
+<p>Measure time intelligence menuntut satu tabel tanggal yang kontinu — satu baris untuk setiap hari, tanpa lompatan. Kolom <code>Fakta[Tanggal]</code> saja tidak cukup karena banyak hari tidak punya transaksi.</p>
+<ol class="sub"><li>Tab <b>Modeling</b> (kotak 1) → <b>New table</b> (kotak 2).</li></ol>
+${fig(5, '<img src="img/p14/t05.jpg" alt="Modeling New table">', 'Tombol <b>New table</b> ada di grup <i>Calculations</i> pada pita Modeling.')}
+<ol class="sub" start="2"><li>Tulis rumus <code>Dim_Tanggal</code> di formula bar lalu tekan Enter. Rumus lengkapnya ada pada kartu <i>Pola DAX time intelligence</i> di bawah.</li></ol>
+${fig(6, '<img src="img/p14/t06.jpg" alt="Rumus DAX Dim_Tanggal">', '<code>CALENDAR</code> membuat satu baris per hari dari 1 Jan 2023 sampai 31 Des 2024 (365 + 366 = 731 baris); <code>ADDCOLUMNS</code> menambahkan Tahun, BulanNo, Bulan, dan Kuartal.')}
+<ol class="sub" start="3"><li>Panel <b>Data</b> kini berisi tabel <b>Dim_Tanggal</b> dengan lima kolom (kotak merah).</li></ol>
+${fig(7, '<img src="img/p14/t07.jpg" alt="Kolom tabel Dim_Tanggal">', 'Ikon tabel Dim_Tanggal berbeda dari tabel biasa: itu penanda tabel kalkulasi (hasil rumus, bukan hasil muat data).', 1)}
+${tip('Rentang kalender harus menutupi seluruh tanggal pada tabel fakta. Jika data berkembang sampai 2025, perlebar argumen CALENDAR atau gunakan MIN/MAX dari kolom tanggal fakta.')}
+` },
+  { t: 'Urutkan bulan dan tandai sebagai date table (10\')', b: `
+<ol class="sub"><li>Klik kolom <b>Bulan</b> di panel Data, lalu tab <b>Column tools</b> → <b>Sort by column</b> (kotak atas) → pilih <b>BulanNo</b> (kotak bawah).</li></ol>
+${fig(8, '<img src="img/p14/t08.jpg" alt="Sort by column Bulan oleh BulanNo">', 'Tanpa langkah ini sumbu grafik terurut alfabetis: Apr, Aug, Dec, Feb, … Setelah diurutkan oleh BulanNo, urutannya kembali Jan–Des.')}
+<ol class="sub" start="2"><li>Pilih tabel <b>Dim_Tanggal</b>, lalu <b>Table tools → Mark as date table</b>. Nyalakan sakelar (kotak atas), pilih kolom <b>Date</b> (kotak tengah) hingga muncul <i>Validated successfully</i>, lalu <b>Save</b> (kotak bawah).</li></ol>
+${fig(9, '<img src="img/p14/t09.jpg" alt="Dialog Mark as a date table">', 'Setelah ditandai, fungsi seperti TOTALYTD dan SAMEPERIODLASTYEAR boleh dipanggil tanpa argumen kalender tambahan.')}
+${tip('Validasi gagal bila kolom tanggal berisi nilai kosong, nilai ganda, atau rentangnya terputus. Itu sebabnya kalender dibuat dengan CALENDAR, bukan disalin dari kolom tanggal fakta.')}
+` },
+  { t: 'Relasi bintang (10\')', b: `
+<ol class="sub"><li><b>Modeling → Manage relationships → New relationship</b>. Isi <b>From table</b> = <i>Fakta</i> (kotak 1) lalu klik judul kolom <b>Tanggal</b> pada pratinjau (kotak 2); <b>To table</b> = <i>Dim_Tanggal</i> (kotak 3) dan kolom <b>Date</b> (kotak 4). Pastikan Cardinality <i>Many to one (*:1)</i> dan <b>Make this relationship active</b> tercentang, lalu <b>Save</b> (kotak 5).</li></ol>
+${fig(10, '<img src="img/p14/t10.jpg" alt="Dialog New relationship Fakta ke Dim_Tanggal">', 'Pratinjau tabel bisa digeser ke kanan lewat scrollbar horizontal untuk menemukan kolom yang letaknya jauh.')}
+<ol class="sub" start="2"><li>Ulangi untuk <code>Fakta[WilayahID] → Wilayah[WilayahID]</code>. Relasi <code>Fakta[ProdukID] → Produk[ProdukID]</code> umumnya sudah terbentuk otomatis saat pemuatan. Hasil akhir: tiga relasi berstatus <i>Active</i> (kotak 2).</li></ol>
+${fig(11, '<img src="img/p14/t11.jpg" alt="Daftar tiga relasi aktif">', 'Skema bintang: satu tabel fakta di tengah, tiga tabel dimensi mengelilinginya. Arah filter selalu dari dimensi ke fakta.')}
+${tip('Autodetect kerap melewatkan relasi tanggal karena tipe datanya date/time di satu sisi dan date di sisi lain. Buat relasi tanggal secara manual.')}
+` },
+  { t: 'Tujuh measure time intelligence (25\')', b: `
+<ol class="sub"><li>Tab <b>Home</b> → <b>New measure</b> (kotak merah).</li></ol>
+${fig(12, '<img src="img/p14/t12.jpg" alt="Tombol New measure pada pita Home">', 'Setelah satu measure dibuat, pita berpindah ke tab <i>Measure tools</i>. Klik tab <b>Home</b> lagi sebelum menekan New measure berikutnya.')}
+<ol class="sub" start="2"><li>Tulis rumus di formula bar lalu Enter. Ketujuh rumus lengkap ada pada kartu <i>Pola DAX time intelligence</i> di bawah.</li></ol>
+${fig(13, '<img src="img/p14/t13.jpg" alt="Formula bar measure Revenue">', 'Measure pertama: <code>Revenue = SUM ( Fakta[Pendapatan] )</code>. Pastikan <i>Home table</i>-nya Fakta supaya measure tidak tercecer di beberapa tabel.')}
+<ol class="sub" start="3"><li>Setelah selesai, panel Data memuat tujuh measure berikon kalkulator (kotak merah): MoM %, Rata-rata 3 bln, Revenue, Revenue LY, Revenue PM, Revenue YTD, dan YoY %.</li></ol>
+${fig(14, '<img src="img/p14/t14.jpg" alt="Tujuh measure pada panel Data">', 'Measure selalu tampil berurutan abjad dan bercampur dengan kolom biasa; ikon kalkulator yang membedakannya.', 1)}
+<ol class="sub" start="4"><li>Pilih measure <b>YoY %</b> (kotak 1) lalu pada tab <b>Measure tools</b> set <b>Format</b> = <i>Percentage</i> dengan 1 desimal (kotak 2). Ulangi untuk <b>MoM %</b>.</li></ol>
+${fig(15, '<img src="img/p14/t15.jpg" alt="Format measure sebagai Percentage">', 'Tanpa format persen, DIVIDE menghasilkan 0,695 — benar secara angka tetapi sulit dibaca pada kartu KPI.')}
+${tip('Gunakan DIVIDE, bukan tanda bagi. DIVIDE mengembalikan kosong bila penyebutnya nol, sehingga grafik tidak rusak oleh error pembagian.')}
+` },
+  { t: 'Kartu KPI dan filter tahun (10\')', b: `
+<ol class="sub"><li>Klik kanvas kosong, pilih visual <b>Card</b> di galeri (kotak kiri atas), lalu centang measure <b>Revenue</b> di panel Data (kotak kanan) sehingga masuk ke sumur <b>Value</b> (kotak tengah).</li></ol>
+${fig(16, '<img src="img/p14/t16.jpg" alt="Membangun visual Card dengan measure Revenue">', 'Mencentang field di panel Data sama hasilnya dengan menyeretnya ke sumur Value, tetapi jauh lebih cepat.')}
+<ol class="sub" start="2"><li>Rapikan ukuran lewat panel <b>Format</b>: ketik <code>size</code> pada kotak pencarian (kotak atas), lalu isi <b>Height</b> 88 dan <b>Width</b> 300 (kotak bawah).</li></ol>
+${fig(17, '<img src="img/p14/t17.jpg" alt="Format Properties Size">', 'Angka pada Size dan Position memakai satuan logis kanvas 1280 × 720, bukan piksel layar.')}
+<ol class="sub" start="3"><li>Ketik <code>position</code> pada kotak pencarian yang sama lalu isi <b>Horizontal</b> dan <b>Vertical</b>. Empat kartu memakai Vertical 58 dengan Horizontal 16, 330, 644, dan 958.</li></ol>
+${fig(18, '<img src="img/p14/t18.jpg" alt="Format Properties Position">', 'Mengatur posisi lewat angka membuat keempat kartu rata sempurna — jauh lebih rapi daripada menyeret dengan mouse.')}
+<ol class="sub" start="4"><li>Ulangi untuk <b>Revenue YTD</b>, <b>YoY %</b>, dan <b>MoM %</b>.</li></ol>
+${fig(19, '<img src="img/p14/t19.jpg" alt="Empat kartu KPI">', 'Empat kartu KPI untuk tahun 2024: Revenue 1,18 miliar, Revenue YTD 1,18 miliar, YoY % 69,5%, MoM % 10,5%.')}
+<ol class="sub" start="5"><li>Seret <code>Dim_Tanggal[Tahun]</code> ke <b>Filters on this page</b> (kotak atas), ubah <b>Filter type</b> menjadi <i>Basic filtering</i> (kotak tengah), lalu centang <b>2024</b> (kotak bawah).</li></ol>
+${fig(20, '<img src="img/p14/t20.jpg" alt="Filter halaman Tahun = 2024">', 'Jumlah hari di sebelah kanan (365 dan 366) berasal dari tabel kalender — bukti kalender 2024 sudah lengkap termasuk 29 Februari.', 1)}
+${tip('Memakai kotak pencarian panel Format jauh lebih aman daripada menggulir dan membuka-tutup bagian: posisi bagian berubah-ubah mengikuti jenis visual yang sedang dipilih.')}
+` },
+  { t: 'Grafik tren dan tabel validasi (15\')', b: `
+<ol class="sub"><li>Line chart: X-axis = <b>Bulan</b>, Y-axis = <b>Revenue</b> dan <b>Revenue LY</b> (Height 250, Width 620, Horizontal 16, Vertical 154). Di sebelahnya Table berisi Bulan, Revenue, Revenue LY, dan YoY % (Width 614, Horizontal 650).</li></ol>
+${fig(21, '<img src="img/p14/t21.jpg" alt="Line chart dan tabel Revenue vs Revenue LY">', 'Grafik dan tabel saling memvalidasi: Januari 70.811.650 vs 48.731.100 = +45,3%; total 2024 1.182.658.550 vs 697.624.400 = +69,5%. Cocokkan satu baris dengan hitungan manual sebelum melanjutkan.')}
+<ol class="sub" start="2"><li>Pada percobaan ini garis <b>Rata-rata 3 bln</b> mula-mula tampak rata di nol. Pilih measure itu di panel Data, klik formula bar, dan ganti rumusnya menjadi versi <code>CALCULATE ( … ) / 3</code>.</li></ol>
+${fig(22, '<img src="img/p14/t22.jpg" alt="Rumus rata-rata 3 bulan yang diperbaiki">', 'Rumus lama memakai AVERAGEX atas DATESINPERIOD, sehingga yang dirata-rata adalah pendapatan <i>per hari</i> (sekitar 1,3 juta) — skalanya 30 kali lebih kecil daripada Revenue bulanan.')}
+<ol class="sub" start="3"><li>Line chart kedua: X-axis = Bulan, Y-axis = Revenue dan Rata-rata 3 bln (Vertical 412). Di sebelahnya Table berisi Kuartal, Revenue, dan Revenue YTD.</li></ol>
+${fig(23, '<img src="img/p14/t23.jpg" alt="Rata-rata bergerak dan tabel kuartal">', 'Garis rata-rata bergerak kini sebanding dengan Revenue dan jelas lebih halus. Kolom Revenue YTD pada tabel kuartal bertambah terus: 285,9 jt → 542,8 jt → 835,0 jt → 1.182,7 jt, dan angka Q4 sama dengan Total.')}
+${tip('Rata-rata bergerak selalu tertinggal dari data aslinya. Itu konsekuensi wajar, bukan kesalahan: gunakan untuk melihat arah tren, bukan untuk membaca nilai bulan berjalan.')}
+` },
+  { t: 'Judul, catatan sumber, dan simpan (5\')', b: `
+<ol class="sub"><li><b>Home → Text box</b> (kotak merah).</li></ol>
+${fig(24, '<img src="img/p14/t24.jpg" alt="Tombol Text box pada pita Home">', 'Text box adalah visual biasa: ia punya Size dan Position seperti grafik lain.')}
+<ol class="sub" start="2"><li>Ketik judul, blok teksnya, atur ukuran font 20 dan tebal, lalu rapikan lewat Format: <code>size</code> Height 44 / Width 900 dan <code>position</code> Horizontal 16 / Vertical 6.</li></ol>
+${fig(25, '<img src="img/p14/t25.jpg" alt="Judul dashboard">', 'Judul menyebut periode yang dibandingkan, sehingga pembaca tahu konteks angka tanpa bertanya.', 1)}
+<ol class="sub" start="3"><li>Tambahkan satu text box lagi di bagian bawah kanvas untuk catatan sumber data dan cara refresh (Height 28, Width 1100, Horizontal 16, Vertical 674).</li></ol>
+<ol class="sub" start="4"><li><b>Ctrl+S</b> → isi <b>Name</b> (kotak merah). Untuk memilih folder sendiri, klik <b>More options… → Browse this device</b>. Simpan sebagai <code>P14_TimeIntelligence.pbix</code>.</li></ol>
+${fig(26, '<img src="img/p14/t26.jpg" alt="Dialog Save this file">', 'Beri nama berkas sesuai pertemuan supaya mudah ditelusuri saat pengumpulan tugas.', 1)}
+${fig(27, '<img src="img/p14/t27.jpg" alt="Bilah judul setelah penyimpanan">', 'Bilah judul berubah menjadi nama berkas disertai waktu penyimpanan terakhir — tanda penyimpanan berhasil.', 1)}
+<ol class="sub" start="5"><li>Terakhir, jalankan <i>Daftar validasi</i> dan <i>Checklist</i> di bawah.</li></ol>
+${fig(28, '<img src="img/p14/t28.jpg" alt="Dashboard Time Intelligence selesai">', 'Hasil akhir: empat kartu KPI, dua line chart tren, dua tabel validasi, judul, dan catatan sumber dalam satu halaman.')}
+${tip('Simpan berkas .pbix di folder yang sama dengan ketiga CSV. Jika CSV dipindahkan, Power BI akan meminta jalur baru pada setiap Refresh.')}
+` }
 ]);
-BI.checklist('#val', ['Tabel kalender kontinu (jumlah baris = jumlah hari)', 'Rentang mencakup seluruh data fakta', 'Tidak ada tanggal duplikat', 'Ditandai sebagai Date Table', 'Bulan terurut Jan–Des (Sort by column)', 'Periode terakhir belum lengkap tidak dibandingkan dengan periode penuh'], 'p14val');
-BI.checklist('#chk', ['Dim_Tanggal dibuat dan berelasi', 'YoY, MoM, YTD berfungsi dan diverifikasi', 'Line chart 2 tahun tampil', 'Kartu growth dengan warna kondisional', 'Validasi periode selesai'], 'p14');
+BI.checklist('#val', ['Tabel kalender kontinu: 731 baris untuk 2023–2024', 'Rentang kalender mencakup seluruh tanggal tabel fakta', 'Tidak ada tanggal duplikat pada Dim_Tanggal', 'Dim_Tanggal ditandai sebagai Date Table pada kolom Date', 'Bulan terurut Jan–Des (Sort by column = BulanNo)', 'Total tabel bulanan sama dengan kartu Revenue', 'Revenue YTD kuartal terakhir sama dengan Total Revenue', 'Periode berjalan yang belum lengkap tidak dibandingkan dengan periode penuh'], 'p14val');
+BI.checklist('#chk', ['Tiga CSV termuat dan tabel dinamai Fakta, Produk, Wilayah', 'Dim_Tanggal dibuat dengan CALENDAR + ADDCOLUMNS', 'Bulan diurutkan oleh BulanNo', 'Dim_Tanggal ditandai sebagai date table', 'Tiga relasi aktif (Tanggal, ProdukID, WilayahID)', 'Tujuh measure dibuat dan YoY %/MoM % berformat persen', 'Empat kartu KPI dirapikan lewat Size & Position', 'Filter halaman Tahun = 2024 aktif', 'Dua line chart tren tampil dengan Bulan terurut benar', 'Rata-rata 3 bln sebanding skalanya dengan Revenue', 'Judul dan catatan sumber ditambahkan', 'File disimpan sebagai P14_TimeIntelligence.pbix'], 'p14');
 
 BI.quiz('#quiz', [
   { q: 'Tabel kalender untuk time intelligence harus…', o: ['Berisi hanya hari kerja', 'Kontinu dan unik', 'Satu baris per bulan', 'Tidak berelasi'], a: 1, e: 'Setiap hari harus ada tepat sekali.' },

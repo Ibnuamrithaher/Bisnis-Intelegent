@@ -51,7 +51,11 @@ Terkirim Tepat Waktu = CALCULATE ( [Jumlah Pengiriman], Logistik[Status] = "Terk
 On-time % = DIVIDE ( [Terkirim Tepat Waktu], [Terkirim] )
 Error Rate = DIVIDE ( CALCULATE ( [Jumlah Pengiriman], Logistik[Status] = "Gagal/Retur" ), [Jumlah Pengiriman] )
 Rata-rata Hari Kirim = AVERAGE ( Logistik[AktualHari] )
-Status Stok = IF ( MIN ( Stok[Stok] ) &lt; MIN ( Stok[StokMinimum] ), "Kritis", "Aman" )</code></pre></div>
+Pengecualian = CALCULATE ( [Jumlah Pengiriman],
+                 Logistik[Status] IN { "Tertunda", "Gagal/Retur" } )
+
+Status Stok = IF ( MIN ( Stok[Stok] ) &lt; MIN ( Stok[StokMinimum] ), "Kritis", "Aman" )
+SKU Kritis  = COUNTROWS ( FILTER ( Stok, Stok[Stok] &lt; Stok[StokMinimum] ) )</code></pre></div>
  <div class="card"><h3>Aturan warna</h3><div id="rule"></div></div>
  <div class="card"><h3>Checklist</h3><div id="chk"></div></div>
  <div class="callout"><b class="t">Padanan Tableau</b>Parameter ambang + calculated field status; Dashboard Actions untuk filter; Data Source → Refresh schedule di Tableau Cloud.</div>
@@ -132,17 +136,98 @@ $('#stk-txt').innerHTML = `<b class="t">${crit.length} SKU di bawah stok minimum
 /* Praktik */
 const dl = $('#dl');
 dl.append(h('button', { class: 'btn pri', onclick: () => BI.download('data_logistik.csv', LOG) }, 'data_logistik.csv'), h('button', { class: 'btn pri', onclick: () => BI.download('data_stok.csv', STK) }, 'data_stok.csv'));
+/* Langkah kerja bergambar: screenshot diambil langsung dari Power BI Desktop saat mengerjakan praktikum ini */
+let figN = 0; // nomor gambar otomatis berurutan
+const fig = (n, img, cap, sm) => `<figure class="shot${sm ? ' sm' : ''}">${img}<figcaption><b>Gambar ${++figN}.</b> ${cap}</figcaption></figure>`;
+const tip = t => `<div class="tip"><b>Perhatikan:</b> ${t}</div>`;
+document.addEventListener('click', e => { const f = e.target.closest('figure.shot'); if (f) f.classList.toggle('zoom'); });
+$('#steps').classList.add('guide');
 BI.steps('#steps', [
-  { t: 'Muat data', tm: '5\'', b: 'Muat dua CSV. Pastikan AktualHari &amp; EstimasiHari Number.' },
-  { t: 'Measure operasional', tm: '20\'', b: 'Buat measure pada kotak di atas; uji On-time % terhadap hitungan manual di Excel (filter Terkirim).' },
-  { t: 'Status per kurir', tm: '20\'', b: 'Stacked bar 100% Status per Kurir (Legend = Status). Atur warna: Terkirim hijau, Dalam Perjalanan biru, Tertunda kuning, Gagal merah.' },
-  { t: 'Alert &amp; stok', tm: '20\'', b: 'Tabel pengecualian (filter Status ∈ Tertunda, Gagal). Conditional formatting aturan warna (lihat di bawah) + ikon. Bullet/KPI untuk stok vs minimum (visual KPI atau gauge).' },
-  { t: 'Refresh &amp; layout', tm: '20\'', b: 'Letakkan alert di kiri atas; tampilkan "Terakhir diperbarui" (measure <code>NOW()</code> pada refresh). Di Service: Scheduled refresh / Automatic page refresh (Premium).' },
-  { t: 'Uji skenario', tm: '10\'', b: 'Ubah 20 baris Lintas Cepat jadi Tertunda di CSV, refresh: apakah alert terlihat dalam 5 detik?' },
-  { t: 'Refleksi', tm: '5\'', b: 'Aksi apa yang bisa diambil koordinator dari tiap visual?' }
+  { t: 'Muat dua CSV dan rapikan model (10\')', b: `
+<p>Unduh <code>data_logistik.csv</code> (500 pengiriman) dan <code>data_stok.csv</code> (10 SKU) dari tombol di atas, lalu buka Power BI Desktop pada laporan kosong.</p>
+<ol class="sub"><li>Tab <b>Home</b> → panah kecil di bawah <b>Get data</b> (kotak 1) → <b>Text/CSV</b> (kotak 2). Ulangi untuk berkas kedua.</li></ol>
+${fig(1, '<img src="img/p13/l01.jpg" alt="Menu Get data Text/CSV">', 'Panah kecil di bawah ikon Get data membuka daftar <i>Common data sources</i>. Mengklik ikonnya langsung justru membuka jendela pencarian sumber yang jauh lebih panjang.')}
+<ol class="sub" start="2"><li>Pada jendela pratinjau, pastikan <b>File Origin</b> = <i>65001: Unicode (UTF-8)</i> (kotak 1) dan <b>Delimiter</b> = <i>Comma</i> (kotak 2), lalu klik <b>Load</b> (kotak 3).</li></ol>
+${fig(2, '<img src="img/p13/l02.jpg" alt="Pratinjau data_logistik.csv">', 'Pratinjau <code>data_logistik.csv</code>: Resi, Kurir, KotaTujuan, JarakSkala, EstimasiHari, AktualHari, Status, Biaya. Kolom angka sudah rata kanan — tanda tipe datanya terbaca benar.')}
+<ol class="sub" start="3"><li>Kedua tabel masuk dengan nama <code>data_logistik</code> dan <code>data_stok</code>. Klik kanan nama tabel di panel <b>Data</b> (kotak 1) → <b>Rename</b> (kotak 2); ubah menjadi <b>Logistik</b> dan <b>Stok</b> supaya rumus DAX lebih pendek.</li></ol>
+${fig(3, '<img src="img/p13/l03.jpg" alt="Menu klik kanan tabel untuk Rename">', 'Rename hanya mengubah nama tabel di model, bukan nama berkas CSV.', true)}
+${tip('kedua tabel <b>tidak perlu direlasikan</b>. Logistik memantau pengiriman, Stok memantau persediaan; keduanya dibaca terpisah pada dashboard yang sama. Jangan memaksakan relasi hanya karena dua tabel ada di satu model.')}` },
+
+  { t: 'Sembilan measure operasional (20\')', b: `
+<p>Semua angka dashboard berasal dari measure, bukan kolom mentah. Rumus lengkapnya ada di kotak <b>Measure operasional</b> di bawah halaman ini — salin satu per satu.</p>
+<ol class="sub"><li>Pilih tabel <b>Logistik</b> di panel Data, lalu <b>Home</b> → <b>New measure</b> (kotak 1). Pita berubah menjadi <b>Measure tools</b>. Nama measure diketik di kotak <b>Name</b> (kotak 2) atau langsung di depan tanda <code>=</code> pada bilah rumus (kotak 3).</li></ol>
+${fig(4, '<img src="img/p13/l04.jpg" alt="Bilah rumus measure Jumlah Pengiriman">', 'Measure pertama: <code>Jumlah Pengiriman = COUNTROWS ( Logistik )</code>. Tekan Enter atau klik tanda centang untuk menyimpan.')}
+<ol class="sub" start="2"><li>Buat tujuh measure berikutnya pada tabel <b>Logistik</b>: <code>Terkirim</code>, <code>Terkirim Tepat Waktu</code>, <code>On-time %</code>, <code>Error Rate</code>, <code>Rata-rata Hari Kirim</code>, <code>Pengecualian</code>. Lalu pilih tabel <b>Stok</b> dan buat <code>Status Stok</code> serta <code>SKU Kritis</code>.</li>
+<li>Khusus <code>On-time %</code> dan <code>Error Rate</code>: dengan measure itu terpilih, buka <b>Measure tools</b> dan ubah <b>Format</b> menjadi <i>Percentage</i> dengan <b>1</b> angka desimal (kotak 2). Tanpa langkah ini kartu akan menampilkan 0,816 — bukan 81,6%.</li></ol>
+${fig(5, '<img src="img/p13/l05.jpg" alt="Format Percentage satu desimal">', 'Nama measure (kotak 1) dan pengaturan format (kotak 2). Format melekat pada measure, jadi semua visual yang memakainya ikut berubah.')}
+${fig(6, '<img src="img/p13/l06.jpg" alt="Panel Data berisi sembilan measure">', 'Panel Data setelah selesai. Ikon kalkulator menandai measure; tujuh pada Logistik dan dua pada Stok.', true)}
+${tip('<code>Terkirim Tepat Waktu</code> membandingkan dua kolom baris per baris, sehingga harus memakai <code>FILTER</code>, bukan sekadar argumen filter biasa. <code>CALCULATE ( [Jumlah Pengiriman], Logistik[AktualHari] &lt;= Logistik[EstimasiHari] )</code> akan ditolak Power BI.')}` },
+
+  { t: 'Empat kartu KPI (10\')', b: `
+<p>Baris paling atas dashboard operasional menjawab satu pertanyaan: <i>apakah hari ini normal?</i></p>
+<ol class="sub"><li>Klik area kosong kanvas, lalu pilih visual <b>Card</b> (kotak 2 pada gambar galeri). Centang satu measure di panel Data. Ulangi empat kali untuk <code>On-time %</code>, <code>Error Rate</code>, <code>Rata-rata Hari Kirim</code>, dan <code>Pengecualian</code>.</li></ol>
+${fig(7, '<img src="img/p13/l07.jpg" alt="Galeri visual Power BI">', 'Tiga visual yang dipakai sepanjang praktikum ini: 1 = 100% stacked bar, 2 = Card, 3 = Table.', true)}
+<ol class="sub" start="2"><li>Rapikan dengan angka, bukan dengan tarikan mouse: pilih tiap kartu, buka <b>Format visual</b> → tab <b>General</b> → <b>Properties</b> → <b>Size</b> dan <b>Position</b>, lalu isi <b>Height 88</b>, <b>Width 300</b>, <b>Vertical 58</b>, dan <b>Horizontal</b> 16 / 330 / 644 / 958.</li></ol>
+${fig(8, '<img src="img/p13/l08.jpg" alt="Empat kartu KPI">', 'Hasilnya: On-time % 81,6% (kotak 1), Error Rate 6,0% (kotak 2), Rata-rata Hari Kirim 3,47 (kotak 3), Pengecualian 74 (kotak 4). Cocokkan dengan angka Anda sebelum lanjut.')}
+${tip('bagian <b>Properties</b> menutup kembali setiap kali Anda memilih visual lain. Itu normal — buka lagi General → Properties untuk visual berikutnya.')}` },
+
+  { t: 'Status pengiriman per kurir (20\')', b: `
+<p>Pertanyaan koordinator: <i>kurir mana yang bermasalah?</i> 100% stacked bar menyamakan panjang semua batang sehingga <b>komposisi</b> status langsung terbandingkan, meski jumlah kiriman tiap kurir berbeda.</p>
+<ol class="sub"><li>Pilih visual <b>100% stacked bar chart</b> (kotak 1 pada Gambar 7). Isi <b>Y-axis</b> = <code>Kurir</code> (kotak 1), <b>X-axis</b> = <code>Jumlah Pengiriman</code> (kotak 2), <b>Legend</b> = <code>Status</code> (kotak 3).</li></ol>
+${fig(9, '<img src="img/p13/l09.jpg" alt="Sumur data 100% stacked bar">', 'Status harus masuk ke sumur <b>Legend</b>, bukan ke Y-axis. Legend-lah yang memecah batang menjadi empat segmen warna.')}
+<ol class="sub" start="2"><li>Warna bawaan tidak bermakna. Buka <b>Format visual</b> → <b>Bars</b> → <b>Apply settings to</b> → <b>Series</b>, lalu pilih seri satu per satu (kotak 1).</li></ol>
+${fig(10, '<img src="img/p13/l10.jpg" alt="Dropdown Series pada Format visual">', 'Warna diatur per seri. Untuk tiap seri: <b>Color</b> → <b>More colors…</b> → isi kode heks.', true)}
+<ol class="sub" start="3"><li>Pakai kode ini: Terkirim <code>#107C10</code> hijau, Dalam Perjalanan <code>#0078D4</code> biru, Tertunda <code>#F2C811</code> kuning, Gagal/Retur <code>#D13438</code> merah. Terakhir atur Height 250, Width 620, Horizontal 16, Vertical 154.</li></ol>
+${fig(11, '<img src="img/p13/l11.jpg" alt="Hasil 100% stacked bar per kurir">', 'Lintas Cepat dan Nusa Kirim punya pita merah + kuning paling lebar — keduanya yang perlu ditelepon lebih dulu.')}
+${tip('setelah menekan Enter pada kotak heks, jendela pemilih warna <b>tetap terbuka</b>. Tekan Esc dua kali sebelum memilih seri berikutnya, kalau tidak klik Anda akan mendarat di jendela itu dan warna seri berikutnya gagal berubah.')}` },
+
+  { t: 'Daftar pengecualian yang bisa ditindak (10\')', b: `
+<p>KPI memberi tahu <i>bahwa</i> ada masalah; daftar pengecualian memberi tahu <i>nomor resi mana</i> yang harus dikejar.</p>
+<ol class="sub"><li>Buat visual <b>Table</b> (kotak 3 pada Gambar 7) dengan kolom <code>Resi</code>, <code>Kurir</code>, <code>KotaTujuan</code>, <code>Status</code>, <code>EstimasiHari</code>, <code>AktualHari</code>.</li>
+<li>Dengan tabel itu terpilih, buka panel <b>Filters</b> → kartu <b>Status</b> di bagian <i>Filters on this visual</i> (kotak 1), lalu centang <b>Gagal/Retur</b> (kotak 2) dan <b>Tertunda</b> (kotak 3).</li></ol>
+${fig(12, '<img src="img/p13/l12.jpg" alt="Kartu filter Status">', 'Angka di sebelah tiap nilai adalah jumlah barisnya: Dalam Perjalanan 79, Gagal/Retur 30, Terkirim 347, Tertunda 44. Total 500 — gunakan untuk memastikan data Anda utuh.', true)}
+<ol class="sub" start="3"><li>Atur Height 250, Width 614, Horizontal 650, Vertical 154.</li></ol>
+${fig(13, '<img src="img/p13/l13.jpg" alt="Tabel pengecualian">', 'Tabel hanya menyisakan 74 baris yang perlu ditindak. Kolom EstimasiHari dan AktualHari bersanding sehingga keterlambatan langsung terbaca.')}
+${tip('filter ini adalah <b>visual-level filter</b>: hanya tabel ini yang tersaring. Kartu KPI di atasnya tetap menghitung seluruh 500 pengiriman — memang itu yang diinginkan.')}` },
+
+  { t: 'Tabel kurir dengan aturan warna (15\')', b: `
+<p>Inilah inti pertemuan ini: ambang SLA diterjemahkan menjadi warna yang sama persis dengan tabel <b>Aturan warna</b> di bawah halaman.</p>
+<ol class="sub"><li>Buat visual <b>Table</b> berisi <code>Kurir</code>, <code>Jumlah Pengiriman</code>, <code>On-time %</code>, <code>Pengecualian</code>. Atur Height 250, Width 620, Horizontal 16, Vertical 412.</li>
+<li>Pilih tabel itu, lalu <b>Format visual</b> → <b>Cell elements</b>. Pada <b>Series</b> pilih <code>On-time %</code> (kotak 1), nyalakan <b>Background color</b> (kotak 2), lalu klik tombol <b>fx</b> di bawahnya (kotak 3).</li></ol>
+${fig(14, '<img src="img/p13/l14.jpg" alt="Cell elements pada Format visual">', 'Tombol <b>fx</b> masih abu-abu selama toggle masih <i>Off</i>. Nyalakan dulu toggle-nya, baru fx bisa diklik.', true)}
+<ol class="sub" start="3"><li>Pada jendela yang terbuka, ubah <b>Format style</b> menjadi <b>Rules</b> (kotak 1) — bawaannya <i>Gradient</i>. Pastikan <b>What field should we base this on?</b> = <code>On-time %</code> (kotak 2).</li>
+<li>Isi tiga aturan (kotak 3). Karena <code>On-time %</code> bernilai pecahan 0–1, satuan tiap sisi harus <b>Number</b>, bukan Percent:
+<br>• <code>&gt;= 0</code> dan <code>&lt; 0,8</code> → merah <code>#F5B7B1</code>
+<br>• <code>&gt;= 0,8</code> dan <code>&lt; 0,9</code> → kuning <code>#F9E79F</code>
+<br>• <code>&gt;= 0,9</code> dan <code>&lt; 1,1</code> → hijau <code>#ABEBC6</code></li></ol>
+${fig(15, '<img src="img/p13/l15.jpg" alt="Jendela aturan conditional formatting">', 'Tiga aturan selesai. Batas atas 1,1 dipakai supaya kurir dengan on-time 100% tetap tercakup; kalau ditulis 1 saja, nilai tepat 1 jatuh di luar semua aturan dan selnya tak berwarna.')}
+${fig(16, '<img src="img/p13/l16.jpg" alt="Tabel kurir berwarna">', 'Hasil: Garuda Cargo 91,7% hijau, Kilat Express 88,2% kuning, Lintas Cepat dan Nusa Kirim 73,6% merah. Baris Total 81,6% sengaja tidak diwarnai karena <b>Apply to</b> dibiarkan <i>Values only</i>.')}
+${tip('warna saja tidak cukup (lihat bagian Teori nomor 3). Pada tugas, tambahkan kolom teks status atau nyalakan <b>Icons</b> pada Cell elements agar tabel tetap terbaca oleh pengguna buta warna dan saat dicetak hitam-putih.')}` },
+
+  { t: 'Tabel stok dan status kritis (10\')', b: `
+<p>Persediaan dipantau dengan pertanyaan biner: <i>apakah stok sudah di bawah minimum?</i></p>
+<ol class="sub"><li>Sebelum membuat visualnya, matikan agregasi kolom angka: klik kolom <code>Stok</code> di panel Data (kotak 1), buka tab <b>Column tools</b>, lalu ubah <b>Summarization</b> menjadi <b>Don't summarize</b> (kotak 2). Ulangi untuk <code>StokMinimum</code>, <code>EstimasiHari</code>, dan <code>AktualHari</code>.</li></ol>
+${fig(17, '<img src="img/p13/l17.jpg" alt="Summarization Dont summarize">', 'Tanpa langkah ini kepala kolom akan berbunyi “Sum of Stok”. Jumlah stok antar gudang tidak punya arti — yang dibutuhkan nilai per baris.')}
+<ol class="sub" start="2"><li>Buat visual <b>Table</b> berisi <code>Produk</code>, <code>Gudang</code>, <code>Stok</code>, <code>StokMinimum</code>, <code>Status Stok</code>. Atur Height 250, Width 614, Horizontal 650, Vertical 412.</li>
+<li><b>Format visual</b> → <b>Cell elements</b> → Series <code>Status Stok</code> → nyalakan <b>Background color</b> → <b>fx</b>. Pilih <b>Rules</b> (kotak 1); basis fieldnya otomatis <code>Status Stok</code> (kotak 2). Karena nilainya teks, barisnya berbentuk <i>If value <b>is</b> …</i> (kotak 3): isi <code>Kritis</code> → <code>#F5B7B1</code> dan <code>Aman</code> → <code>#ABEBC6</code>.</li></ol>
+${fig(18, '<img src="img/p13/l18.jpg" alt="Aturan warna berbasis teks">', 'Saat basisnya measure teks, Power BI mengganti operator angka dengan pencocokan teks persis. Penulisan harus sama persis dengan keluaran measure, termasuk huruf besar-kecilnya.')}
+${fig(19, '<img src="img/p13/l19.jpg" alt="Tabel stok dengan status berwarna">', 'Dua SKU berstatus Kritis dari 10 SKU. Baris Total ikut berbunyi “Kritis” karena measure membandingkan nilai minimum seluruh tabel — itu sinyal ringkas bahwa ada stok yang perlu dipesan ulang.')}
+${tip('jika tabel Anda terlanjur dibuat <b>sebelum</b> Summarization diubah, kepala kolomnya tidak ikut berubah. Hapus visualnya (pilih lalu tekan Delete) dan buat ulang.')}` },
+
+  { t: 'Judul, catatan refresh, dan simpan (5\')', b: `
+<p>Dashboard operasional dipakai orang yang sedang buru-buru. Judul dan keterangan kesegaran data adalah bagian dari isinya, bukan hiasan.</p>
+<ol class="sub"><li>Tab <b>Home</b> → <b>Text box</b> (kotak 1). Ketik judul <i>Dashboard Operasional &amp; Logistik - Pengiriman dan Stok</i>, blok teksnya, atur ukuran huruf 20 dan tebal.</li></ol>
+${fig(20, '<img src="img/p13/l20.jpg" alt="Tombol Text box di pita Home">', 'Text box adalah visual biasa: ia juga punya Size dan Position.', true)}
+<ol class="sub" start="2"><li>Tempatkan dengan angka lewat <b>General</b> → <b>Properties</b>: <b>Height</b> (kotak 1), <b>Width</b> (kotak 2), <b>Horizontal</b> (kotak 3), <b>Vertical</b> (kotak 4). Judul: 44 × 900 pada posisi 16, 6.</li></ol>
+${fig(21, '<img src="img/p13/l21.jpg" alt="Panel Size dan Position">', 'Panel Size &amp; Position. Angka pada gambar hanya contoh — isi sesuai nilai tiap visual. Satuannya satuan kanvas (1280 × 720), bukan piksel layar, sehingga tata letak tetap sama di layar mana pun.', true)}
+<ol class="sub" start="3"><li>Tambahkan satu text box lagi di bawah kanvas (Height 28, Width 1100, posisi 16, 674) berisi sumber data dan cara refresh: <i>Sumber: data_logistik.csv &amp; data_stok.csv - refresh manual lewat Home &gt; Refresh. Aturan warna On-time %: &gt;=90% hijau, 80-89% kuning, &lt;80% merah.</i></li>
+<li>Simpan dengan <b>Ctrl + S</b> → <b>More options…</b> → <b>Browse this device</b>. Arahkan ke folder paket praktikum (kotak 1), ketik nama berkas pada <b>File name</b> (kotak 2), lalu <b>Save</b> (kotak 3).</li></ol>
+${fig(22, '<img src="img/p13/l22.jpg" alt="Jendela Save As">', 'Simpan sebagai <code>P13_OperationalDashboard.pbix</code>.')}
+${fig(23, '<img src="img/p13/l23.jpg" alt="Dashboard operasional selesai">', 'Hasil akhir: judul, empat KPI, komposisi status per kurir, daftar pengecualian, tabel kurir berwarna, tabel stok, dan catatan sumber/refresh di kaki halaman.')}
+${tip('setelah mengubah isi CSV, tekan <b>Home → Refresh</b> dan amati apakah warna pada tabel kurir ikut berpindah. Itulah uji skenario pada checklist: ubah ±20 baris Lintas Cepat menjadi Tertunda, refresh, dan pastikan selnya berubah merah.')}` }
 ]);
 BI.table('#rule', { sort: false, cols: [{ k: 'a', l: 'Kondisi' }, { k: 'b', l: 'Warna' }, { k: 'c', l: 'Ikon/teks' }, { k: 'd', l: 'Tindakan' }], rows: [{ a: 'On-time ≥ 90%', b: 'Hijau', c: '✔ Normal', d: 'Pantau' }, { a: '80–89%', b: 'Kuning', c: '⚠ Waspada', d: 'Telusuri penyebab' }, { a: '< 80%', b: 'Merah', c: '✖ Kritis', d: 'Eskalasi ke kurir' }] });
-BI.checklist('#chk', ['On-time % cocok dengan hitungan manual', 'Status per kurir tampil dengan warna konsisten', 'Aturan warna memakai ikon/teks juga', 'Daftar pengecualian tersedia', 'Stok vs minimum dengan peringatan', 'Ada keterangan waktu pembaruan terakhir', 'Skenario uji alert berhasil'], 'p13');
+BI.checklist('#chk', ['Dua tabel dimuat dan dinamai Logistik &amp; Stok', 'Sembilan measure dibuat; On-time % dan Error Rate berformat persen 1 desimal', 'On-time % cocok dengan hitungan manual (81,6%)', 'Empat kartu KPI sejajar memakai Size &amp; Position', 'Status per kurir memakai 100% stacked bar dengan warna konsisten', 'Daftar pengecualian tersaring Tertunda + Gagal/Retur (74 baris)', 'Tabel kurir memakai aturan warna 90% / 80% / &lt;80%', 'Aturan warna dilengkapi ikon atau teks status', 'Tabel stok memakai Status Stok berwarna', 'Ada judul dan catatan sumber/refresh di kanvas', 'Skenario uji alert berhasil', 'File disimpan sebagai P13_OperationalDashboard.pbix'], 'p13');
 
 BI.quiz('#quiz', [
   { q: 'Dashboard operasional dibedakan dari strategis karena…', o: ['Warna lebih banyak', 'Fokus pada status terkini dan tindakan segera', 'Lebih panjang', 'Tidak pakai angka'], a: 1, e: 'Operasional: apa yang harus ditindak sekarang.' },

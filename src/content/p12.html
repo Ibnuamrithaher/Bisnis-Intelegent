@@ -108,8 +108,8 @@ hr();
 const rate = (rows) => rows.length ? rows.filter(r => r.Status === 'Keluar').length / rows.length : 0;
 BI.heat('#hm', { rows: DEP, cols: BK, matrix: DEP.map(d => BK.map(b => rate(HR.filter(r => r.Departemen === d && bucket(r.MasaKerjaTahun) === b)))), show: true, fmt: v => (v * 100).toFixed(0) + '%', tipFmt: v => pct(v), color: 'var(--c4)', cellH: 30 });
 BI.scatter('#sc', { points: HR.map(r => ({ x: r.KehadiranPct, y: r.SkorKinerja + (Math.sin(r.Gaji) * 0.15), g: r.Status, label: r.ID })), groupColors: { Aktif: 'var(--c1)', Keluar: 'var(--c4)' }, xLabel: 'Kehadiran %', yLabel: 'Skor kinerja', yZero: false, xFmt: v => v, yFmt: v => v.toFixed(0), r: 4, height: 280 });
-const byB = BK.map(b => rate(HR.filter(r => bucket(r.MasaKerjaTahun) === b))), lowAtt = rate(HR.filter(r => r.KehadiranPct < 85)), hiAtt = rate(HR.filter(r => r.KehadiranPct >= 85));
-$('#pat-txt').innerHTML = `<b class="t">Temuan awal</b>Attrition pada masa kerja &lt;1 tahun adalah <b>${pct(byB[0])}</b> vs <b>${pct(byB[3])}</b> pada 5+ tahun. Karyawan dengan kehadiran &lt;85% keluar <b>${pct(lowAtt)}</b> vs <b>${pct(hiAtt)}</b>. Prioritaskan onboarding 12 bulan pertama dan pantau tren kehadiran sebagai sinyal dini.`;
+const byB = BK.map(b => rate(HR.filter(r => bucket(r.MasaKerjaTahun) === b))), u2 = rate(HR.filter(r => r.MasaKerjaTahun < 2)), lowAtt = rate(HR.filter(r => r.KehadiranPct < 85)), hiAtt = rate(HR.filter(r => r.KehadiranPct >= 85));
+$('#pat-txt').innerHTML = `<b class="t">Temuan awal</b>Attrition memuncak pada masa kerja <b>1–2 tahun (${pct(byB[1])})</b>, bukan pada tahun pertama (${pct(byB[0])}); gabungan kelompok &lt;2 tahun mencapai <b>${pct(u2)}</b> vs <b>${pct(byB[3])}</b> pada 5+ tahun. Karyawan dengan kehadiran &lt;85% keluar <b>${pct(lowAtt)}</b> vs <b>${pct(hiAtt)}</b>. Prioritaskan retensi pada <b>dua tahun pertama</b> — bukan hanya onboarding — dan pantau tren kehadiran sebagai sinyal dini.`;
 
 /* 4. privasi */
 const pv = { d: '', a: '', g: '' };
@@ -128,21 +128,96 @@ pvr();
 
 /* Praktik */
 BI.dlButton('#dl', 'Unduh data HR', 'data_hr.csv', () => BI.data.hr(320, 5));
+/* Langkah kerja bergambar: screenshot diambil langsung dari Power BI Desktop saat mengerjakan praktikum ini */
+let figN = 0; // nomor gambar otomatis berurutan
+const fig = (n, img, cap, sm) => `<figure class="shot${sm ? ' sm' : ''}">${img}<figcaption><b>Gambar ${++figN}.</b> ${cap}</figcaption></figure>`;
+const tip = t => `<div class="tip"><b>Perhatikan:</b> ${t}</div>`;
+document.addEventListener('click', e => { const f = e.target.closest('figure.shot'); if (f) f.classList.toggle('zoom'); });
+$('#steps').classList.add('guide');
 BI.steps('#steps', [
-  { t: 'Muat & tipe data', tm: '5\'', b: 'Muat CSV; MasaKerjaTahun, Gaji, KehadiranPct, SkorKinerja = Number; Status = Text.' },
-  { t: 'Measure HR', tm: '20\'', b: 'Buat 6 measure pada kotak di atas dan kolom <i>Kelompok Usia</i> (SWITCH TRUE).' },
-  { t: 'Demografi', tm: '20\'', b: 'Bar Kelompok Usia (urut manual dengan Sort by column), donut Gender (warna netral), bar Departemen.' },
-  { t: 'Analisis attrition', tm: '20\'', b: 'Bar Attrition % per Departemen dengan garis patokan 12% (Analytics → Constant line). Bar Alasan Keluar (filter Status = Keluar). Matriks Departemen × kelompok masa kerja dengan background color gradient.' },
-  { t: 'Privasi & layout', tm: '20\'', b: 'Tidak menampilkan nama/ID di dashboard. Beri catatan "Kelompok &lt;5 orang disembunyikan" (measure IF COUNT &lt; 5, BLANK()).' },
-  { t: 'Rekomendasi', tm: '10\'', b: 'Gunakan template di bawah.' },
-  { t: 'Refleksi', tm: '5\'', b: 'Data apa yang sebaiknya tidak pernah masuk dashboard publik?' }
+  { t: 'Muat data HR ke Power BI Desktop (10\')', b: `
+<p>Unduh <code>data_hr.csv</code> dari tombol di atas, lalu buka Power BI Desktop pada laporan kosong.</p>
+<ol class="sub"><li>Tab <b>Home</b> → <b>Get data</b> (kotak 1) → <b>Text/CSV</b> (kotak 2).</li></ol>
+${fig(1, '<img src="img/p12/h01.jpg" alt="Get data Text/CSV">', 'Menu Get data. Text/CSV dipakai untuk semua berkas berekstensi .csv.')}
+<ol class="sub" start="2"><li>Pilih berkasnya. Pada jendela pratinjau, pastikan <b>File Origin</b> = <i>65001: Unicode (UTF-8)</i> (kotak 1) dan <b>Delimiter</b> = <i>Comma</i> (kotak 2) agar huruf beraksen dan nama kolom tidak rusak. Klik <b>Load</b> (kotak 3).</li></ol>
+${fig(2, '<img src="img/p12/h02.jpg" alt="Pratinjau CSV">', 'Pratinjau 10 kolom: ID, Departemen, Gender, Usia, MasaKerjaTahun, Gaji, KehadiranPct, SkorKinerja, Status, AlasanKeluar. Kolom angka sudah rata kanan, artinya tipe datanya sudah benar.')}
+<ol class="sub" start="3"><li>Tabel masuk dengan nama <code>data_hr</code>. Klik kanan nama tabel di panel <b>Data</b> (kotak 1) → <b>Rename</b> (kotak 2), ubah menjadi <b>HR</b> supaya rumus DAX lebih pendek.</li></ol>
+${fig(3, '<img src="img/p12/h03.jpg" alt="Rename tabel">', 'Menu klik kanan tabel. Rename hanya mengubah nama di model, bukan nama berkas CSV.', true)}
+${tip('bila kolom <b>Gaji</b> atau <b>KehadiranPct</b> terbaca sebagai Text, buka <b>Transform data</b> dan ubah tipenya menjadi <i>Decimal Number</i>. Measure rata-rata tidak bisa dibuat di atas kolom teks.')}` },
+
+  { t: 'Enam measure inti HR (20\')', b: `
+<p>Semua angka pada dashboard berasal dari measure, bukan dari kolom mentah. Rumus lengkapnya ada di kotak <b>Measure HR</b> di bawah halaman ini.</p>
+<ol class="sub"><li>Pilih tabel <b>HR</b> di panel Data, lalu buka tab <b>Table tools</b> → <b>New measure</b>. Pita berubah menjadi <b>Measure tools</b> (kotak 1).</li>
+<li>Ketik rumus pada baris rumus (kotak 2), lalu tekan <b>Enter</b> atau klik tanda centang (kotak 3).</li></ol>
+${fig(4, '<img src="img/p12/h04.jpg" alt="Baris rumus measure">', 'Measure pertama: <code>Headcount Total = COUNTROWS ( HR )</code>. Nama measure ditulis di sebelah kiri tanda sama dengan.')}
+<ol class="sub" start="3"><li>Ulangi untuk kelima measure berikutnya: <i>Karyawan Aktif</i>, <i>Karyawan Keluar</i>, <i>Attrition %</i>, <i>Rata-rata Masa Kerja</i>, dan <i>Rata-rata Kehadiran</i>.</li>
+<li>Pilih measure <b>Attrition %</b>, lalu di tab <b>Measure tools</b> atur <b>Format</b> = <i>Percentage</i> (kotak 2) dan jumlah desimal = <b>1</b> (kotak 3). Lakukan hal yang sama untuk <i>Rata-rata Kehadiran</i>.</li></ol>
+${fig(5, '<img src="img/p12/h05.jpg" alt="Format persen">', 'DIVIDE menghasilkan angka 0–1. Format Percentage yang mengubahnya menjadi 23,4%, bukan rumusnya.')}
+${tip('pakai <b>DIVIDE</b>, bukan tanda bagi <code>/</code>. DIVIDE mengembalikan kosong bila penyebut nol, sedangkan <code>/</code> menghasilkan error yang merusak seluruh visual.')}
+<ol class="sub" start="5"><li>Periksa hasilnya: enam measure harus tampil dengan ikon kalkulator di panel Data.</li></ol>
+${fig(6, '<img src="img/p12/h06.jpg" alt="Enam measure">', 'Ikon kalkulator menandai measure; ikon sigma (Σ) menandai kolom angka biasa. Measure tidak menambah baris pada tabel.', true)}` },
+
+  { t: 'Kolom kelompok usia dan masa kerja (10\')', b: `
+<p>Usia dan masa kerja adalah angka kontinu. Agar bisa menjadi sumbu grafik, keduanya perlu dikelompokkan menjadi kolom teks lewat <b>calculated column</b>.</p>
+<ol class="sub"><li>Pilih tabel <b>HR</b>, buka <b>Table tools</b> (kotak 1) → <b>New column</b> (kotak 2), lalu ketik rumus SWITCH pada baris rumus (kotak 3).</li></ol>
+${fig(7, '<img src="img/p12/h07.jpg" alt="New column">', 'Kolom <i>Urutan Usia</i> berisi angka 1–4 dengan batas yang persis sama seperti <i>Kelompok Usia</i>. Kolom angka inilah yang nanti dipakai untuk mengurutkan.')}
+<p>Buat empat kolom: <b>Kelompok Usia</b> (teks), <b>Urutan Usia</b> (1–4), <b>Kelompok Masa Kerja</b> (teks), dan <b>Urutan Masa Kerja</b> (1–4).</p>
+<ol class="sub" start="2"><li>Pilih kolom <b>Kelompok Usia</b> di panel Data. Buka <b>Column tools</b> (kotak 1) → <b>Sort by column</b> (kotak 2) → pilih <b>Urutan Usia</b> (kotak 3). Ulangi: <i>Kelompok Masa Kerja</i> diurutkan dengan <i>Urutan Masa Kerja</i>.</li></ol>
+${fig(8, '<img src="img/p12/h08.jpg" alt="Sort by column">', 'Tanpa langkah ini Power BI mengurutkan teks menurut abjad, sehingga "&lt;25" jatuh setelah "45+". Sort by column memaksanya mengikuti urutan angka.')}
+${tip('kolom pengurut dan kolom yang diurutkan harus memiliki hubungan satu-ke-satu. Jika satu label punya dua nilai urutan, Power BI menolak dengan pesan <i>"We can\'t sort column A by column B"</i>.')}` },
+
+  { t: 'Empat kartu KPI (10\')', b: `
+<ol class="sub"><li>Klik area kosong kanvas, lalu pilih ikon <b>Card</b> pada galeri Visualizations (kotak 1). Centang measure <b>Headcount Total</b> sehingga masuk ke kotak <b>Value</b> (kotak 2).</li></ol>
+${fig(9, '<img src="img/p12/h09.jpg" alt="Card visual">', 'Card hanya menerima satu nilai. Jika yang masuk adalah kolom (bukan measure), Power BI akan menampilkan "First" atau "Count" — ganti dengan measure.', true)}
+<ol class="sub" start="2"><li>Agar keempat kartu sejajar rapi, jangan menggeser dengan mouse. Buka <b>Format visual</b> (ikon kuas, kotak 1) → tab <b>General</b> (kotak 2) → bagian <b>Properties</b>. Isi <b>Size</b> (kotak 3) Height <b>88</b>, Width <b>300</b>; lalu <b>Position</b> (kotak 4) Horizontal dan Vertical.</li></ol>
+${fig(10, '<img src="img/p12/h10.jpg" alt="Size dan position">', 'Angka ini satuan logis kanvas (1280 × 720), bukan piksel layar. Mengisinya manual jauh lebih cepat dan presisi daripada menyeret kartu.', true)}
+<ol class="sub" start="3"><li>Salin kartu (Ctrl+C, Ctrl+V) tiga kali, ganti measure-nya, lalu atur Horizontal: <b>16</b>, <b>330</b>, <b>644</b>, <b>958</b> dengan Vertical <b>58</b> untuk semuanya.</li></ol>
+${fig(11, '<img src="img/p12/h11.jpg" alt="Baris KPI">', 'Baris KPI: Headcount Total 320, Karyawan Aktif 245, Attrition % 23,4%, Rata-rata Masa Kerja 3,18 tahun.')}
+${tip('bagian <b>Properties</b> menutup kembali setiap kali Anda memilih visual lain. Buka ulang <b>General → Properties</b> sebelum mengisi Size dan Position kartu berikutnya.')}` },
+
+  { t: 'Baris demografi: usia, gender, departemen (15\')', b: `
+<ol class="sub"><li>Buat <b>Clustered column chart</b>: X-axis = <b>Kelompok Usia</b>, Y-axis = <b>Headcount Total</b>. Letakkan di Horizontal 16, Vertical 154, Height 250, Width 400.</li>
+<li>Grafik akan terurut dari batang tertinggi. Klik <b>…</b> (More options) di pojok visual → <b>Sort by</b> (kotak 1) → <b>Kelompok Usia</b> (kotak 2) → <b>Sort ascending</b> (kotak 3).</li></ol>
+${fig(12, '<img src="img/p12/h12.jpg" alt="Sort axis">', 'Sort by column pada langkah 3 hanya menentukan urutan internal; grafik tetap perlu disuruh mengurut berdasarkan kategori, bukan berdasarkan nilai.')}
+<ol class="sub" start="3"><li>Tambahkan <b>Donut chart</b> (Legend = Gender, Values = Headcount Total) di Horizontal 430, Width 380, dan <b>Clustered bar chart</b> (Y-axis = Departemen, X-axis = Headcount Total) di Horizontal 824, Width 434.</li></ol>
+${fig(13, '<img src="img/p12/h13.jpg" alt="Baris demografi">', 'Baris kedua dashboard: sebaran usia (kotak 1), komposisi gender 186 laki-laki / 134 perempuan (kotak 2), dan headcount per departemen (kotak 3).')}
+${tip('bar departemen menampilkan 5 dari 7 kategori dengan batang penggeser di kanan. Itu perilaku normal Power BI ketika kategori tidak muat; tinggikan visual atau biarkan pengguna menggulir — jangan menyembunyikan kategori.')}` },
+
+  { t: 'Analisis attrition: patokan, alasan, dan matriks (20\')', b: `
+<p>Tiga visual pada baris ketiga menjawab tiga pertanyaan berbeda: <i>departemen mana</i>, <i>mengapa</i>, dan <i>pada masa kerja berapa</i>.</p>
+<ol class="sub"><li>Buat <b>Clustered column chart</b>: X-axis = Departemen, Y-axis = <b>Attrition %</b> (Horizontal 16, Vertical 412, Height 250, Width 420).</li>
+<li>Dengan visual itu terpilih, buka tab <b>Analytics</b> (ikon kaca pembesar, kotak 1) → <b>Y-Axis Constant Line</b> → <b>+ Add line</b> (kotak 2). Isi <b>Value</b> = <b>0.12</b> (kotak 3), ganti <b>Color</b> menjadi merah (kotak 4), dan <b>Line style</b> = <i>Dashed</i> (kotak 5).</li></ol>
+${fig(14, '<img src="img/p12/h14.jpg" alt="Constant line">', 'Isi 0.12, bukan 12. Measure Attrition % bernilai 0–1; angka 12 akan menempatkan garis jauh di luar grafik. Pastikan Transparency = 0% agar garis terlihat.', true)}
+${fig(15, '<img src="img/p12/h15.jpg" alt="Attrition per departemen">', 'Hasilnya: enam dari tujuh departemen berada di atas patokan 12%. Garis patokan mengubah angka menjadi penilaian — tanpa garis, pembaca tidak tahu 20% itu baik atau buruk.', true)}
+<ol class="sub" start="3"><li>Buat <b>Clustered bar chart</b>: Y-axis = <b>AlasanKeluar</b>, X-axis = measure <b>Karyawan Keluar</b> (Horizontal 450, Width 380).</li></ol>
+${fig(16, '<img src="img/p12/h17.jpg" alt="Alasan keluar">', 'Pakai measure <i>Karyawan Keluar</i>, bukan <i>Headcount Total</i> yang difilter. Karena karyawan aktif tidak punya alasan keluar, measure ini membuat kategori kosong hilang dengan sendirinya.', true)}
+<ol class="sub" start="4"><li>Buat <b>Matrix</b>: Rows = Departemen, Columns = <b>Kelompok Masa Kerja</b>, Values = <b>Attrition %</b> (Horizontal 844, Width 414).</li>
+<li>Buka <b>Format visual → Visual → Cell elements</b> (kotak 1). Pastikan <b>Series</b> = <i>Attrition %</i> (kotak 2), lalu nyalakan <b>Background color</b> (kotak 3).</li></ol>
+${fig(17, '<img src="img/p12/h16.jpg" alt="Cell elements">', 'Cell elements mengubah matriks menjadi heatmap. Bila Series salah, warna akan mengikuti measure lain dan polanya menyesatkan.', true)}
+${fig(18, '<img src="img/p12/h18.jpg" alt="Matriks heatmap">', 'Matriks Departemen × kelompok masa kerja. Warna membuat mata langsung menemukan sel paling merah tanpa membaca semua angka.', true)}
+${tip('baca baris <b>Total</b> di bawah matriks: attrition tertinggi ada pada kelompok <b>1–2 tahun (42,0%)</b>, bukan pada &lt;1 tahun (28,1%). Digabung, kelompok <b>&lt;2 tahun</b> menyumbang 45 dari 75 karyawan keluar (<b>35,7%</b> dari 126 orang). Artinya risiko terbesar justru muncul setelah masa percobaan lewat — pakai batas &lt;2 tahun, bukan &lt;1 tahun, saat menulis rekomendasi.')}` },
+
+  { t: 'Judul, catatan privasi, dan simpan (5\')', b: `
+<ol class="sub"><li>Buka tab <b>Insert</b> (kotak 1) → <b>Text box</b> (kotak 2). Ketik <i>Dashboard HR / People Analytics</i>, pilih seluruh teksnya, lalu atur Segoe UI <b>20</b> dan <b>Bold</b>. Letakkan di Horizontal 16, Vertical 8, Height 44, Width 700.</li></ol>
+${fig(19, '<img src="img/p12/h19.jpg" alt="Insert text box">', 'Text box dipakai untuk judul halaman. Judul tiap visual diatur terpisah lewat Format visual → General → Title.')}
+<ol class="sub" start="2"><li>Tambahkan satu text box lagi di bawah dashboard (Vertical 672, Width 1242, Height 40) berisi catatan privasi (kotak 1). Toolbar pemformatan muncul saat text box sedang disunting (kotak 2).</li></ol>
+${fig(20, '<img src="img/p12/h20.jpg" alt="Catatan privasi">', 'Catatan privasi: dashboard tidak menampilkan nama atau ID karyawan, kelompok &lt;5 orang tidak ditampilkan, dan data bersifat fiktif.')}
+${fig(21, '<img src="img/p12/h21.jpg" alt="Dashboard HR akhir">', 'Dashboard akhir: 4 kartu KPI, 3 visual demografi, 3 visual attrition, dan catatan privasi. Klik gambar untuk memperbesar.')}
+<ol class="sub" start="3"><li><b>Ctrl+S</b> → <b>More options… → Save as → Browse this device</b>. Isi nama berkas <code>P12_HRDashboard.pbix</code> (kotak 1) lalu <b>Save</b> (kotak 2).</li></ol>
+${fig(22, '<img src="img/p12/h22.jpg" alt="Simpan pbix">', 'Simpan di folder yang sama dengan data_hr.csv agar jalur data tetap ditemukan saat berkas dibuka di komputer lain.')}` },
+
+  { t: 'Rekomendasi retensi dan refleksi (10\')', b: `
+<ol class="sub"><li>Gunakan template di bawah halaman ini untuk menyusun <b>3 rekomendasi</b>. Setiap rekomendasi harus menyebut temuan, tindakan, dan target terukur.</li>
+<li>Isi checklist untuk memastikan tidak ada langkah yang terlewat.</li>
+<li>Refleksi: data apa yang sebaiknya tidak pernah masuk ke dashboard yang dibagikan luas? Catat jawabannya di halaman kedua laporan.</li></ol>
+${tip('rekomendasi tanpa angka target tidak bisa dievaluasi. "Perbaiki onboarding" lemah; "attrition karyawan &lt;2 tahun turun dari 35,7% ke 25% dalam 2 kuartal" dapat diukur.')}` }
 ]);
-const rec = { f: 'Attrition tinggi pada karyawan <1 tahun', a: 'Program onboarding 90 hari + mentor', m: 'Attrition <1 th turun dari 24% ke 15%' };
-const opts = { f: ['Attrition tinggi pada karyawan <1 tahun', 'Departemen Customer Care melampaui patokan 12%', 'Kehadiran <85% berkaitan dengan keluar'], a: ['Program onboarding 90 hari + mentor', 'Tinjau beban kerja dan penjadwalan shift', 'Survei pulse bulanan dan intervensi dini'], m: ['Attrition <1 th turun dari 24% ke 15%', 'Attrition departemen turun 3 poin dalam 2 kuartal', 'Kehadiran rata-rata naik ke 92%'] };
+const rec = { f: 'Attrition tinggi pada karyawan <2 tahun', a: 'Program onboarding & mentoring 12 bulan pertama', m: 'Attrition <2 th turun dari 35,7% ke 25%' };
+const opts = { f: ['Attrition tinggi pada karyawan <2 tahun', 'Departemen Customer Care melampaui patokan 12%', 'Kehadiran <85% berkaitan dengan keluar'], a: ['Program onboarding & mentoring 12 bulan pertama', 'Tinjau beban kerja dan penjadwalan shift', 'Survei pulse bulanan dan intervensi dini'], m: ['Attrition <2 th turun dari 35,7% ke 25%', 'Attrition departemen turun 3 poin dalam 2 kuartal', 'Kehadiran rata-rata naik ke 92%'] };
 [['f', 'Temuan'], ['a', 'Tindakan'], ['m', 'Target terukur']].forEach(([k, l]) => BI.select('#rec', l, opts[k], rec[k], v => { rec[k] = v; rc(); }));
 function rc() { $('#rec-out').innerHTML = `<b class="t">Rekomendasi</b>Karena <b>${rec.f}</b>, kami usulkan <b>${rec.a}</b> dengan target <b>${rec.m}</b>.`; }
 rc();
-BI.checklist('#chk', ['Measure HR berfungsi (Attrition % cocok dengan hitungan manual)', 'Kelompok usia terurut benar', 'Attrition per departemen dengan garis patokan', 'Alasan keluar ditampilkan', 'Tidak ada nama/ID individual di dashboard', '3 rekomendasi retensi ditulis'], 'p12');
+BI.checklist('#chk', ['Measure HR berfungsi (Attrition % cocok dengan hitungan manual)', 'Kelompok usia terurut benar', 'Attrition per departemen dengan garis patokan', 'Alasan keluar ditampilkan', 'Matriks masa kerja memakai gradasi warna', 'Tidak ada nama/ID individual di dashboard', 'File disimpan sebagai P12_HRDashboard.pbix', '3 rekomendasi retensi ditulis'], 'p12');
 
 BI.quiz('#quiz', [
   { q: 'Attrition % (sederhana) =', o: ['Aktif ÷ total', 'Keluar ÷ total karyawan pada periode', 'Gaji ÷ headcount', 'Kehadiran ÷ 100'], a: 1, e: 'Proporsi karyawan yang keluar.' },
