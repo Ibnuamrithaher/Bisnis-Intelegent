@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pertemuan 14 – Proyek End-to-End &amp; Data Storytelling | Bisnis Intelegent · Bisnis Digital</title>
+<title>Pertemuan 14 – Time-Series &amp; Time Intelligence | Bisnis Intelegent · Bisnis Digital</title>
 <style>:root{
   --bg:#f5f7fb;--card:#fff;--ink:#1b2437;--mut:#5d6b85;--line:#dfe5f0;--acc:#2563eb;--acc2:#0ea5e9;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;
   --c1:#2563eb;--c2:#f59e0b;--c3:#10b981;--c4:#ef4444;--c5:#8b5cf6;--c6:#14b8a6;--c7:#ec4899;--c8:#64748b;
@@ -257,8 +257,8 @@ figure.shot.zoom img{cursor:zoom-out}
 @media print{.hv::before,.hv::after{display:none}.hv .rv{opacity:1;transform:none}.hv .card{box-shadow:none;border:1px solid #ccc}}
 </style></head><body class="hv">
 <header class="hero"><div class="wrap">
- <div class="meta"><span class="pill">Pertemuan 14 / 14</span><span class="pill">Minggu ke-15 RPS</span><span class="pill">45' teori + 100' praktik</span></div>
- <h1>Proyek End-to-End &amp; Data Storytelling</h1><p>Reviu alur BI, narasi untuk direksi, finalisasi dashboard, peer review</p>
+ <div class="meta"><span class="pill">Pertemuan 14 / 16</span><span class="pill">Minggu ke-13 RPS</span><span class="pill">45' teori + 100' praktik</span></div>
+ <h1>Time-Series &amp; Time Intelligence</h1><p>Date table, YoY, MoM, YTD, rata-rata bergerak, dan musiman</p>
 </div></header>
 <nav class="tabs"><div class="wrap">
  <button data-pane="ringkasan">Ringkasan</button><button data-pane="teori">Teori · 45'</button><button data-pane="praktik">Praktik · 100'</button><button data-pane="kuis">Kuis</button><button data-pane="tugas">Rangkuman & Tugas</button>
@@ -266,60 +266,72 @@ figure.shot.zoom img{cursor:zoom-out}
 <main><div class="wrap">
 <section class="pane" id="ringkasan">
 <div class="bento">
- <div class="card b-hero"><span class="eyebrow">Kemampuan akhir</span><p class="lead">Mahasiswa mampu mengintegrasikan seluruh materi pembelajaran ke dalam satu proyek analisis data komprehensif.</p><p class="small muted">CPMK-4 · CPMK-5 · Referensi: Sherman &amp; Wexler (seluruh bab terkait)</p></div>
- <div class="card b-top"><span class="eyebrow">Pokok bahasan</span><ol><li>Reviu alur BI end-to-end</li><li>Data storytelling untuk direksi</li><li>Finishing estetika laporan</li></ol></div>
+ <div class="card b-hero"><span class="eyebrow">Kemampuan akhir</span><p class="lead">Mahasiswa mampu melakukan analisis berbasis waktu tingkat lanjut (Time-Series Analytics).</p><p class="small muted">CPMK-3 · CPMK-4 · Referensi: Wexler, Komponen Tren Terapan</p></div>
+ <div class="card b-top"><span class="eyebrow">Pokok bahasan</span><ol><li>Tren waktu (YoY, MoM)</li><li>Fungsi Time Intelligence</li><li>Periode saat ini vs periode lalu</li></ol></div>
  <div class="card b-how"><span class="eyebrow">Cara memakai</span><ul class="small"><li>Ikuti agenda dengan tombol <b>timer</b>.</li><li>Di tab Teori, <b>klik, geser, dan ubah</b> setiap visualisasi.</li><li>Progres praktik tersimpan di browser.</li></ul>
   <div class="row"><button class="btn pri" data-goto="teori">Mulai teori</button><button class="btn" data-goto="praktik">Langsung praktik</button></div></div>
- <div class="card b-ag1"><span class="eyebrow">Capaian pembelajaran (CPMK)</span><ul class="small"><li><b>CPMK-4</b> (Afektif/Kognitif · Pengambilan Keputusan): Merumuskan rekomendasi bisnis dan informasi strategis yang siap pakai berdasarkan hasil interpretasi visualisasi data bisnis.</li><li><b>CPMK-5</b> (Keterampilan Khusus · Berbasis Proyek): Menghasilkan proyek solusi BI akhir secara mandiri atau berkelompok yang merepresentasikan kompetensi nyata sebagai seorang BI Analyst atau Data Specialist.</li></ul></div>
- <div class="card b-ag2"><span class="eyebrow">Sumber referensi</span><ol class="small"><li>Rick Sherman. <i>Business Intelligence Guidebook: From Data Integration to Analytics</i> (1st Edition). Morgan Kaufmann, 2014. <span class="chip">dipakai: seluruh bab terkait</span></li><li>Steve Wexler, Jeffrey Shaffer, Andy Cotgreave. <i>The Big Book of Dashboards: Visualizing Your Data Using Real-World Business Scenarios</i> (1st Edition). Wiley, 2017. <span class="chip">dipakai: seluruh bab terkait</span></li></ol></div>
+ <div class="card b-ag1"><span class="eyebrow">Capaian pembelajaran (CPMK)</span><ul class="small"><li><b>CPMK-3</b> (Psikomotorik · Analisis & Visualisasi): Membangun laporan interaktif, analitik data, dan dashboard bisnis yang komunikatif menggunakan perangkat lunak BI terkini.</li><li><b>CPMK-4</b> (Afektif/Kognitif · Pengambilan Keputusan): Merumuskan rekomendasi bisnis dan informasi strategis yang siap pakai berdasarkan hasil interpretasi visualisasi data bisnis.</li></ul></div>
+ <div class="card b-ag2"><span class="eyebrow">Sumber referensi</span><ol class="small"><li class="muted">Rick Sherman. <i>Business Intelligence Guidebook: From Data Integration to Analytics</i> (1st Edition). Morgan Kaufmann, 2014.</li><li>Steve Wexler, Jeffrey Shaffer, Andy Cotgreave. <i>The Big Book of Dashboards: Visualizing Your Data Using Real-World Business Scenarios</i> (1st Edition). Wiley, 2017. <span class="chip">dipakai: Komponen Tren Terapan</span></li></ol></div>
 </div>
 </section>
 <section class="pane" id="teori">
- <h2>1. Peta perjalanan end-to-end</h2>
+ <h2>1. Desember tinggi: bisnis tumbuh atau hanya musiman?</h2>
  <div class="card">
-  <p class="muted">Klik tiap tahap untuk melihat pertemuan terkait, kompetensi, dan kesalahan umum. Gunakan peta ini untuk menyiapkan proyek akhir.</p>
-  <div class="flow" id="map"></div>
-  <div class="grid3" id="map-info"></div>
+  <p>Penjualan Desember hampir selalu lebih tinggi dari November. Membandingkan bulan ke bulan (<b>MoM</b>) bisa menyesatkan oleh pola musiman. Membandingkan dengan bulan yang sama tahun lalu (<b>YoY</b>) memberi perbandingan yang setara (<i>apple to apple</i>).</p>
+  <div id="p1-seg"></div>
+  <div class="grid2"><div id="p1-chart"></div><div id="p1-txt" class="callout"></div></div>
  </div>
 
- <h2>2. Penilaian diri: di mana saya perlu mengulang?</h2>
+ <h2>2. Tabel kalender (Date Table)</h2>
  <div class="card">
-  <div class="grid2"><div id="sa-ctl" class="controls" style="flex-direction:column;align-items:stretch"></div><div><div id="sa-chart"></div><div id="sa-txt" class="callout"></div></div></div>
+  <p>Fungsi time intelligence membutuhkan tabel tanggal yang <b>kontinu</b> (tidak ada hari bolong), <b>unik</b>, dan mencakup seluruh rentang data. Pilih kolom, lihat kode DAX dan pratinjau tabel.</p>
+  <div class="controls" id="dt-ctl"></div>
+  <div class="grid2" style="align-items:start"><pre><code id="dt-code"></code></pre><div id="dt-tbl"></div></div>
+  <div class="controls"><label><input type="checkbox" id="dt-gap"> Simulasikan kalender yang bolong (Februari 2024 hilang)</label></div>
+  <div id="dt-val" class="callout"></div>
  </div>
 
- <h2>3. Data storytelling: dari grafik ke pesan</h2>
+ <h2>3. Bandingkan periode</h2>
  <div class="card">
-  <p>Grafik yang sama, dua cara menyajikan. Bandingkan.</p>
-  <div id="st-seg"></div>
-  <div id="st-chart"></div><div id="st-txt" class="callout"></div>
+  <p class="muted">Pilih bulan dan jenis perbandingan; lihat hasil, grafik, dan formula DAX yang setara.</p>
+  <div class="controls" id="tp-ctl"></div>
+  <div id="tp-kpi"></div>
+  <div class="grid2"><div id="tp-chart"></div><div><pre><code id="tp-dax"></code></pre><div id="tp-note" class="callout"></div></div></div>
  </div>
 
- <h2>4. Kanvas cerita untuk direksi</h2>
+ <h2>4. Tren, rata-rata bergerak, dan musiman</h2>
  <div class="card">
-  <p>Isi kanvas; sistem menyusun alur presentasi 7 menit dan memeriksa kualitas <i>Big Idea</i> Anda (satu kalimat: pandangan + alasan + implikasi).</p>
-  <div class="grid2">
-   <div id="cv"></div>
-   <div><div id="cv-bi" class="callout"></div><div id="cv-bar"></div><pre style="white-space:pre-wrap" id="cv-out"></pre><div class="row"><button class="btn" id="cv-dl">Unduh skrip (.txt)</button></div></div>
-  </div>
- </div>
-
- <h2>5. Uji 5 detik</h2>
- <div class="card">
-  <p>Dashboard yang baik menyampaikan pesan utama dalam 5 detik. Lihat dashboard contoh selama 5 detik, lalu tulis apa yang Anda ingat.</p>
-  <div class="row"><button class="btn pri" id="fs-go">▶ Mulai (5 detik)</button><span class="chip" id="fs-t"></span></div>
-  <div style="position:relative"><div id="fs-d" class="dash-frame"><div id="fs-kpi"></div><div class="grid2"><div id="fs-l"></div><div id="fs-b"></div></div></div><div id="fs-cover" style="display:none;position:absolute;inset:0;background:var(--card);border-radius:14px;place-items:center;text-align:center;font-weight:700">Waktu habis. Tulis pesan utama yang Anda tangkap di bawah ini.</div></div>
-  <textarea id="fs-ans" rows="2" placeholder="Pesan utama dashboard menurut saya…"></textarea><button class="btn" id="fs-ck">Lihat pesan sebenarnya</button><div id="fs-res" class="callout" style="display:none"></div>
+  <p>Data mingguan sangat berfluktuasi. Rata-rata bergerak (<i>moving average</i>) menghaluskan derau agar tren terlihat. Geser jendela.</p>
+  <div class="controls" id="ma-ctl"></div>
+  <div id="ma-chart"></div>
+  <h4 class="mt">Indeks musiman (100 = rata-rata bulan)</h4>
+  <div class="grid2"><div id="si-chart"></div><div id="si-txt" class="callout"></div></div>
  </div>
 </section>
 
 <section class="pane" id="praktik">
- <div class="callout ok"><b class="t">Output</b>Dashboard final proyek kelompok + skrip presentasi 7 menit + lembar perbaikan hasil peer review. Dikumpulkan sebelum UAS (Minggu 16).</div>
- <div class="card"><h3>Dataset latihan komprehensif</h3><p class="small">Gunakan dataset industri Anda sendiri untuk UAS. Untuk latihan cepat, pakai set berikut.</p><div class="row" id="dl"></div></div>
+ <div class="callout ok"><b class="t">Output</b><code>P14_TimeIntelligence.pbix</code>: tabel kalender kustom (Date Table), measure YTD/MoM/YoY, line chart 2 tahun, kartu growth, dan validasi periode.</div>
+ <div class="card"><h3>Dataset</h3><div class="row" id="dl"></div></div>
  <div class="card"><h3>Langkah kerja</h3><div id="steps"></div></div>
- <div class="card"><h3>Peer review (rubrik)</h3><p class="small muted">Nilai dashboard kelompok lain. Hasil menjadi umpan balik tertulis.</p><div id="pr"></div><div id="pr-out" class="callout"></div><div class="row"><button class="btn" id="pr-cp">Salin umpan balik</button></div></div>
- <div class="card"><h3>Simulasi rubrik UAS (30% nilai akhir)</h3><div id="rb"></div><div id="rb-out" class="score"></div></div>
- <div class="card"><h3>Checklist finalisasi</h3><div id="chk"></div></div>
- <div class="callout"><b class="t">Tips UAS</b>Presentasi 7 menit + tanya jawab. Siapkan: (1) dashboard terbuka dan dicoba dua kali, (2) cadangan screenshot, (3) satu kalimat Big Idea, (4) jawaban 3 pertanyaan sulit: asal data, definisi metrik, keterbatasan.</div>
+ <div class="card"><h3>Pola DAX time intelligence</h3><pre><code>Dim_Tanggal =
+ADDCOLUMNS (
+  CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2024, 12, 31 ) ),
+  "Tahun", YEAR ( [Date] ),
+  "BulanNo", MONTH ( [Date] ),
+  "Bulan", FORMAT ( [Date], "MMM" ),
+  "Kuartal", "Q" &amp; QUARTER ( [Date] )
+)
+
+Revenue        = SUM ( Fakta[Pendapatan] )
+Revenue LY     = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( Dim_Tanggal[Date] ) )
+YoY %          = DIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )
+Revenue PM     = CALCULATE ( [Revenue], DATEADD ( Dim_Tanggal[Date], -1, MONTH ) )
+MoM %          = DIVIDE ( [Revenue] - [Revenue PM], [Revenue PM] )
+Revenue YTD    = TOTALYTD ( [Revenue], Dim_Tanggal[Date] )
+Rata-rata 3 bln = AVERAGEX ( DATESINPERIOD ( Dim_Tanggal[Date], MAX ( Dim_Tanggal[Date] ), -3, MONTH ), [Revenue] )</code></pre></div>
+ <div class="card"><h3>Daftar validasi</h3><div id="val"></div></div>
+ <div class="card"><h3>Checklist</h3><div id="chk"></div></div>
+ <div class="callout"><b class="t">Padanan Tableau</b>Table calculation: <i>Percent difference from</i> (previous), Year-over-Year growth quick table calc; atau <code>LOOKUP(SUM([Revenue]), -12)</code> pada data bulanan.</div>
 </section>
 
 <section class="pane" id="kuis"><h2>Kuis Pertemuan 14</h2><div id="quiz"></div></section>
@@ -327,8 +339,8 @@ figure.shot.zoom img{cursor:zoom-out}
 
 
 <section class="pane" id="tugas">
- <div class="card"><h3>Rangkuman</h3><ul><li>Satu dashboard, satu pesan utama (Big Idea).</li><li>Story arc: konteks → konflik → resolusi → ajakan bertindak.</li><li>Uji dengan audiens nyata: apa yang terbaca dalam 5 detik?</li><li>UAS menilai kebenaran teknis, kualitas visual, dan komunikasi.</li></ul></div>
- <div class="card"><h3>Tugas: Persiapan Presentasi UAS</h3><p>Finalisasi dashboard komprehensif, skrip presentasi 7 menit, dan lembar perbaikan hasil peer review.</p><h4>Kriteria penilaian</h4><ul><li>Kelengkapan fitur dashboard komprehensif (50%)</li><li>Kemampuan mengomunikasikan temuan data (50%)</li></ul>
+ <div class="card"><h3>Rangkuman</h3><ul><li>Time intelligence membutuhkan tabel tanggal yang kontinu dan unik.</li><li>YoY = (Tahun ini − Tahun lalu)/Tahun lalu; MoM serupa untuk bulan.</li><li>Bandingkan periode yang setara (apple to apple), terutama musiman.</li><li>Rata-rata bergerak membantu melihat tren dari fluktuasi harian.</li></ul></div>
+ <div class="card"><h3>Tugas: Analisis Tren 2 Tahun</h3><p>Buat laporan yang membandingkan YoY &amp; MoM, tampilkan YTD, dan jelaskan pola musiman penjualan.</p><h4>Kriteria penilaian</h4><ul><li>Kebenaran formula time intelligence (50%)</li><li>Ketajaman membaca grafik tren (50%)</li></ul>
   <p class="small muted">Bobot nilai mata kuliah: 40% tugas, 30% UTS, 30% UAS.</p></div>
  <div class="card"><h3>Catatan & refleksi pribadi</h3><p class="small muted">Tersimpan otomatis di browser Anda. Apa satu hal paling berguna hari ini? Apa yang masih membingungkan?</p><textarea id="notes" rows="5" placeholder="Tulis di sini…"></textarea>
   <div class="row"><button class="btn" onclick="window.print()">Cetak / simpan PDF halaman ini</button></div></div>
@@ -1027,98 +1039,96 @@ const BI = (() => {
 <script>
 
 const {h, $, fmt, rp, short, pct} = BI;
+const star = BI.data.star(BI.data.sales(1500, 7));
 const sum = BI.sum, avg = BI.avg;
+const F = star.fakta;
+const mon = (y, pick = r => r.Pendapatan) => BI.MON.map((_, m) => sum(F.filter(r => r.Tanggal.startsWith(y) && +r.Tanggal.slice(5, 7) === m + 1).map(pick)));
+const R = { y23: mon('2023'), y24: mon('2024') }, O = { y23: mon('2023', () => 1), y24: mon('2024', () => 1) };
 
-/* 1. peta */
-const MAP = [
-  ['Memahami BI', 'P1', 'Menjelaskan peran BI & siklus data', 'Mulai dari tool, bukan dari keputusan bisnis.'],
-  ['Mengambil data (E/L)', 'P2', 'Memuat CSV, Excel, database; rekonsiliasi', 'Tidak memeriksa jumlah baris setelah load.'],
-  ['Membersihkan (T)', 'P3', 'Profiling, cleansing, tipe data', 'Membersihkan manual di Excel sehingga tidak bisa diulang.'],
-  ['Memodelkan', 'P4', 'Star schema, relasi 1:*', 'Kunci dimensi duplikat; many-to-many tak sengaja.'],
-  ['Menghitung', 'P5, P12', 'Measure, CALCULATE, time intelligence', 'Rasio dihitung sebagai rata-rata kolom persen.'],
-  ['Memvisualisasi', 'P6–P11', 'Pilih grafik, dashboard tiap fungsi bisnis, interaktivitas', 'Terlalu banyak visual; tidak ada pembanding.'],
-  ['Mempublikasi & mengamankan', 'P13', 'Publish, share, RLS, refresh', 'Membagikan tanpa menguji RLS.'],
-  ['Bercerita', 'P14', 'Big Idea, narasi, rekomendasi', 'Presentasi membacakan angka tanpa kesimpulan.']
-];
-MAP.forEach((m, i) => { if (i) $('#map').append(h('span', { class: 'arr' }, '→')); $('#map').append(h('span', { class: 'node', id: 'mp' + i, onclick: () => mp(i) }, m[0])); });
-function mp(i) { MAP.forEach((_, k) => $('#mp' + k).classList.toggle('on', k === i)); const m = MAP[i]; $('#map-info').innerHTML = ''; [['Pertemuan', m[1]], ['Kompetensi', m[2]], ['Kesalahan umum', m[3]]].forEach(([t, v]) => $('#map-info').append(h('div', { class: 'card' }, h('h4', {}, t), v))); }
-mp(0);
-
-/* 2. penilaian diri */
-const SK = ['Konsep BI', 'ETL & load', 'Cleansing', 'Pemodelan', 'DAX/measure', 'Visualisasi', 'Interaktivitas', 'Time intelligence', 'Keamanan/RLS', 'Storytelling'];
-const REV = ['P1', 'P2', 'P3', 'P4', 'P5', 'P6–P7', 'P9', 'P12', 'P13', 'P14'];
-const sv = SK.map(() => 3);
-SK.forEach((s, i) => BI.slider('#sa-ctl', s, 1, 5, 1, 3, v => { sv[i] = v; sa(); }));
-function sa() {
-  BI.hbar('#sa-chart', { labels: SK, data: sv, rowH: 24, fmt: v => v, valFmt: v => v + '/5', colorBy: (i, v) => (v <= 2 ? 'var(--c4)' : v <= 3 ? 'var(--c2)' : 'var(--c3)') });
-  const low = SK.map((s, i) => ({ s, i, v: sv[i] })).sort((a, b) => a.v - b.v).slice(0, 3);
-  $('#sa-txt').innerHTML = `<b class="t">Prioritas ulang</b>${low.map(l => `${l.s} (${REV[l.i]})`).join(' · ')}<br>Rata-rata percaya diri: ${avg(sv).toFixed(1).replace('.', ',')} / 5`;
-}
-sa();
-
-/* 3. storytelling */
-const mm = [120, 125, 118, 130, 128, 135, 138, 140, 142, 150, 185, 210];
-BI.seg('#st-seg', [['plain', 'Versi data mentah'], ['story', 'Versi bercerita']], 'plain', v => {
-  if (v === 'plain') { BI.line('#st-chart', { labels: BI.MON, series: [{ name: 'Revenue (jt)', data: mm }], height: 260, title: 'Revenue per bulan' }); $('#st-txt').innerHTML = '<b class="t">Pembaca harus bekerja sendiri</b>Judul generik, semua titik sama penting, tidak ada petunjuk "lihat bagian mana".'; }
-  else { BI.line('#st-chart', { labels: BI.MON, series: [{ name: 'Revenue (jt)', data: mm }], height: 260, title: 'Revenue Nov–Des melonjak 40–50% di atas rata-rata: siapkan stok mulai Oktober', annotate: [{ i: 11, text: 'Puncak 210 jt' }], target: 150, targetLabel: 'rata-rata Jan–Okt', area: true }); $('#st-txt').innerHTML = '<b class="t">Satu pesan, satu aksi</b>Judul menyatakan kesimpulan, anotasi menunjuk puncak, garis acuan memberi konteks. Pembaca langsung tahu apa yang harus dilakukan.'; }
+/* 1. MoM vs YoY */
+BI.seg('#p1-seg', [['mom', 'Growth MoM 2024'], ['yoy', 'Growth YoY 2024']], 'mom', v => {
+  const g = R.y24.map((x, i) => (v === 'mom' ? (i ? x / R.y24[i - 1] - 1 : null) : x / R.y23[i] - 1));
+  BI.bar('#p1-chart', { labels: BI.MON, series: [{ name: v === 'mom' ? 'MoM %' : 'YoY %', data: g.map(x => (x == null ? 0 : x * 100)) }], height: 240, fmt: v => v.toFixed(0) + '%', tipFmt: v => v.toFixed(1) + '%', colorBy: (i, x) => (x >= 0 ? 'var(--c3)' : 'var(--c4)') });
+  const vals = g.filter(x => x != null);
+  $('#p1-txt').innerHTML = v === 'mom' ? `<b class="t">MoM bergejolak</b>Naik-turun hingga ${(Math.max(...vals) * 100).toFixed(0)}% / ${(Math.min(...vals) * 100).toFixed(0)}% karena musim (hari raya, akhir tahun), bukan semata kinerja.` : `<b class="t">YoY lebih stabil</b>Bulan dibandingkan bulan yang sama tahun lalu sehingga efek musiman saling menghapus. Rata-rata growth YoY: <b>${pct(avg(vals))}</b>.`;
 });
 
-/* 4. kanvas */
-const FIELDS = [['aud', 'Audiens', 'Direktur penjualan'], ['dec', 'Keputusan yang dibutuhkan', 'Menentukan anggaran stok Q4'], ['con', 'Konteks (situasi)', 'Penjualan 2024 tumbuh 18% dibanding 2023.'], ['cft', 'Konflik (masalah)', 'Wilayah Sumatera tertinggal 12% di bawah target dan margin Elektronik turun.'], ['res', 'Resolusi (temuan & solusi)', 'Fokus promosi di Sumatera dan alihkan stok ke kategori margin tinggi.'], ['act', 'Ajakan bertindak', 'Setujui realokasi anggaran Rp 150 juta bulan depan.'], ['big', 'Big Idea (1 kalimat)', 'Realokasi anggaran ke Sumatera dan kategori margin tinggi menambah laba ±12% pada Q4.']];
-const cv = {}; FIELDS.forEach(([k, l, d]) => { cv[k] = d; const inp = h('textarea', { rows: k === 'big' ? 2 : 1, oninput: e => { cv[k] = e.target.value; cvr(); } }, d); $('#cv').append(h('label', { class: 'small muted', style: 'display:block;margin-top:8px' }, l, inp)); });
-const VERBS = ['realokasi', 'tambah', 'kurangi', 'fokus', 'setujui', 'alihkan', 'naikkan', 'turunkan', 'prioritaskan', 'hentikan', 'perkuat', 'siapkan', 'luncurkan'];
-function cvr() {
-  const w = cv.big.trim().split(/\s+/).filter(Boolean), hasNum = /\d/.test(cv.big), hasVerb = VERBS.some(v => cv.big.toLowerCase().includes(v));
-  const chk = [[w.length >= 8 && w.length <= 30, `Panjang 8–30 kata (sekarang ${w.length})`], [hasNum, 'Memuat angka/ukuran'], [hasVerb, 'Memuat tindakan yang diminta'], [cv.aud.trim().length > 3, 'Audiens jelas']];
-  $('#cv-bi').innerHTML = '<b class="t">Pemeriksa Big Idea</b>' + chk.map(([ok, t]) => `${ok ? '✅' : '⬜'} ${t}`).join('<br>');
-  const T = [['Pembuka & konteks', 1], ['Konflik & temuan kunci', 3], ['Demo dashboard', 2], ['Rekomendasi', 1]];
-  $('#cv-bar').innerHTML = ''; BI.bar('#cv-bar', { labels: T.map(t => t[0]), series: [{ name: 'Menit', data: T.map(t => t[1]) }], height: 150, fmt: v => v + "'", rot: false });
-  $('#cv-out').textContent = `SKRIP PRESENTASI 7 MENIT\nAudiens : ${cv.aud}\nKeputusan: ${cv.dec}\n\n[1'] KONTEKS : ${cv.con}\n[3'] KONFLIK : ${cv.cft}\n[2'] DEMO   : tunjukkan dashboard (2 klik: filter → drill) untuk membuktikan temuan\n[1'] RESOLUSI & AJAKAN : ${cv.res}\n      ${cv.act}\n\nBIG IDEA: ${cv.big}`;
+/* 2. date table */
+const cols = { Tahun: ['"Tahun", YEAR ( [Date] )', 'Tahun'], BulanNo: ['"BulanNo", MONTH ( [Date] )', 'BulanNo'], Bulan: ['"Bulan", FORMAT ( [Date], "MMM" )', 'Bulan'], Kuartal: ['"Kuartal", "Q" & QUARTER ( [Date] )', 'Kuartal'], NamaHari: ['"NamaHari", FORMAT ( [Date], "dddd" )', 'NamaHari'], AkhirPekan: ['"AkhirPekan", IF ( WEEKDAY ( [Date], 2 ) > 5, "Ya", "Tidak" )', 'AkhirPekan'] };
+const sel = new Set(['Tahun', 'BulanNo', 'Bulan']);
+Object.keys(cols).forEach(k => $('#dt-ctl').append(h('label', {}, h('input', { type: 'checkbox', checked: sel.has(k) ? '' : null, onchange(e) { e.target.checked ? sel.add(k) : sel.delete(k); dt(); } }), ' ' + k)));
+$('#dt-gap').onchange = dt;
+function dt() {
+  const ks = Object.keys(cols).filter(k => sel.has(k));
+  $('#dt-code').textContent = 'Dim_Tanggal =\nADDCOLUMNS (\n  CALENDAR ( DATE ( 2023, 1, 1 ), DATE ( 2024, 12, 31 ) )' + ks.map(k => ',\n  ' + cols[k][0]).join('') + '\n)';
+  const gap = $('#dt-gap').checked;
+  let rows = star.dimTanggal.filter(r => !(gap && r.Tanggal.startsWith('2024-02'))).map(r => ({ Date: r.Tanggal, Tahun: r.Tahun, BulanNo: r.BulanNo, Bulan: r.Bulan, Kuartal: r.Kuartal, NamaHari: r.NamaHari, AkhirPekan: r.AkhirPekan }));
+  const show = ['Date', ...ks];
+  BI.table('#dt-tbl', { cols: show.map(k => ({ k, l: k })), rows: rows.filter(r => r.Date >= '2024-01-29').slice(0, 14), limit: 14, sort: false, maxH: 230 });
+  const days = rows.length;
+  $('#dt-val').className = 'callout ' + (gap ? 'bad' : 'ok');
+  $('#dt-val').innerHTML = gap ? `<b class="t">❌ Tidak valid: ${days} baris, seharusnya 731 (2023–2024)</b>Terlihat loncat dari 31 Jan ke 1 Mar. SAMEPERIODLASTYEAR/TOTALYTD akan error atau memberi hasil keliru pada Februari–Maret.` : `<b class="t">✅ Valid: ${days} baris</b>Kontinu, unik, mencakup 1 Jan 2023 – 31 Des 2024. Tandai sebagai Date Table (Table tools → Mark as date table) dan hubungkan ke Fakta[Tanggal].`;
 }
-cvr();
-$('#cv-dl').onclick = () => BI.downloadText('skrip_presentasi.txt', $('#cv-out').textContent);
+dt();
 
-/* 5. uji 5 detik */
-BI.kpi('#fs-kpi', [{ label: 'Revenue', value: 'Rp 1,8 M', delta: -0.07, note: 'vs target' }, { label: 'Margin', value: '24%', delta: -0.03 }, { label: 'Order', value: '12.4 rb', delta: 0.05 }]);
-BI.line('#fs-l', { labels: BI.MON, series: [{ name: 'Revenue', data: [100, 104, 99, 110, 108, 112, 116, 118, 117, 121, 126, 130] }], target: 135, targetLabel: 'target', height: 200, title: 'Revenue gagal mencapai target sepanjang tahun' });
-BI.bar('#fs-b', { labels: ['Jawa', 'Sumatera', 'Kalimantan', 'Sulawesi'], series: [{ name: 'Capaian', data: [98, 82, 95, 91] }], height: 200, target: 100, targetLabel: '100%', colorBy: (i, v) => (v < 90 ? 'var(--c4)' : 'var(--c8)'), title: 'Sumatera paling tertinggal (82% target)' });
-$('#fs-go').onclick = () => { $('#fs-cover').style.display = 'none'; let t = 5; $('#fs-t').textContent = t + ' dtk'; const iv = setInterval(() => { t--; $('#fs-t').textContent = t + ' dtk'; if (t <= 0) { clearInterval(iv); $('#fs-cover').style.display = 'grid'; $('#fs-t').textContent = 'selesai'; } }, 1000); };
-$('#fs-ck').onclick = () => { $('#fs-res').style.display = ''; $('#fs-res').innerHTML = '<b class="t">Pesan sebenarnya</b>Revenue 7% di bawah target dan Sumatera (82%) paling tertinggal. Apakah jawaban Anda menyebut keduanya? Judul yang menyatakan kesimpulan membantu pembaca menangkapnya cepat.'; };
+/* 3. bandingkan periode */
+const tp = { m: 10, kind: 'yoy', met: 'rev', cum: false };
+BI.select('#tp-ctl', 'Metrik', [['rev', 'Revenue'], ['ord', 'Jumlah order']], 'rev', v => { tp.met = v; tpr(); });
+BI.select('#tp-ctl', 'Perbandingan', [['yoy', 'YoY (tahun lalu)'], ['mom', 'MoM (bulan lalu)'], ['ytd', 'YTD vs YTD tahun lalu']], 'yoy', v => { tp.kind = v; tpr(); });
+BI.slider('#tp-ctl', 'Bulan dipilih', 1, 12, 1, 11, v => { tp.m = v - 1; tpr(); }, v => BI.MON[v - 1] + ' 2024');
+const DAX = { yoy: 'Revenue LY =\nCALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( Dim_Tanggal[Date] ) )\n\nYoY % =\nDIVIDE ( [Revenue] - [Revenue LY], [Revenue LY] )', mom: 'Revenue PM =\nCALCULATE ( [Revenue], DATEADD ( Dim_Tanggal[Date], -1, MONTH ) )\n\nMoM % =\nDIVIDE ( [Revenue] - [Revenue PM], [Revenue PM] )', ytd: 'Revenue YTD =\nTOTALYTD ( [Revenue], Dim_Tanggal[Date] )\n\nYTD LY =\nCALCULATE ( [Revenue YTD], SAMEPERIODLASTYEAR ( Dim_Tanggal[Date] ) )' };
+function tpr() {
+  const D = tp.met === 'rev' ? R : O, f = tp.met === 'rev' ? v => 'Rp ' + short(v) : fmt, m = tp.m;
+  const cum = a => a.reduce((o, v, i) => (o.push((o[i - 1] || 0) + v), o), []);
+  let cur, prev, lab;
+  if (tp.kind === 'yoy') { cur = D.y24[m]; prev = D.y23[m]; lab = ['Bulan ini', 'Bulan sama 2023']; }
+  else if (tp.kind === 'mom') { cur = D.y24[m]; prev = m ? D.y24[m - 1] : null; lab = ['Bulan ini', 'Bulan lalu']; }
+  else { cur = cum(D.y24)[m]; prev = cum(D.y23)[m]; lab = ['YTD 2024', 'YTD 2023']; }
+  const d = prev ? cur / prev - 1 : null;
+  BI.kpi('#tp-kpi', [{ label: lab[0], value: f(cur) }, { label: lab[1], value: prev == null ? 'n/a' : f(prev) }, { label: 'Selisih %', value: d == null ? 'n/a' : pct(d), delta: d }]);
+  const a = tp.kind === 'ytd' ? cum(D.y24) : D.y24, b = tp.kind === 'ytd' ? cum(D.y23) : D.y23;
+  BI.line('#tp-chart', { labels: BI.MON, series: [{ name: '2024', data: a }, { name: '2023', data: b, dash: true, color: 'var(--c8)' }], height: 260, zero: true, annotate: [{ i: m, text: '◀ dipilih' }] });
+  $('#tp-dax').textContent = DAX[tp.kind];
+  $('#tp-note').innerHTML = tp.kind === 'mom' ? '<b class="t">Hati-hati</b>MoM pada data musiman mudah salah baca. Pakai bersama YoY.' : tp.kind === 'ytd' ? '<b class="t">YTD</b>Akumulasi sejak 1 Januari; cocok untuk memantau capaian target tahunan.' : '<b class="t">YoY</b>Bandingan paling adil untuk bisnis musiman.';
+}
+tpr();
+
+/* 4. MA & musiman */
+const wk = []; { const start = new Date(Date.UTC(2023, 0, 2)); for (let i = 0; i < 104; i++) { const a = new Date(start.getTime() + i * 7 * 864e5).toISOString().slice(0, 10), b = new Date(start.getTime() + (i + 1) * 7 * 864e5).toISOString().slice(0, 10); wk.push(sum(F.filter(r => r.Tanggal >= a && r.Tanggal < b).map(r => r.Pendapatan))); } }
+let win = 4;
+BI.slider('#ma-ctl', 'Jendela rata-rata bergerak (minggu)', 1, 12, 1, win, v => { win = v; mar(); }, v => v + ' mgg');
+function mar() {
+  const ma = wk.map((_, i) => (i < win - 1 ? null : avg(wk.slice(i - win + 1, i + 1))));
+  BI.line('#ma-chart', { labels: wk.map((_, i) => 'M' + (i + 1)), series: [{ name: 'Mingguan', data: wk, color: 'var(--c8)', width: 1.5 }, { name: 'Rata-rata bergerak', data: ma, color: 'var(--c1)', width: 3.2 }], height: 260, zero: true, markers: false, maxLabels: 14 });
+}
+mar();
+const all = [...R.y23, ...R.y24], mean = avg(all), si = BI.MON.map((_, i) => (avg([R.y23[i], R.y24[i]]) / mean) * 100);
+BI.bar('#si-chart', { labels: BI.MON, series: [{ name: 'Indeks', data: si }], height: 220, colorBy: (i, v) => (v >= 100 ? 'var(--c2)' : 'var(--c1)'), fmt: v => v.toFixed(0), target: 100, targetLabel: '100' });
+const hiI = si.indexOf(Math.max(...si)), low = si.indexOf(Math.min(...si));
+$('#si-txt').innerHTML = `<b class="t">Pola musiman</b>Puncak <b>${BI.MON[hiI]}</b> (indeks ${si[hiI].toFixed(0)}), terendah <b>${BI.MON[low]}</b> (${si[low].toFixed(0)}). Target bulanan sebaiknya menyesuaikan indeks musiman, bukan rata-rata datar.`;
 
 /* Praktik */
-const star = BI.data.star(BI.data.sales(900, 7));
 const dl = $('#dl');
-[['penjualan_fakta.csv', star.fakta], ['dim_produk.csv', star.dimProduk], ['dim_pelanggan.csv', star.dimPelanggan], ['dim_wilayah.csv', star.dimWilayah], ['dim_tanggal.csv', star.dimTanggal]].forEach(([n, r]) => dl.append(h('button', { class: 'btn pri', onclick: () => BI.download(n, r) }, '' + n)));
-dl.append(h('button', { class: 'btn', onclick: () => BI.download('data_marketing.csv', BI.data.marketing(11)) }, 'data_marketing.csv'), h('button', { class: 'btn', onclick: () => BI.download('data_hr.csv', BI.data.hr(320, 5)) }, 'data_hr.csv'), h('button', { class: 'btn', onclick: () => BI.download('data_logistik.csv', BI.data.logistics(500, 3)) }, 'data_logistik.csv'));
+[['penjualan_fakta.csv', F], ['dim_produk.csv', star.dimProduk], ['dim_wilayah.csv', star.dimWilayah]].forEach(([n, r]) => dl.append(h('button', { class: 'btn pri', onclick: () => BI.download(n, r) }, '' + n)));
 BI.steps('#steps', [
-  { t: 'Audit end-to-end', tm: '5\'', b: 'Telusuri: sumber → Power Query → model → measure → visual. Pastikan setiap angka bisa ditelusuri ke sumber.' },
-  { t: 'Finalisasi model &amp; measure', tm: '25\'', b: 'Rapikan nama tabel/kolom, sembunyikan kolom teknis, kelompokkan measure di tabel <i>_Measures</i> dengan display folder, beri deskripsi.' },
-  { t: 'Optimasi interaktivitas', tm: '20\'', b: 'Sinkronisasi slicer, Edit interactions, drill-through, tombol Reset, tooltip halaman. Hapus visual yang tidak mendukung Big Idea.' },
-  { t: 'Peer review', tm: '20\'', b: 'Tukar dengan kelompok lain; isi rubrik di bawah dan berikan 3 umpan balik tertulis.' },
-  { t: 'Perbaikan &amp; estetika', tm: '(termasuk)', b: 'Tema warna, font, judul insight, urutan baca, ukuran selaras (grid), cek mode ponsel bila ada.' },
-  { t: 'Skrip presentasi', tm: '20\'', b: 'Gunakan kanvas cerita di tab Teori; latih 7 menit dengan timer.' },
-  { t: 'Latihan &amp; penutup', tm: '10\'', b: 'Latihan satu kali penuh dengan tanya jawab simulasi; catat rencana perbaikan.' }
+  { t: 'Muat penjualan', tm: '5\'', b: 'Muat <code>penjualan_fakta.csv</code> dan dimensi. Tipe Tanggal = Date.' },
+  { t: 'Buat tabel kalender', tm: '20\'', b: 'Modeling → New table → tempel DAX <i>Dim_Tanggal</i>. Tambah kolom Tahun, BulanNo, Bulan. <b>Sort by column</b>: Bulan oleh BulanNo.' },
+  { t: 'Relasi &amp; tandai', tm: '15\'', b: 'Hubungkan <code>Dim_Tanggal[Date]</code> 1→* <code>Fakta[Tanggal]</code>. Table tools → <b>Mark as date table</b>. Sembunyikan Fakta[Tanggal] dari tampilan laporan.' },
+  { t: 'Measure waktu', tm: '25\'', b: 'Revenue, Revenue LY, YoY %, Revenue PM, MoM %, Revenue YTD. Uji pada tabel (Bulan × measure) dan cocokkan dengan hitungan manual untuk 1 bulan.' },
+  { t: 'Grafik tren', tm: '20\'', b: 'Line chart: Axis = Bulan; Values = Revenue &amp; Revenue LY (garis putus-putus). Kartu YoY % dengan warna kondisional (hijau/merah).' },
+  { t: 'Validasi', tm: '10\'', b: 'Gunakan daftar validasi di bawah.' },
+  { t: 'Refleksi', tm: '5\'', b: 'Dalam kasus apa YoY menyesatkan? (mis. promo besar yang bergeser tanggal.)' }
 ]);
-const PR = ['KPI utama terbaca < 5 detik', 'Pembanding (target/periode lalu) tersedia', 'Pemilihan grafik tepat', 'Interaktivitas berfungsi & jelas', 'Warna konsisten dan aksesibel', 'Judul menyatakan insight', 'Rekomendasi didukung data'];
-const prv = PR.map(() => 3);
-PR.forEach((p, i) => BI.slider('#pr', p, 1, 5, 1, 3, v => { prv[i] = v; prr(); }, v => ['', 'kurang', 'cukup', 'baik', 'sangat baik', 'luar biasa'][v]));
-function prr() { const lo = PR.map((p, i) => ({ p, v: prv[i] })).sort((a, b) => a.v - b.v), hi = lo[lo.length - 1]; $('#pr-out').innerHTML = `<b class="t">Umpan balik</b>Kekuatan: <b>${hi.p}</b> (${hi.v}/5).<br>Perlu perbaikan: <b>${lo[0].p}</b> (${lo[0].v}/5) dan <b>${lo[1].p}</b> (${lo[1].v}/5).<br>Skor rata-rata ${avg(prv).toFixed(1).replace('.', ',')} / 5.`; }
-prr();
-$('#pr-cp').onclick = () => { try { navigator.clipboard.writeText($('#pr-out').innerText); BI.toast('Umpan balik disalin'); } catch (e) { BI.toast('Salin manual dari kotak'); } };
-const RB = [['Kebenaran teknis & ketajaman wawasan bisnis', 40], ['Kualitas visual dashboard', 30], ['Komunikasi efektif saat presentasi', 30]];
-const rbv = RB.map(() => 70);
-RB.forEach(([t, w], i) => BI.slider('#rb', `${t} (bobot ${w}%)`, 0, 100, 5, 70, v => { rbv[i] = v; rbr(); }, v => v));
-function rbr() { const s = sum(RB.map(([t, w], i) => rbv[i] * w / 100)); const g = s >= 85 ? 'A' : s >= 75 ? 'B' : s >= 65 ? 'C' : s >= 50 ? 'D' : 'E'; $('#rb-out').textContent = `Skor simulasi UAS: ${s.toFixed(0)} / 100 · Predikat ${g}`; }
-rbr();
-BI.checklist('#chk', ['Setiap angka dapat ditelusuri ke sumber', 'Model rapi (nama jelas, kolom teknis disembunyikan)', 'Measure terdokumentasi', 'Interaktivitas diuji pengguna lain', 'Peer review dilakukan & perbaikan dicatat', 'Big Idea satu kalimat siap', 'Skrip 7 menit dilatih dengan timer', 'File final &amp; cadangan screenshot siap'], 'p14');
+BI.checklist('#val', ['Tabel kalender kontinu (jumlah baris = jumlah hari)', 'Rentang mencakup seluruh data fakta', 'Tidak ada tanggal duplikat', 'Ditandai sebagai Date Table', 'Bulan terurut Jan–Des (Sort by column)', 'Periode terakhir belum lengkap tidak dibandingkan dengan periode penuh'], 'p14val');
+BI.checklist('#chk', ['Dim_Tanggal dibuat dan berelasi', 'YoY, MoM, YTD berfungsi dan diverifikasi', 'Line chart 2 tahun tampil', 'Kartu growth dengan warna kondisional', 'Validasi periode selesai'], 'p14');
 
 BI.quiz('#quiz', [
-  { q: 'Big Idea yang baik memuat…', o: ['Nama dashboard', 'Pandangan, alasan berbasis data, dan implikasi/aksi', 'Daftar KPI', 'Warna tema'], a: 1, e: 'Satu kalimat yang bisa ditindaklanjuti.' },
-  { q: 'Struktur cerita data yang umum:', o: ['Konteks → konflik → resolusi → ajakan bertindak', 'Grafik → grafik → grafik', 'Rumus → kode → data', 'Penutup → pembuka'], a: 0, e: 'Alur naratif.' },
-  { q: 'Uji 5 detik mengukur…', o: ['Kecepatan laptop', 'Apakah pesan utama tertangkap cepat', 'Jumlah visual', 'Ukuran file'], a: 1, e: 'Komunikasi visual.' },
-  { q: 'Sebelum UAS, langkah audit end-to-end bertujuan…', o: ['Menambah visual', 'Memastikan angka bisa ditelusuri dan konsisten', 'Mengganti tool', 'Menghapus data'], a: 1, e: 'Kepercayaan terhadap angka.' },
-  { q: 'Peer review yang bermanfaat memberikan…', o: ['Pujian saja', 'Kekuatan, kelemahan spesifik, dan saran', 'Nilai angka saja', 'Tidak perlu'], a: 1, e: 'Umpan balik yang dapat ditindaklanjuti.' },
-  { q: 'Pada demo dashboard saat presentasi sebaiknya…', o: ['Menjelajah acak', 'Menunjukkan 2–3 interaksi yang membuktikan temuan', 'Membaca semua angka', 'Menghindari interaksi'], a: 1, e: 'Demo mendukung narasi.' }
+  { q: 'Tabel kalender untuk time intelligence harus…', o: ['Berisi hanya hari kerja', 'Kontinu dan unik', 'Satu baris per bulan', 'Tidak berelasi'], a: 1, e: 'Setiap hari harus ada tepat sekali.' },
+  { q: 'Pada bisnis musiman, perbandingan paling adil adalah…', o: ['MoM', 'YoY', 'Acak', 'Total tahun'], a: 1, e: 'Bulan yang sama tahun lalu.' },
+  { q: 'Fungsi DAX untuk akumulasi sejak awal tahun:', o: ['TOTALYTD', 'SUMX', 'ALL', 'RELATED'], a: 0, e: 'TOTALYTD = year-to-date.' },
+  { q: 'Rata-rata bergerak berguna untuk…', o: ['Menambah derau', 'Menghaluskan fluktuasi sehingga tren terlihat', 'Menghapus data', 'Mengurutkan'], a: 1, e: 'Smoothing.' },
+  { q: 'SAMEPERIODLASTYEAR membutuhkan…', o: ['Kolom Date pada tabel kalender', 'Kolom teks', 'Slicer', 'Gateway'], a: 0, e: 'Argumen kolom tanggal pada Date Table.' },
+  { q: 'Indeks musiman 150 pada Desember berarti…', o: ['Desember 50% di atas rata-rata bulan', '150 order', 'Turun 50%', 'Tidak bermakna'], a: 0, e: '100 = rata-rata.' }
 ]);
 
 </script>

@@ -1,155 +1,153 @@
 <section class="pane" id="teori">
- <h2>1. Berapa biaya satu karyawan yang keluar?</h2>
+ <h2>1. Iklan naik, penjualan naik: untung atau rugi?</h2>
+ <div class="card"><p>Tim marketing melaporkan "penjualan dari iklan naik 30%". Namun biaya iklan naik 60%. Tanpa metrik yang benar, keputusan keliru. Dashboard marketing menerjemahkan biaya, perilaku audiens, dan hasil penjualan menjadi satu bahasa.</p></div>
+
+ <h2>2. Kalkulator metrik (rantai sebab-akibat)</h2>
  <div class="card">
-  <p>Karyawan keluar berarti biaya rekrutmen, pelatihan, penurunan produktivitas, dan pengetahuan yang hilang. Riset praktik SDM sering memperkirakannya sebesar 0,5 hingga 2 kali gaji tahunan, tergantung jabatan. Gunakan kalkulator untuk memperkirakan nilai di organisasi Anda (asumsi, bukan angka pasti).</p>
-  <div class="controls" id="tc-ctl"></div>
-  <div id="tc-kpi"></div><div id="tc-txt" class="callout"></div>
+  <p class="muted">Geser sumber daya dan lihat semua metrik berubah. Bagian bawah menunjukkan driver mana yang paling berpengaruh pada ROI.</p>
+  <div class="controls" id="k-ctl"></div>
+  <div id="k-kpi"></div>
+  <div class="grid2"><div id="k-sens"></div><div class="callout" id="k-txt"></div></div>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Metrik</th><th>Rumus</th><th>Artinya</th></tr></thead><tbody>
+   <tr><td>CTR</td><td>Klik ÷ Impresi</td><td>Seberapa menarik iklan</td></tr>
+   <tr><td>CVR</td><td>Order ÷ Klik</td><td>Seberapa efektif halaman/penawaran</td></tr>
+   <tr><td>CPC</td><td>Biaya ÷ Klik</td><td>Harga satu kunjungan</td></tr>
+   <tr><td>CAC</td><td>Biaya ÷ Pelanggan/order baru</td><td>Biaya mendapatkan satu pelanggan</td></tr>
+   <tr><td>ROAS</td><td>Pendapatan ÷ Biaya</td><td>Rupiah penjualan per rupiah iklan</td></tr>
+   <tr><td>ROI</td><td>(Laba kotor − Biaya) ÷ Biaya</td><td>Keuntungan bersih per rupiah iklan</td></tr>
+  </tbody></table></div>
  </div>
 
- <h2>2. Dashboard HR interaktif</h2>
+ <h2>3. Funnel pemasaran</h2>
  <div class="card">
-  <p class="muted">Klik batang departemen untuk memfilter seluruh dashboard. Perhatikan metrik, sebaran usia, dan alasan keluar berubah.</p>
-  <div class="controls" id="hr-ctl"></div>
-  <div class="dash-frame">
-   <div id="hr-kpi"></div>
-   <div class="grid3">
-    <div class="card"><h4>Karyawan per departemen</h4><div id="hr-dep"></div></div>
-    <div class="card"><h4>Sebaran usia</h4><div id="hr-age"></div></div>
-    <div class="card"><h4>Gender</h4><div id="hr-gen"></div></div>
-   </div>
-   <div class="grid2">
-    <div class="card"><h4>Attrition per departemen</h4><div id="hr-att"></div></div>
-    <div class="card"><h4>Alasan keluar</h4><div id="hr-rsn"></div></div>
-   </div>
-  </div>
+  <div class="controls" id="f-ctl"></div>
+  <div class="grid2"><div id="f-chart"></div><div><div id="f-txt" class="callout"></div><div class="controls"><label>Perbaiki tahap terlemah sebesar <b id="f-pct">+20%</b><input type="range" id="f-up" min="5" max="50" step="5" value="20"></label></div><div id="f-gain" class="callout ok"></div></div></div>
  </div>
 
- <h2>3. Mencari pola: masa kerja, kehadiran, kinerja</h2>
+ <h2>4. Membandingkan saluran</h2>
  <div class="card">
-  <div class="grid2"><div><h4>Attrition: departemen × masa kerja</h4><div id="hm"></div></div><div><h4>Kehadiran vs skor kinerja</h4><div id="sc"></div></div></div>
-  <div id="pat-txt" class="callout"></div>
-  <p class="small muted">Korelasi bukan kausalitas. Pola ini adalah hipotesis untuk diverifikasi lewat wawancara keluar (exit interview) dan survei.</p>
+  <div id="c-seg"></div>
+  <div class="grid2"><div id="c-bar"></div><div id="c-sc"></div></div>
+  <div id="c-tbl"></div>
  </div>
 
- <h2>4. Etika &amp; privasi data karyawan</h2>
+ <h2>5. Simulasi realokasi anggaran</h2>
  <div class="card">
-  <p>Data HR sensitif. Dua praktik dasar: <b>agregasi minimum</b> (jangan tampilkan kelompok kurang dari 5 orang) dan <b>akses berdasarkan peran</b> (RLS, Pertemuan 13). Coba filter di bawah.</p>
-  <div class="controls" id="pv-ctl"></div>
-  <div class="grid2"><div id="pv-out" class="callout"></div><div><label class="small"><input type="checkbox" id="pv-mask" checked> Terapkan ambang minimum (n &lt; 5 disembunyikan)</label><div id="pv-tbl"></div></div></div>
+  <p>Model sederhana: hasil iklan mengalami <i>diminishing returns</i> (menambah 2× biaya tidak menggandakan hasil). Atur alokasi, atau tekan Optimalkan.</p>
+  <div class="row"><button class="btn pri" id="b-opt">Optimalkan</button><button class="btn" id="b-reset">⟲ Kembalikan</button></div>
+  <div id="b-ctl" class="controls"></div>
+  <div id="b-kpi"></div><div id="b-chart"></div>
  </div>
 </section>
 
 <section class="pane" id="praktik">
- <div class="callout ok"><b class="t">Output</b><code>P10_HRDashboard.pbix</code> (1 halaman utama + catatan etika) dan 3 rekomendasi retensi berbasis data.</div>
- <div class="card"><h3>Dataset</h3><p class="small">320 karyawan fiktif (tanpa nama). Kolom: ID, Departemen, Gender, Usia, MasaKerjaTahun, Gaji, KehadiranPct, SkorKinerja, Status, AlasanKeluar.</p><div id="dl"></div></div>
+ <div class="callout ok"><b class="t">Output</b><code>P10_MarketingDashboard.pbix</code>: kartu ROAS/ROI/CAC, funnel, bar ROI per saluran, scatter biaya vs pendapatan, rekomendasi realokasi.</div>
+ <div class="card"><h3>Dataset</h3><p class="small">6 saluran × 12 bulan: Biaya, Impresi, Klik, Order, Pendapatan.</p><div id="dl"></div></div>
  <div class="card"><h3>Langkah kerja</h3><div id="steps"></div></div>
- <div class="card"><h3>Measure HR</h3><pre><code>Headcount Total = COUNTROWS ( HR )
-Karyawan Aktif = CALCULATE ( [Headcount Total], HR[Status] = "Aktif" )
-Karyawan Keluar = CALCULATE ( [Headcount Total], HR[Status] = "Keluar" )
-Attrition % = DIVIDE ( [Karyawan Keluar], [Headcount Total] )
-Rata-rata Masa Kerja = AVERAGE ( HR[MasaKerjaTahun] )
-Rata-rata Kehadiran = AVERAGE ( HR[KehadiranPct] ) / 100
-
-Kelompok Usia (calculated column) =
-SWITCH ( TRUE (),
-  HR[Usia] &lt; 25, "&lt;25",
-  HR[Usia] &lt; 35, "25–34",
-  HR[Usia] &lt; 45, "35–44",
-  "45+" )</code></pre></div>
- <div class="card"><h3>Template rekomendasi retensi</h3><div id="rec"></div><div id="rec-out" class="callout ok"></div></div>
+ <div class="card"><h3>Measure yang perlu dibuat</h3><pre><code>Biaya Iklan = SUM ( Marketing[Biaya] )
+Pendapatan Iklan = SUM ( Marketing[Pendapatan] )
+CTR = DIVIDE ( SUM ( Marketing[Klik] ), SUM ( Marketing[Impresi] ) )
+CVR = DIVIDE ( SUM ( Marketing[Order] ), SUM ( Marketing[Klik] ) )
+CAC = DIVIDE ( [Biaya Iklan], SUM ( Marketing[Order] ) )
+ROAS = DIVIDE ( [Pendapatan Iklan], [Biaya Iklan] )
+ROI = DIVIDE ( [Pendapatan Iklan] * 0.4 - [Biaya Iklan], [Biaya Iklan] )   -- margin kotor 40%</code></pre></div>
  <div class="card"><h3>Checklist</h3><div id="chk"></div></div>
- <div class="callout"><b class="t">Padanan Tableau</b>Binning: klik kanan Usia → Create → Bins (size 5). Parameter untuk ambang minimum; filter pada <code>COUNTD([ID]) &gt;= 5</code>.</div>
+ <div class="callout"><b class="t">Padanan Tableau</b>Funnel: bar horizontal terurut (Sheet → Sort descending) dengan Table Calculation "Percent of Total" atau gunakan Dual-axis untuk mengukur konversi antar tahap.</div>
 </section>
 
 <section class="pane" id="kuis"><h2>Kuis Pertemuan 10</h2><div id="quiz"></div></section>
 
 <script>
 const {h, $, fmt, rp, short, pct} = BI;
-const HR = BI.data.hr(320, 5), sum = BI.sum, avg = BI.avg;
-const DEP = [...new Set(HR.map(r => r.Departemen))];
-const bucket = t => (t < 1 ? '<1 th' : t < 2 ? '1–2 th' : t < 5 ? '2–5 th' : '5+ th');
-const BK = ['<1 th', '1–2 th', '2–5 th', '5+ th'];
+const mk = BI.data.marketing(11), sum = BI.sum;
+const CH = [...new Set(mk.map(r => r.Channel))];
+const agg = ch => { const r = mk.filter(x => !ch || x.Channel === ch); const o = { Biaya: sum(r.map(x => x.Biaya)), Impresi: sum(r.map(x => x.Impresi)), Klik: sum(r.map(x => x.Klik)), Order: sum(r.map(x => x.Order)), Pendapatan: sum(r.map(x => x.Pendapatan)) }; return m(o); };
+const m = o => ({ ...o, CTR: o.Klik / o.Impresi, CVR: o.Order / o.Klik, CPC: o.Biaya / o.Klik, CAC: o.Biaya / o.Order, ROAS: o.Pendapatan / o.Biaya, ROI: (o.Pendapatan * MARGIN - o.Biaya) / o.Biaya });
+let MARGIN = 0.4;
 
-/* 1. biaya turnover */
-const tc = { hc: 300, at: 15, gaji: 8500000, mult: 0.8 };
-BI.slider('#tc-ctl', 'Headcount', 50, 2000, 10, tc.hc, v => { tc.hc = v; tcc(); }, fmt);
-BI.slider('#tc-ctl', 'Attrition tahunan', 2, 40, 1, tc.at, v => { tc.at = v; tcc(); }, v => v + '%');
-BI.slider('#tc-ctl', 'Gaji rata-rata/bulan', 3000000, 25000000, 500000, tc.gaji, v => { tc.gaji = v; tcc(); }, rp);
-BI.slider('#tc-ctl', 'Biaya per keluar (× gaji tahunan)', 0.3, 2, 0.1, tc.mult, v => { tc.mult = v; tcc(); }, v => v.toFixed(1) + '×');
-function tcc() {
-  const out = tc.hc * tc.at / 100, unit = tc.gaji * 12 * tc.mult, tot = out * unit, saved = tot * 0.2;
-  BI.kpi('#tc-kpi', [{ label: 'Karyawan keluar/tahun', value: fmt(out) }, { label: 'Biaya per keluar', value: 'Rp ' + short(unit) }, { label: 'Total biaya turnover', value: 'Rp ' + short(tot) }]);
-  $('#tc-txt').innerHTML = `Menurunkan attrition sebesar 20% (mis. dari ${tc.at}% ke ${(tc.at * 0.8).toFixed(1).replace('.', ',')}%) menghemat sekitar <b>Rp ${short(saved)}</b>/tahun. Angka ini batas atas anggaran program retensi yang masih masuk akal.`;
+/* 2. kalkulator */
+const kc = { imp: 1000000, ctr: 0.02, cvr: 0.03, aov: 350000, cpm: 25000 };
+const kctl = $('#k-ctl');
+BI.slider(kctl, 'Impresi', 100000, 5000000, 100000, kc.imp, v => { kc.imp = v; kcalc(); }, fmt);
+BI.slider(kctl, 'CTR', 0.5, 6, 0.1, kc.ctr * 100, v => { kc.ctr = v / 100; kcalc(); }, v => v.toFixed(1) + '%');
+BI.slider(kctl, 'CVR', 0.5, 8, 0.1, kc.cvr * 100, v => { kc.cvr = v / 100; kcalc(); }, v => v.toFixed(1) + '%');
+BI.slider(kctl, 'Nilai order (AOV)', 50000, 1000000, 10000, kc.aov, v => { kc.aov = v; kcalc(); }, rp);
+BI.slider(kctl, 'CPM (biaya/1000 impresi)', 5000, 60000, 1000, kc.cpm, v => { kc.cpm = v; kcalc(); }, rp);
+BI.slider(kctl, 'Margin kotor', 10, 70, 5, 40, v => { MARGIN = v / 100; kcalc(); }, v => v + '%');
+function kmet(p) { const biaya = p.imp / 1000 * p.cpm, klik = p.imp * p.ctr, ord = klik * p.cvr, rev = ord * p.aov; return { biaya, klik, ord, rev, cpc: biaya / klik, cac: biaya / ord, roas: rev / biaya, roi: (rev * MARGIN - biaya) / biaya }; }
+function kcalc() {
+  const r = kmet(kc);
+  BI.kpi('#k-kpi', [{ label: 'Biaya', value: 'Rp ' + short(r.biaya) }, { label: 'Klik', value: fmt(r.klik), sub: 'CPC ' + rp(r.cpc) }, { label: 'Order', value: fmt(r.ord), sub: 'CAC ' + rp(r.cac) }, { label: 'Pendapatan', value: 'Rp ' + short(r.rev) }, { label: 'ROAS', value: r.roas.toFixed(2).replace('.', ',') + '×' }, { label: 'ROI', value: pct(r.roi), delta: r.roi, note: r.roi >= 0 ? 'untung' : 'rugi' }]);
+  const base = r.roi, keys = [['CTR +10%', { ctr: kc.ctr * 1.1 }], ['CVR +10%', { cvr: kc.cvr * 1.1 }], ['AOV +10%', { aov: kc.aov * 1.1 }], ['CPM −10%', { cpm: kc.cpm * 0.9 }]];
+  const d = keys.map(([l, o]) => (kmet({ ...kc, ...o }).roi - base) * 100);
+  BI.hbar('#k-sens', { labels: keys.map(k => k[0]), data: d, height: 160, rowH: 30, fmt: v => v.toFixed(0), valFmt: v => '+' + v.toFixed(1) + ' poin ROI', title: 'Sensitivitas: perbaikan 10% pada satu driver' });
+  const best = keys[d.indexOf(Math.max(...d))][0];
+  $('#k-txt').innerHTML = `<b class="t">Bacaan</b>${r.roi < 0 ? 'Kampanye <b>rugi</b> pada margin ini; ROAS di bawah titik impas ' + (1 / MARGIN).toFixed(2).replace('.', ',') + '×.' : 'Kampanye <b>untung</b>.'} Titik impas ROAS = 1 ÷ margin = <b>${(1 / MARGIN).toFixed(2).replace('.', ',')}×</b>. Perbaikan yang paling berdampak: <b>${best}</b>.`;
 }
-tcc();
+kcalc();
 
-/* 2. dashboard */
-let dep = '', gen = '';
-BI.select('#hr-ctl', 'Gender', [['', '(semua)'], 'Perempuan', 'Laki-laki'], '', v => { gen = v; hr(); });
-$('#hr-ctl').append(h('button', { class: 'btn sm', onclick() { dep = ''; gen = ''; $('#hr-ctl select').value = ''; hr(); } }, '⟲ Reset'));
-function hr() {
-  const rows = HR.filter(r => (!dep || r.Departemen === dep) && (!gen || r.Gender === gen)), left = rows.filter(r => r.Status === 'Keluar'), act = rows.filter(r => r.Status === 'Aktif');
-  BI.kpi('#hr-kpi', [{ label: 'Headcount aktif', value: fmt(act.length), sub: 'total tercatat ' + rows.length }, { label: 'Attrition', value: pct(left.length / (rows.length || 1)), delta: left.length / (rows.length || 1) - 0.12, good: 'down', note: 'vs patokan 12%' }, { label: 'Rata-rata masa kerja', value: avg(rows.map(r => r.MasaKerjaTahun)).toFixed(1).replace('.', ',') + ' th' }, { label: 'Kehadiran', value: avg(rows.map(r => r.KehadiranPct)).toFixed(1).replace('.', ',') + '%' }, { label: 'Skor kinerja', value: avg(rows.map(r => r.SkorKinerja)).toFixed(2).replace('.', ',') + ' / 5' }]);
-  const dc = DEP.map(d => HR.filter(r => r.Departemen === d && (!gen || r.Gender === gen)).length);
-  BI.hbar('#hr-dep', { labels: DEP, data: dc, rowH: 24, highlight: dep ? DEP.indexOf(dep) : null, onClick: i => { dep = dep === DEP[i] ? '' : DEP[i]; hr(); } });
-  const ab = ['<25', '25–29', '30–34', '35–39', '40–44', '45+'], ar = a => (a < 25 ? 0 : a < 30 ? 1 : a < 35 ? 2 : a < 40 ? 3 : a < 45 ? 4 : 5);
-  const ad = ab.map((_, i) => rows.filter(r => ar(r.Usia) === i).length);
-  BI.bar('#hr-age', { labels: ab, series: [{ name: 'Karyawan', data: ad }], height: 200, gap: 0.95, fmt: v => v });
-  const g = ['Perempuan', 'Laki-laki'].map(x => rows.filter(r => r.Gender === x).length);
-  BI.pie('#hr-gen', { labels: ['Perempuan', 'Laki-laki'], data: g, donut: true, center: { big: String(rows.length), small: 'karyawan' }, colors: ['var(--c7)', 'var(--c1)'] });
-  const ar2 = DEP.map(d => { const r = HR.filter(x => x.Departemen === d && (!gen || x.Gender === gen)); return r.filter(x => x.Status === 'Keluar').length / (r.length || 1); });
-  BI.hbar('#hr-att', { labels: DEP, data: ar2, rowH: 24, fmt: v => (v * 100).toFixed(0) + '%', valFmt: v => pct(v), target: 0.12, colorBy: (i, v) => (v > 0.12 ? 'var(--c4)' : 'var(--c3)'), highlight: dep ? DEP.indexOf(dep) : null });
-  const rs = BI.groupBy(left, 'AlasanKeluar', null, 'count').sort((a, b) => b.value - a.value);
-  $('#hr-rsn').innerHTML = ''; if (rs.length) BI.hbar('#hr-rsn', { labels: rs.map(x => x.key), data: rs.map(x => x.value), rowH: 26, fmt: v => v, valFmt: v => v + ' org' }); else $('#hr-rsn').textContent = 'Tidak ada data keluar.';
+/* 3. funnel */
+let fch = 'Google Ads';
+BI.select('#f-ctl', 'Saluran', ['Semua', ...CH], fch, v => { fch = v; fun(); });
+let up = 20; $('#f-up').oninput = e => { up = +e.target.value; $('#f-pct').textContent = '+' + up + '%'; fun(); };
+function fun() {
+  const a = agg(fch === 'Semua' ? null : fch), st = [a.Impresi, a.Klik, a.Order / 0.28, a.Order / 0.55, a.Order], L = ['Impresi', 'Klik', 'Add to cart', 'Checkout', 'Order'];
+  BI.funnel('#f-chart', { labels: L, data: st });
+  const conv = st.slice(1).map((v, i) => v / st[i]), bench = [0.02, 0.28, 0.55, 0.55], gap = conv.map((c, i) => c / bench[i]);
+  const w = gap.indexOf(Math.min(...gap));
+  $('#f-txt').innerHTML = `<b class="t">Kebocoran terbesar relatif patokan</b>${L[w]} → ${L[w + 1]}: ${pct(conv[w])} (patokan ilustrasi ${pct(bench[w], 0)}).`;
+  const gain = a.Pendapatan * (up / 100);
+  $('#f-gain').innerHTML = `Jika tahap itu naik ${up}% dan tahap lain tetap, order naik ±${up}% → tambahan pendapatan ≈ <b>Rp ${short(gain)}</b> tanpa menambah biaya iklan.`;
 }
-hr();
+fun();
 
-/* 3. pola */
-const rate = (rows) => rows.length ? rows.filter(r => r.Status === 'Keluar').length / rows.length : 0;
-BI.heat('#hm', { rows: DEP, cols: BK, matrix: DEP.map(d => BK.map(b => rate(HR.filter(r => r.Departemen === d && bucket(r.MasaKerjaTahun) === b)))), show: true, fmt: v => (v * 100).toFixed(0) + '%', tipFmt: v => pct(v), color: 'var(--c4)', cellH: 30 });
-BI.scatter('#sc', { points: HR.map(r => ({ x: r.KehadiranPct, y: r.SkorKinerja + (Math.sin(r.Gaji) * 0.15), g: r.Status, label: r.ID })), groupColors: { Aktif: 'var(--c1)', Keluar: 'var(--c4)' }, xLabel: 'Kehadiran %', yLabel: 'Skor kinerja', yZero: false, xFmt: v => v, yFmt: v => v.toFixed(0), r: 4, height: 280 });
-const byB = BK.map(b => rate(HR.filter(r => bucket(r.MasaKerjaTahun) === b))), lowAtt = rate(HR.filter(r => r.KehadiranPct < 85)), hiAtt = rate(HR.filter(r => r.KehadiranPct >= 85));
-$('#pat-txt').innerHTML = `<b class="t">Temuan awal</b>Attrition pada masa kerja &lt;1 tahun adalah <b>${pct(byB[0])}</b> vs <b>${pct(byB[3])}</b> pada 5+ tahun. Karyawan dengan kehadiran &lt;85% keluar <b>${pct(lowAtt)}</b> vs <b>${pct(hiAtt)}</b>. Prioritaskan onboarding 12 bulan pertama dan pantau tren kehadiran sebagai sinyal dini.`;
+/* 4. saluran */
+const mets = { ROAS: ['ROAS', v => v.toFixed(1) + '×'], ROI: ['ROI', v => pct(v, 0)], CAC: ['CAC', rp], CTR: ['CTR', v => pct(v)], CVR: ['CVR', v => pct(v)] };
+BI.seg('#c-seg', Object.keys(mets).map(k => [k, k]), 'ROI', k => {
+  const d = CH.map(c => ({ c, ...agg(c) })).sort((a, b) => (k === 'CAC' ? a[k] - b[k] : b[k] - a[k]));
+  BI.hbar('#c-bar', { labels: d.map(x => x.c), data: d.map(x => x[k]), fmt: v => (k === 'CAC' ? short(v) : k === 'ROAS' ? v.toFixed(1) : (v * 100).toFixed(0) + '%'), valFmt: mets[k][1], rowH: 30, title: k + ' per saluran' + (k === 'CAC' ? ' (lebih kecil = lebih baik)' : ''), colorBy: i => (i === 0 ? 'var(--c3)' : 'var(--c8)') });
+  BI.scatter('#c-sc', { points: CH.map(c => { const a = agg(c); return { x: a.Biaya, y: a.Pendapatan, r: 6 + Math.sqrt(a.Order) / 12, label: c, g: c }; }), xLabel: 'Biaya', yLabel: 'Pendapatan', height: 260, title: 'Biaya vs pendapatan (ukuran = order)' });
+  BI.table('#c-tbl', { sort: true, cols: [{ k: 'c', l: 'Saluran' }, { k: 'Biaya', l: 'Biaya', r: 1, f: v => short(v) }, { k: 'Pendapatan', l: 'Pendapatan', r: 1, f: v => short(v) }, { k: 'CTR', l: 'CTR', r: 1, f: v => pct(v) }, { k: 'CVR', l: 'CVR', r: 1, f: v => pct(v) }, { k: 'CAC', l: 'CAC', r: 1, f: rp }, { k: 'ROAS', l: 'ROAS', r: 1, f: v => v.toFixed(2) }, { k: 'ROI', l: 'ROI', r: 1, f: v => pct(v, 0), cls: v => (v < 0 ? 'bad' : v > 1 ? 'good' : '') }], rows: CH.map(c => ({ c, ...agg(c) })) });
+});
 
-/* 4. privasi */
-const pv = { d: '', a: '', g: '' };
-BI.select('#pv-ctl', 'Departemen', [['', '(semua)'], ...DEP], '', v => { pv.d = v; pvr(); });
-BI.select('#pv-ctl', 'Kelompok usia', [['', '(semua)'], ['<25', '<25'], ['25-34', '25–34'], ['35-44', '35–44'], ['45+', '45+']], '', v => { pv.a = v; pvr(); });
-BI.select('#pv-ctl', 'Gender', [['', '(semua)'], 'Perempuan', 'Laki-laki'], '', v => { pv.g = v; pvr(); });
-$('#pv-mask').onchange = pvr;
-function pvr() {
-  const ag = u => (u < 25 ? '<25' : u < 35 ? '25-34' : u < 45 ? '35-44' : '45+');
-  const rows = HR.filter(r => (!pv.d || r.Departemen === pv.d) && (!pv.a || ag(r.Usia) === pv.a) && (!pv.g || r.Gender === pv.g));
-  const hide = $('#pv-mask').checked && rows.length < 5;
-  $('#pv-out').innerHTML = hide ? `<b class="t">Disembunyikan</b>Kelompok ini hanya ${rows.length} orang (&lt;5). Menampilkan rata-rata gaji/kinerja dapat mengungkap identitas individu.` : `<b class="t">Kelompok: ${rows.length} orang</b>Rata-rata gaji: <b>${rows.length ? rp(avg(rows.map(r => r.Gaji))) : '-'}</b><br>Attrition: <b>${pct(rate(rows))}</b>${rows.length < 5 ? '<br><span class="chip bad">⚠ kelompok kecil, risiko identifikasi</span>' : ''}`;
-  BI.table('#pv-tbl', { cols: [{ k: 'ID', l: 'ID' }, { k: 'Departemen', l: 'Dept' }, { k: 'Usia', l: 'Usia', r: 1 }, { k: 'Gaji', l: 'Gaji', r: 1, f: v => (hide ? '•••' : fmt(v)) }], rows: hide ? [] : rows, limit: 8, maxH: 200, sort: false });
+/* 5. realokasi */
+const base = CH.map(c => agg(c)), K = 0.7;
+let pctS = CH.map(() => 100);
+const revOf = (i, s) => base[i].Pendapatan * Math.pow(s / base[i].Biaya, K);
+const bctl = $('#b-ctl');
+const sl = CH.map((c, i) => BI.slider(bctl, c, 20, 250, 5, 100, v => { pctS[i] = v; bsim(); }, v => v + '%'));
+function bsim() {
+  const sp = pctS.map((p, i) => base[i].Biaya * p / 100), tb = sum(sp), tr = sum(sp.map((s, i) => revOf(i, s))), b0 = sum(base.map(x => x.Biaya)), r0 = sum(base.map(x => x.Pendapatan));
+  BI.kpi('#b-kpi', [{ label: 'Total biaya', value: 'Rp ' + short(tb), delta: tb / b0 - 1, good: 'down', note: 'vs semula' }, { label: 'Pendapatan', value: 'Rp ' + short(tr), delta: tr / r0 - 1 }, { label: 'ROAS', value: (tr / tb).toFixed(2).replace('.', ','), delta: (tr / tb) / (r0 / b0) - 1 }]);
+  BI.bar('#b-chart', { labels: CH, series: [{ name: 'Pendapatan semula', data: base.map(x => x.Pendapatan) }, { name: 'Pendapatan simulasi', data: sp.map((s, i) => revOf(i, s)) }], height: 240 });
 }
-pvr();
+$('#b-reset').onclick = () => { pctS = CH.map(() => 100); sl.forEach(s => { s.value = 100; s.dispatchEvent(new Event('input')); }); };
+$('#b-opt').onclick = () => {
+  const b0 = sum(base.map(x => x.Biaya)), step = b0 / 400; let sp = base.map(x => x.Biaya * 0.4);
+  while (sum(sp) < b0 - 1) { let bi = 0, bg = -1; sp.forEach((s, i) => { const g = revOf(i, s + step) - revOf(i, s); if (g > bg && s + step <= base[i].Biaya * 2.5) { bg = g; bi = i; } }); sp[bi] += step; }
+  sl.forEach((s, i) => { s.value = Math.round(sp[i] / base[i].Biaya * 20) * 5; s.dispatchEvent(new Event('input')); });
+};
+bsim();
 
 /* Praktik */
-BI.dlButton('#dl', 'Unduh data HR', 'data_hr.csv', () => BI.data.hr(320, 5));
+BI.dlButton('#dl', 'Unduh data marketing', 'data_marketing.csv', () => BI.data.marketing(11));
 BI.steps('#steps', [
-  { t: 'Muat & tipe data', tm: '5\'', b: 'Muat CSV; MasaKerjaTahun, Gaji, KehadiranPct, SkorKinerja = Number; Status = Text.' },
-  { t: 'Measure HR', tm: '20\'', b: 'Buat 6 measure pada kotak di atas dan kolom <i>Kelompok Usia</i> (SWITCH TRUE).' },
-  { t: 'Demografi', tm: '20\'', b: 'Bar Kelompok Usia (urut manual dengan Sort by column), donut Gender (warna netral), bar Departemen.' },
-  { t: 'Analisis attrition', tm: '20\'', b: 'Bar Attrition % per Departemen dengan garis patokan 12% (Analytics → Constant line). Bar Alasan Keluar (filter Status = Keluar). Matriks Departemen × kelompok masa kerja dengan background color gradient.' },
-  { t: 'Privasi & layout', tm: '20\'', b: 'Tidak menampilkan nama/ID di dashboard. Beri catatan "Kelompok &lt;5 orang disembunyikan" (measure IF COUNT &lt; 5, BLANK()).' },
-  { t: 'Rekomendasi', tm: '10\'', b: 'Gunakan template di bawah.' },
-  { t: 'Refleksi', tm: '5\'', b: 'Data apa yang sebaiknya tidak pernah masuk dashboard publik?' }
+  { t: 'Muat & periksa', tm: '5\'', b: 'Muat CSV; tipe data angka; urutkan Bulan memakai kolom <code>BulanNo</code> (Sort by column).' },
+  { t: 'Measure marketing', tm: '20\'', b: 'Buat 7 measure pada kotak di atas. Cek ROAS per saluran manual untuk 1 saluran.' },
+  { t: 'Funnel chart', tm: '20\'', b: 'Buat tabel kecil (Enter data) Tahap &amp; Nilai: Impresi, Klik, Order — atau unpivot kolom. Visual Funnel; tampilkan % dari tahap sebelumnya di tooltip.' },
+  { t: 'Perbandingan saluran', tm: '20\'', b: 'Bar ROI terurut (warna kondisional: &lt;0 merah). Scatter Biaya vs Pendapatan, Size = Order, Legend = Channel.' },
+  { t: 'Layout & kondisional', tm: '20\'', b: 'Tambah slicer Bulan. Conditional formatting CAC pada tabel. Judul berupa insight.' },
+  { t: 'Rekomendasi realokasi', tm: '10\'', b: 'Gunakan simulator di tab Teori. Tulis rekomendasi: saluran yang dikurangi/ditambah dan alasan numerik.' },
+  { t: 'Refleksi', tm: '5\'', b: 'Apa risiko memindahkan 20% anggaran ke saluran ROI tertinggi?' }
 ]);
-const rec = { f: 'Attrition tinggi pada karyawan <1 tahun', a: 'Program onboarding 90 hari + mentor', m: 'Attrition <1 th turun dari 24% ke 15%' };
-const opts = { f: ['Attrition tinggi pada karyawan <1 tahun', 'Departemen Customer Care melampaui patokan 12%', 'Kehadiran <85% berkaitan dengan keluar'], a: ['Program onboarding 90 hari + mentor', 'Tinjau beban kerja dan penjadwalan shift', 'Survei pulse bulanan dan intervensi dini'], m: ['Attrition <1 th turun dari 24% ke 15%', 'Attrition departemen turun 3 poin dalam 2 kuartal', 'Kehadiran rata-rata naik ke 92%'] };
-[['f', 'Temuan'], ['a', 'Tindakan'], ['m', 'Target terukur']].forEach(([k, l]) => BI.select('#rec', l, opts[k], rec[k], v => { rec[k] = v; rc(); }));
-function rc() { $('#rec-out').innerHTML = `<b class="t">Rekomendasi</b>Karena <b>${rec.f}</b>, kami usulkan <b>${rec.a}</b> dengan target <b>${rec.m}</b>.`; }
-rc();
-BI.checklist('#chk', ['Measure HR berfungsi (Attrition % cocok dengan hitungan manual)', 'Kelompok usia terurut benar', 'Attrition per departemen dengan garis patokan', 'Alasan keluar ditampilkan', 'Tidak ada nama/ID individual di dashboard', '3 rekomendasi retensi ditulis'], 'p10');
+BI.checklist('#chk', ['7 measure marketing berfungsi', 'Funnel chart tampil dengan urutan tahap benar', 'Bar ROI per saluran terurut', 'Scatter biaya vs pendapatan berlabel', 'Slicer bulan berfungsi', 'Rekomendasi realokasi tertulis dengan angka'], 'p10');
 
 BI.quiz('#quiz', [
-  { q: 'Attrition % (sederhana) =', o: ['Aktif ÷ total', 'Keluar ÷ total karyawan pada periode', 'Gaji ÷ headcount', 'Kehadiran ÷ 100'], a: 1, e: 'Proporsi karyawan yang keluar.' },
-  { q: 'Mengapa kelompok <5 orang disembunyikan?', o: ['Terlalu kecil untuk grafik', 'Mencegah identifikasi individu', 'Software membatasi', 'Warna'], a: 1, e: 'Agregasi minimum melindungi privasi.' },
-  { q: 'Attrition tinggi di tahun pertama menyarankan…', o: ['Naikkan harga', 'Perbaiki onboarding & ekspektasi peran', 'Hentikan rekrutmen', 'Tidak ada tindakan'], a: 1, e: 'Intervensi pada fase awal.' },
-  { q: 'Korelasi antara kehadiran rendah dan keluar berarti…', o: ['Absen menyebabkan keluar', 'Hubungan yang perlu diselidiki, belum tentu kausal', 'Selalu salah', 'Selalu benar'], a: 1, e: 'Korelasi ≠ kausalitas.' },
-  { q: 'Pengelompokan usia ke kelompok dibuat dengan…', o: ['Slicer', 'Calculated column (SWITCH) atau binning', 'Relasi', 'Gateway'], a: 1, e: 'SWITCH(TRUE(),…) membuat kelompok.' },
-  { q: 'Garis patokan 12% pada grafik berguna untuk…', o: ['Dekorasi', 'Membandingkan tiap departemen dengan acuan', 'Mengurutkan', 'Menyembunyikan data'], a: 1, e: 'Pembanding memberi makna angka.' }
+  { q: 'CTR dihitung dari…', o: ['Order ÷ Klik', 'Klik ÷ Impresi', 'Biaya ÷ Order', 'Pendapatan ÷ Biaya'], a: 1, e: 'CTR = click-through rate.' },
+  { q: 'ROAS = 2,5 dengan margin kotor 40% berarti…', o: ['Untung besar', 'Tepat impas', 'Rugi', 'Tidak bisa ditentukan'], a: 1, e: 'Titik impas ROAS = 1/margin = 2,5×.' },
+  { q: 'CAC adalah…', o: ['Biaya per klik', 'Biaya mendapatkan satu pelanggan/order', 'Pendapatan per klik', 'Rasio klik'], a: 1, e: 'Customer Acquisition Cost.' },
+  { q: 'Funnel membantu menemukan…', o: ['Warna terbaik', 'Tahap dengan kebocoran terbesar', 'Harga terbaik', 'Tim terbaik'], a: 1, e: 'Konversi antar tahap.' },
+  { q: 'Diminishing returns berarti…', o: ['Biaya 2× selalu menghasilkan 2×', 'Tambahan biaya memberi tambahan hasil yang makin kecil', 'Iklan tidak berguna', 'ROI selalu naik'], a: 1, e: 'Kurva respons melandai.' },
+  { q: 'Saluran dengan ROI tertinggi belum tentu cocok ditambah anggaran karena…', o: ['Rugi', 'Skala/volume terbatas dan hasil menurun', 'Tidak ada data', 'Harga naik'], a: 1, e: 'Periksa kapasitas penyerapan.' }
 ]);
 </script>

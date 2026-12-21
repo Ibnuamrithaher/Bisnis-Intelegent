@@ -2,7 +2,7 @@
 const fs = require('fs'), path = require('path');
 const R = f => fs.readFileSync(path.join(__dirname, f), 'utf8');
 const css = R('src/base.css'), lib = R('src/lib.js'), meta = require('./src/meta.js');
-const pcss = R('src/premium.css'), pjs = R('src/premium.js'), PREMIUM = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]); // halaman bertema high-end-visual-design
+const pcss = R('src/premium.css'), pjs = R('src/premium.js'), PREMIUM = new Set(meta.map(m => m.n)); // semua halaman memakai tema high-end-visual-design
 const FONT = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">';
 const CPMK = {
   1: ['Kognitif · Pemahaman', 'Menjelaskan konsep dasar Business Intelligence (BI), arsitektur data, serta peran penting Data Warehouse dalam mendukung ekosistem bisnis digital.'],
@@ -34,7 +34,7 @@ meta.forEach(m => {
 <title>Pertemuan ${m.n} – ${esc(m.title)} | ${COURSE}</title>
 <style>${css}</style>${P ? FONT + '<style>' + pcss + '</style>' : ''}</head><body${P ? ' class="hv"' : ''}>
 <header class="hero"><div class="wrap">
- <div class="meta"><span class="pill">Pertemuan ${m.n} / 14</span><span class="pill">Minggu ke-${m.week} RPS</span><span class="pill">45' teori + 100' praktik</span></div>
+ <div class="meta"><span class="pill">Pertemuan ${m.n} / ${meta.length}</span>${m.week ? `<span class="pill">Minggu ke-${m.week} RPS</span>` : ''}${m.empty ? '<span class="pill">Slot kosong</span>' : '<span class="pill">45\' teori + 100\' praktik</span>'}</div>
  <h1>${esc(m.title)}</h1><p>${esc(m.sub)}</p>
 </div></header>
 <nav class="tabs"><div class="wrap">
@@ -42,7 +42,7 @@ meta.forEach(m => {
 </div></nav>
 <main><div class="wrap">
 <section class="pane" id="ringkasan">
-${P ? `<div class="bento">
+${m.empty ? '' : P ? `<div class="bento">
  <div class="card b-hero"><span class="eyebrow">Kemampuan akhir</span><p class="lead">${esc(m.goal)}</p><p class="small muted">${m.cpmk.map(esc).join(' · ')} · Referensi: ${esc(m.ref)}</p></div>
  <div class="card b-top"><span class="eyebrow">Pokok bahasan</span><ol>${m.topics.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>
  <div class="card b-how"><span class="eyebrow">Cara memakai</span><ul class="small"><li>Ikuti agenda dengan tombol <b>timer</b>.</li><li>Di tab Teori, <b>klik, geser, dan ubah</b> setiap visualisasi.</li><li>Progres praktik tersimpan di browser.</li></ul>
@@ -61,11 +61,11 @@ ${P ? `<div class="bento">
 </section>
 ${frag}
 <section class="pane" id="tugas">
- <div class="card"><h3>Rangkuman</h3><ul>${m.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
+${m.empty ? '' : ` <div class="card"><h3>Rangkuman</h3><ul>${m.summary.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
  <div class="card"><h3>Tugas: ${esc(m.tugas.judul)}</h3><p>${esc(m.tugas.desc)}</p><h4>Kriteria penilaian</h4><ul>${m.tugas.kriteria.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
   <p class="small muted">Bobot nilai mata kuliah: 40% tugas, 30% UTS, 30% UAS.</p></div>
  <div class="card"><h3>Catatan & refleksi pribadi</h3><p class="small muted">Tersimpan otomatis di browser Anda. Apa satu hal paling berguna hari ini? Apa yang masih membingungkan?</p><textarea id="notes" rows="5" placeholder="Tulis di sini…"></textarea>
-  <div class="row"><button class="btn" onclick="window.print()">Cetak / simpan PDF halaman ini</button></div></div>
+  <div class="row"><button class="btn" onclick="window.print()">Cetak / simpan PDF halaman ini</button></div></div>`}
 </section>
 </div></main>
 <footer>${COURSE} · Dosen: Ibnu Amri Thaher · Pertemuan ${m.n}</footer>
@@ -89,11 +89,11 @@ const idx = `<!doctype html><html lang="id"><head><meta charset="utf-8"><meta na
 .pcard{display:block;text-decoration:none;color:inherit;transition:.15s}.pcard:hover{transform:translateY(-3px);border-color:var(--acc)}.pcard .no{font-size:2rem;font-weight:800;color:var(--acc);line-height:1}
 </style></head><body class="hv">
 <header class="hero"><div class="wrap"><div class="meta"><span class="pill">Program Studi Bisnis Digital</span><span class="pill">T:1 · P:2 SKS</span></div>
-<h1>Bahan Ajar Interaktif: Bisnis Intelegent</h1><p>14 pertemuan tatap muka, masing-masing 45 menit teori + 100 menit praktik, dilengkapi visualisasi interaktif. Dosen pengampu: Ibnu Amri Thaher.</p></div></header>
+<h1>Bahan Ajar Interaktif: Bisnis Intelegent</h1><p>16 slot pertemuan: 14 materi tatap muka dengan 45 menit teori + 100 menit praktik, serta P07–P08 yang masih kosong. Dosen pengampu: Ibnu Amri Thaher.</p></div></header>
 <main><div class="wrap">
-<div class="callout"><b class="t">Cara pakai</b>Buka file HTML langsung di browser (tanpa internet). Pemetaan ke RPS: pertemuan 1–7 = minggu 1–7, <b>UTS minggu 8</b>, pertemuan 8–14 = minggu 9–15, <b>UAS minggu 16</b>.</div>
-<div class="grid3">${meta.map(m => `<a class="card pcard" href="${file(m.n)}"><div class="no">${pad(m.n)}</div><h3 style="margin-top:6px">${esc(m.title)}</h3><p class="small muted">${esc(m.sub)}</p><span class="chip">Minggu ${m.week}</span></a>`).join('')}</div>
-<div class="grid2 mt"><div class="card"><h3>UTS · Minggu 8</h3><p>Ujian praktik mandiri di lab: membangun relasi data dan visualisasi dasar dari studi kasus baru. Persiapan: pertemuan 1–7. Penilaian: hasil dashboard, ketepatan relasi, kebenaran kalkulasi. Bobot 30%.</p></div>
+<div class="callout"><b class="t">Cara pakai</b>Buka file HTML langsung di browser (tanpa internet). Pemetaan RPS materi asli: P01–P06 = minggu 1–6, P09 = minggu 7, <b>UTS minggu 8</b>, P10–P16 = minggu 9–15, <b>UAS minggu 16</b>. P07–P08 adalah slot kosong.</div>
+<div class="grid3">${meta.map(m => `<a class="card pcard" href="${file(m.n)}"><div class="no">${pad(m.n)}</div><h3 style="margin-top:6px">${esc(m.title)}</h3><p class="small muted">${esc(m.sub)}</p><span class="chip">${m.week ? `Minggu ${m.week}` : 'Belum dijadwalkan'}</span></a>`).join('')}</div>
+<div class="grid2 mt"><div class="card"><h3>UTS · Minggu 8</h3><p>Ujian praktik mandiri di lab: membangun relasi data dan visualisasi dasar dari studi kasus baru. Persiapan: P01–P06 dan P09 (materi minggu 1–7). Penilaian: hasil dashboard, ketepatan relasi, kebenaran kalkulasi. Bobot 30%.</p></div>
 <div class="card"><h3>UAS · Minggu 16</h3><p>Presentasi proyek akhir berkelompok berbasis data industri nyata. Penilaian: kebenaran teknis & insight, kualitas visual, komunikasi. Bobot 30%.</p></div></div>
 <div class="card"><h3>Referensi</h3><ol><li>Rick Sherman. <i>Business Intelligence Guidebook: From Data Integration to Analytics</i>. Morgan Kaufmann, 2014.</li><li>Steve Wexler, Jeffrey Shaffer, Andy Cotgreave. <i>The Big Book of Dashboards</i>. Wiley, 2017.</li></ol></div>
 </div></main><footer>${COURSE}</footer><script>${lib}</script><script>${pjs}</script><script>(function(){try{var t=localStorage.getItem('bi-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script></body></html>`;

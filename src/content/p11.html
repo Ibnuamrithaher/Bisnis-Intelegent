@@ -1,155 +1,220 @@
 <section class="pane" id="teori">
- <h2>1. Dua jenis dashboard, dua pertanyaan berbeda</h2>
+ <h2>1. Interaktivitas: dari laporan statis ke eksplorasi</h2>
+ <div class="card"><p>Dashboard statis memaksa pembuat menebak semua pertanyaan pembaca. Interaktivitas memberi pembaca kendali: <b>menyaring</b> (slicer/filter), <b>menyorot</b> (cross-highlight), <b>menyelam</b> (drill-down), dan <b>berpindah konteks</b> (drill-through, tombol, bookmark). Namun setiap kontrol menambah beban kognitif, jadi tambahkan hanya yang perlu.</p>
+  <h4>Memilih kontrol filter yang tepat</h4>
+  <div class="controls" id="sl-ctl"></div><div id="sl-out" class="callout"></div></div>
+
+ <h2>2. Mini-app: slicer, highlight vs filter, bookmark</h2>
  <div class="card">
-  <p>Direktur bertanya <i>"apakah performa pengiriman membaik?"</i> (strategis). Koordinator gudang bertanya <i>"paket mana yang bermasalah sekarang, dan siapa yang harus saya telepon?"</i> (operasional). Desainnya sangat berbeda.</p>
-  <div id="so-seg"></div>
-  <div class="grid2" style="align-items:start"><div id="so-view"></div><div class="tblwrap"><table class="tbl"><thead><tr><th>Aspek</th><th>Strategis</th><th>Operasional</th></tr></thead><tbody>
-   <tr><td>Pertanyaan</td><td>Apakah kita di jalur?</td><td>Apa yang harus ditindak sekarang?</td></tr>
-   <tr><td>Pengguna</td><td>Direksi, manajer senior</td><td>Supervisor, koordinator</td></tr>
-   <tr><td>Rentang waktu</td><td>Bulan/kuartal/tahun</td><td>Jam/hari ini</td></tr>
-   <tr><td>Pembaruan</td><td>Harian/mingguan</td><td>Menit/real time</td></tr>
-   <tr><td>Isi utama</td><td>Tren, target, perbandingan</td><td>Status, pengecualian, alert</td></tr>
-   <tr><td>Detail</td><td>Ringkas, drill bila perlu</td><td>Rinci, daftar yang bisa ditindak</td></tr>
-  </tbody></table></div></div>
+  <p class="muted">Klik batang <b>kategori</b>. Ganti mode interaksi untuk melihat perbedaannya pada tren dan donut.</p>
+  <div class="row"><b class="small">Mode interaksi:</b><span id="ma-mode"></span><b class="small" style="margin-left:12px">Bookmark:</b><span id="ma-bm" class="row"></span></div>
+  <div class="controls" id="ma-ctl"></div>
+  <div class="dash-frame"><div class="grid3">
+   <div class="card"><h4>Kategori (klik)</h4><div id="ma-cat"></div></div>
+   <div class="card"><h4>Tren bulanan</h4><div id="ma-line"></div></div>
+   <div class="card"><h4>Channel</h4><div id="ma-pie"></div></div>
+  </div><div id="ma-info" class="small muted"></div></div>
  </div>
 
- <h2>2. Monitor operasional (simulasi langsung)</h2>
+ <h2>3. Drill-down: Tahun → Kuartal → Bulan</h2>
  <div class="card">
-  <p class="muted">Data bergerak tiap 1,5 detik. Ubah ambang alert, atau tekan <b>Injeksi gangguan</b> untuk mensimulasikan kurir yang memburuk, lalu lihat seberapa cepat dashboard memberi tahu.</p>
-  <div class="row"><button class="btn pri" id="lv-play">⏸ Jeda</button><button class="btn" id="lv-bad">⚠ Injeksi gangguan kurir</button><button class="btn" id="lv-fix">✔ Pulihkan</button><span class="chip" id="lv-clock"></span></div>
-  <div class="controls" id="lv-ctl"></div>
-  <div id="lv-alert"></div>
-  <div class="dash-frame"><div id="lv-kpi"></div>
-   <div class="grid3">
-    <div class="card"><h4>On-time keseluruhan</h4><div id="lv-gauge"></div></div>
-    <div class="card"><h4>On-time per kurir</h4><div id="lv-cur"></div></div>
-    <div class="card"><h4>Status saat ini</h4><div id="lv-pie"></div></div>
-   </div>
-   <div class="card"><h4>Daftar pengecualian (perlu tindakan)</h4><div id="lv-tbl"></div></div>
-  </div>
+  <p class="muted">Klik batang untuk turun satu level. Gunakan breadcrumb untuk naik.</p>
+  <div id="dd-bc" class="row"></div><div id="dd-chart"></div>
  </div>
 
- <h2>3. Warna alert yang fungsional</h2>
+ <h2>4. Drill-through: dari ringkasan ke halaman detail</h2>
  <div class="card">
-  <p>±8% pria dan ±0,5% wanita mengalami buta warna merah-hijau. Warna <b>tidak boleh menjadi satu-satunya pembawa makna</b>. Tekan tombol untuk menyimulasikan tampilan hitam-putih.</p>
-  <div class="row"><button class="btn" id="cb-btn">Simulasi tanpa warna</button></div>
-  <div class="grid2" id="cb-box"><div class="card"><h4>❌ Hanya warna</h4><div id="cb-bad"></div></div><div class="card"><h4>✅ Warna + ikon + teks</h4><div id="cb-good"></div></div></div>
+  <div id="dt-main"><p class="muted">Pilih produk (klik batang), lalu tekan tombol <i>Drill through</i> (setara klik kanan → Drill through).</p><div id="dt-chart"></div><button class="btn pri" id="dt-go" disabled>Drill through ke halaman detail →</button></div>
+  <div id="dt-detail" style="display:none"><button class="btn" id="dt-back">← Kembali</button><h4 id="dt-ttl"></h4><div id="dt-kpi"></div><div id="dt-tbl"></div></div>
  </div>
 
- <h2>4. Stok: bullet chart</h2>
- <div class="card"><div id="stk"></div><div id="stk-txt" class="callout"></div></div>
+ <h2>5. Prinsip UX dashboard interaktif</h2>
+ <div class="grid3">
+  <div class="card"><h4>Beri petunjuk</h4><p class="small">Tampilkan "klik batang untuk memfilter" dan tombol Reset yang jelas.</p></div>
+  <div class="card"><h4>Konsistensi</h4><p class="small">Slicer yang sama berlaku di semua halaman (sync slicers); letakkan di posisi tetap.</p></div>
+  <div class="card"><h4>Hemat ruang</h4><p class="small">Gunakan dropdown, panel filter, bookmark/tooltip halaman agar ruang tidak habis oleh slicer.</p></div>
+ </div>
 </section>
 
 <section class="pane" id="praktik">
- <div class="callout ok"><b class="t">Output</b><code>P11_OperationalDashboard.pbix</code>: KPI On-time %, status per kurir, daftar pengecualian berwarna, bullet stok vs minimum, dan catatan frekuensi refresh.</div>
- <div class="card"><h3>Dataset</h3><div id="dl" class="row"></div></div>
+ <div class="callout ok"><b class="t">Output</b>Dashboard P09/P10 ditambah: ≥3 slicer (sinkron), pengaturan Edit interactions, 1 hierarki drill-down, 1 halaman drill-through, 2 tombol navigasi, 2 bookmark.</div>
+ <div class="card"><h3>Dataset</h3><div class="row" id="dl"></div></div>
  <div class="card"><h3>Langkah kerja</h3><div id="steps"></div></div>
- <div class="card"><h3>Measure operasional</h3><pre><code>Jumlah Pengiriman = COUNTROWS ( Logistik )
-Terkirim = CALCULATE ( [Jumlah Pengiriman], Logistik[Status] = "Terkirim" )
-Terkirim Tepat Waktu = CALCULATE ( [Jumlah Pengiriman], Logistik[Status] = "Terkirim",
-                         FILTER ( Logistik, Logistik[AktualHari] &lt;= Logistik[EstimasiHari] ) )
-On-time % = DIVIDE ( [Terkirim Tepat Waktu], [Terkirim] )
-Error Rate = DIVIDE ( CALCULATE ( [Jumlah Pengiriman], Logistik[Status] = "Gagal/Retur" ), [Jumlah Pengiriman] )
-Rata-rata Hari Kirim = AVERAGE ( Logistik[AktualHari] )
-Status Stok = IF ( MIN ( Stok[Stok] ) &lt; MIN ( Stok[StokMinimum] ), "Kritis", "Aman" )</code></pre></div>
- <div class="card"><h3>Aturan warna</h3><div id="rule"></div></div>
- <div class="card"><h3>Checklist</h3><div id="chk"></div></div>
- <div class="callout"><b class="t">Padanan Tableau</b>Parameter ambang + calculated field status; Dashboard Actions untuk filter; Data Source → Refresh schedule di Tableau Cloud.</div>
 </section>
 
 <section class="pane" id="kuis"><h2>Kuis Pertemuan 11</h2><div id="quiz"></div></section>
 
 <script>
 const {h, $, fmt, rp, short, pct} = BI;
-const sum = BI.sum, avg = BI.avg;
-const LOG = BI.data.logistics(500, 3), STK = BI.data.stok();
-const KUR = [...new Set(LOG.map(r => r.Kurir))];
+const star = BI.data.star(BI.data.sales(900, 7));
+const pm = {}; star.dimProduk.forEach(p => pm[p.ProdukID] = p);
+const wm = {}; star.dimWilayah.forEach(w => wm[w.WilayahID] = w.Wilayah);
+const E = star.fakta.map(r => ({ ...r, Kategori: pm[r.ProdukID].Kategori, Produk: pm[r.ProdukID].Produk, Wilayah: wm[r.WilayahID], Tahun: r.Tanggal.slice(0, 4), Bln: +r.Tanggal.slice(5, 7) - 1 }));
+const sum = BI.sum, CATS = Object.keys(BI.CATALOG);
 
-/* 1. strategis vs operasional */
-BI.seg('#so-seg', [['s', 'Dashboard strategis'], ['o', 'Dashboard operasional']], 's', v => {
-  const el = $('#so-view'); el.innerHTML = '';
-  if (v === 's') {
-    const mon = BI.MON.map((_, i) => 80 + Math.sin(i / 2) * 5 + i * 0.6 + (i === 9 ? -6 : 0));
-    el.append(h('div', { class: 'card' }, h('h4', {}, 'On-time % per bulan vs target 90%'), h('div', { id: 'so1' }))); BI.line('#so1', { labels: BI.MON, series: [{ name: 'On-time %', data: mon }], target: 90, targetLabel: 'target 90%', height: 220, fmt: v => v.toFixed(0) + '%', yMin: 70 });
-  } else {
-    el.append(h('div', { class: 'card' }, h('h4', {}, 'Perlu tindakan sekarang'), h('div', { id: 'so2' })));
-    BI.table('#so2', { cols: [{ k: 'Resi', l: 'Resi' }, { k: 'Kurir', l: 'Kurir' }, { k: 'KotaTujuan', l: 'Kota' }, { k: 'tel', l: 'Telat', r: 1, f: v => '+' + v + ' hari', cls: v => (v > 2 ? 'bad' : 'warnc') }], rows: LOG.filter(r => r.Status === 'Tertunda').slice(0, 6).map(r => ({ ...r, tel: Math.max(1, r.AktualHari - r.EstimasiHari) })), sort: false });
-  }
-});
-
-/* 2. live monitor */
-const TH = { g: 90, y: 80 };
-BI.slider('#lv-ctl', 'Ambang hijau (≥)', 70, 99, 1, TH.g, v => { TH.g = v; lv(); }, v => v + '%');
-BI.slider('#lv-ctl', 'Ambang kuning (≥)', 50, 95, 1, TH.y, v => { TH.y = v; lv(); }, v => v + '%');
-let ship = LOG.slice(0, 300).map(r => ({ ...r, late: r.AktualHari > r.EstimasiHari })), tick = 0, play = true, bad = null, nid = 90001;
-const stColor = s => ({ Terkirim: 'var(--c3)', 'Dalam Perjalanan': 'var(--c1)', Tertunda: 'var(--c2)', 'Gagal/Retur': 'var(--c4)' }[s]);
-function step() {
-  const r = BI.rng(tick++ + 100);
-  for (let i = 0; i < 6; i++) { // selesaikan pengiriman
-    const cand = ship.filter(s => s.Status === 'Dalam Perjalanan'); if (!cand.length) break;
-    const s = cand[Math.floor(r() * cand.length)], pl = (s.Kurir === bad ? 0.55 : 0.14) + s.JarakSkala * 0.012, x = r();
-    if (x < pl * 0.55) { s.Status = 'Tertunda'; s.late = true; s.AktualHari = s.EstimasiHari + 1 + Math.floor(r() * 3); }
-    else if (x < pl * 0.55 + (s.Kurir === bad ? 0.08 : 0.02)) s.Status = 'Gagal/Retur';
-    else { s.Status = 'Terkirim'; s.late = x < pl; }
-  }
-  for (let i = 0; i < 3; i++) { const k = KUR[Math.floor(r() * KUR.length)], d = LOG[Math.floor(r() * LOG.length)]; ship.push({ ...d, Resi: 'RSI' + (nid++), Kurir: k, Status: 'Dalam Perjalanan', late: false }); }
-  if (ship.length > 600) ship = ship.slice(-600);
-  lv();
+/* 1. pilih kontrol */
+const sc = { n: 5, t: 'kategori' };
+BI.select('#sl-ctl', 'Jenis data', [['kategori', 'Kategori (teks)'], ['tanggal', 'Tanggal / waktu'], ['angka', 'Angka (harga, qty)']], sc.t, v => { sc.t = v; sl(); });
+BI.slider('#sl-ctl', 'Jumlah pilihan', 2, 60, 1, sc.n, v => { sc.n = v; sl(); });
+function sl() {
+  let c, why;
+  if (sc.t === 'tanggal') { c = 'Slicer <b>Between</b> / Relative date'; why = 'Rentang waktu paling alami dipilih dengan slider rentang atau "30 hari terakhir".'; }
+  else if (sc.t === 'angka') { c = 'Slicer <b>Between</b> (slider rentang)'; why = 'Nilai kontinu: gunakan rentang, bukan daftar.'; }
+  else if (sc.n <= 5) { c = 'Slicer <b>Tile / Button</b>'; why = 'Pilihan sedikit: tombol terlihat sekaligus, satu klik.'; }
+  else if (sc.n <= 12) { c = 'Slicer <b>List</b> (multi-select)'; why = 'Daftar muat di layar dan memungkinkan multi-pilih.'; }
+  else { c = 'Slicer <b>Dropdown</b> + search'; why = 'Banyak opsi: dropdown menghemat ruang; aktifkan pencarian.'; }
+  $('#sl-out').innerHTML = `<b class="t">${c}</b>${why}`;
 }
-const tone = v => (v >= TH.g ? 'var(--c3)' : v >= TH.y ? 'var(--c2)' : 'var(--c4)');
-function lv() {
-  const done = ship.filter(s => s.Status === 'Terkirim'), ot = done.filter(s => !s.late).length / (done.length || 1) * 100;
-  const cnt = s => ship.filter(x => x.Status === s).length;
-  BI.kpi('#lv-kpi', [{ label: 'Total aktif', value: fmt(ship.length) }, { label: 'On-time %', value: ot.toFixed(1).replace('.', ',') + '%', sub: ot >= TH.g ? '🟢 normal' : ot >= TH.y ? '🟡 waspada' : '🔴 kritis' }, { label: 'Dalam perjalanan', value: fmt(cnt('Dalam Perjalanan')) }, { label: 'Tertunda', value: fmt(cnt('Tertunda')), sub: '⚠ perlu follow up' }, { label: 'Gagal/retur', value: fmt(cnt('Gagal/Retur')), sub: 'error rate ' + pct(cnt('Gagal/Retur') / ship.length) }]);
-  BI.gauge('#lv-gauge', { value: ot, min: 50, max: 100, zones: [{ to: TH.y, color: 'var(--c4)' }, { to: TH.g, color: 'var(--c2)' }, { to: 100, color: 'var(--c3)' }], fmt: v => v.toFixed(0) + '%' });
-  const kv = KUR.map(k => { const d = done.filter(s => s.Kurir === k); return d.filter(s => !s.late).length / (d.length || 1) * 100; });
-  BI.hbar('#lv-cur', { labels: KUR, data: kv, rowH: 30, fmt: v => v.toFixed(0), valFmt: v => v.toFixed(0) + '%', colorBy: (i, v) => tone(v) });
-  BI.pie('#lv-pie', { labels: ['Terkirim', 'Dalam Perjalanan', 'Tertunda', 'Gagal/Retur'], data: ['Terkirim', 'Dalam Perjalanan', 'Tertunda', 'Gagal/Retur'].map(cnt), donut: true, colors: ['var(--c3)', 'var(--c1)', 'var(--c2)', 'var(--c4)'] });
-  const worst = KUR.map((k, i) => ({ k, v: kv[i] })).filter(x => x.v < TH.y);
-  $('#lv-alert').innerHTML = worst.length ? worst.map(w => `<div class="callout bad"><b class="t">🔴 ALERT: ${w.k}</b>On-time ${w.v.toFixed(0)}% di bawah ambang kuning (${TH.y}%). Hubungi koordinator kurir dan alihkan paket prioritas.</div>`).join('') : '';
-  const ex = ship.filter(s => s.Status === 'Tertunda' || s.Status === 'Gagal/Retur').slice(-8).reverse();
-  $('#lv-tbl').innerHTML = ''; BI.table('#lv-tbl', { cols: [{ k: 'Resi', l: 'Resi' }, { k: 'Kurir', l: 'Kurir' }, { k: 'KotaTujuan', l: 'Kota' }, { k: 'Status', l: 'Status', f: v => (v === 'Tertunda' ? '⏳ ' : '✖ ') + v, cls: v => (v === 'Tertunda' ? 'warnc' : 'bad') }, { k: 'late', l: 'Telat', r: 1, f: (v, r) => '+' + Math.max(1, r.AktualHari - r.EstimasiHari) + ' hr' }], rows: ex, sort: false });
-  $('#lv-clock').textContent = 'Pembaruan terakhir: tick #' + tick;
+sl();
+
+/* 2. mini app */
+const MA = { y: '', w: '', cat: null, mode: 'highlight' };
+const maY = BI.select('#ma-ctl', 'Tahun', [['', '(semua)'], '2023', '2024'], '', v => { MA.y = v; ma(); });
+const maW = BI.select('#ma-ctl', 'Wilayah', [['', '(semua)'], ...BI.REGION], '', v => { MA.w = v; ma(); });
+$('#ma-ctl').append(h('button', { class: 'btn sm', onclick() { MA.y = ''; MA.w = ''; MA.cat = null; ma(); } }, '⟲ Reset'));
+[['Elektronik 2024', { y: '2024', w: '', cat: 'Elektronik' }], ['Jawa 2023', { y: '2023', w: 'Jawa', cat: null }], ['Semua Fashion', { y: '', w: '', cat: 'Fashion' }]].forEach(([t, s]) => $('#ma-bm').append(h('button', { class: 'btn sm', onclick() { Object.assign(MA, s); ma(); } }, '' + t)));
+BI.seg('#ma-mode', [['highlight', 'Highlight'], ['filter', 'Filter'], ['none', 'Tidak ada']], 'highlight', v => { MA.mode = v; ma(); });
+function ma() {
+  maY.value = MA.y; maW.value = MA.w;
+  const base = E.filter(r => (!MA.y || r.Tahun === MA.y) && (!MA.w || r.Wilayah === MA.w));
+  const cat = CATS.map(k => sum(base.filter(r => r.Kategori === k).map(r => r.Pendapatan)));
+  BI.bar('#ma-cat', { labels: CATS, series: [{ name: 'Revenue', data: cat }], height: 230, rot: true, highlight: MA.cat ? CATS.indexOf(MA.cat) : null, onClick: i => { MA.cat = MA.cat === CATS[i] ? null : CATS[i]; ma(); } });
+  const sel = MA.cat ? base.filter(r => r.Kategori === MA.cat) : base, mon = rows => BI.MON.map((_, m) => sum(rows.filter(r => r.Bln === m).map(r => r.Pendapatan)));
+  const ser = (!MA.cat || MA.mode === 'none') ? [{ name: 'Revenue', data: mon(base) }] : MA.mode === 'filter' ? [{ name: MA.cat, data: mon(sel) }] : [{ name: 'Total', data: mon(base), color: 'var(--line)' }, { name: MA.cat, data: mon(sel), color: 'var(--c1)' }];
+  BI.line('#ma-line', { labels: BI.MON, series: ser, height: 230, zero: true });
+  const chs = ['Marketplace', 'Website', 'Toko Offline', 'Social Commerce'], src = (!MA.cat || MA.mode === 'none') ? base : sel;
+  const cd = chs.map(c => sum(src.filter(r => r.Channel === c).map(r => r.Pendapatan)));
+  BI.pie('#ma-pie', { labels: chs, data: cd, donut: true, center: { big: short(sum(cd)), small: 'revenue' } });
+  $('#ma-info').textContent = `Konteks aktif → Tahun: ${MA.y || 'semua'} · Wilayah: ${MA.w || 'semua'} · Kategori: ${MA.cat || 'semua'} · Mode: ${MA.mode}`;
 }
-$('#lv-play').onclick = e => { play = !play; e.target.textContent = play ? '⏸ Jeda' : '▶ Lanjut'; };
-$('#lv-bad').onclick = () => { bad = 'Lintas Cepat'; };
-$('#lv-fix').onclick = () => { bad = null; };
-setInterval(() => { if (play) step(); }, 1500);
-lv();
 
-/* 3. buta warna */
-const sts = [['Terkirim', 'var(--c3)', '✔'], ['Tertunda', 'var(--c2)', '⏳'], ['Gagal', 'var(--c4)', '✖']];
-sts.forEach(([t, c]) => $('#cb-bad').append(h('span', { style: `display:inline-block;width:46px;height:20px;border-radius:4px;background:${c};margin:4px` })));
-sts.forEach(([t, c, i]) => $('#cb-good').append(h('span', { style: `display:inline-block;padding:2px 10px;border-radius:99px;background:${c};color:#111;margin:4px;font-weight:700;font-size:.85rem` }, i + ' ' + t)));
-$('#cb-btn').onclick = () => { $('#cb-box').style.filter = $('#cb-box').style.filter ? '' : 'grayscale(1)'; };
+/* 3. drill-down */
+let path = [];
+function dd() {
+  const L = ['Tahun', 'Kuartal', 'Bulan'], lvl = path.length;
+  $('#dd-bc').innerHTML = ''; $('#dd-bc').append(h('button', { class: 'btn sm', onclick() { path = []; dd(); } }, 'Semua'));
+  path.forEach((p, i) => $('#dd-bc').append(h('span', {}, '›'), h('button', { class: 'btn sm', onclick() { path = path.slice(0, i + 1); dd(); } }, p)));
+  $('#dd-bc').append(h('span', { class: 'chip' }, 'Level: ' + L[Math.min(lvl, 2)]));
+  let rows = E, labels, vals;
+  if (lvl >= 1) rows = rows.filter(r => r.Tahun === path[0]);
+  if (lvl >= 2) rows = rows.filter(r => 'Q' + (Math.floor(r.Bln / 3) + 1) === path[1]);
+  if (lvl === 0) { labels = ['2023', '2024']; vals = labels.map(y => sum(E.filter(r => r.Tahun === y).map(r => r.Pendapatan))); }
+  else if (lvl === 1) { labels = ['Q1', 'Q2', 'Q3', 'Q4']; vals = labels.map((q, i) => sum(rows.filter(r => Math.floor(r.Bln / 3) === i).map(r => r.Pendapatan))); }
+  else { const q = +path[1][1] - 1; labels = [0, 1, 2].map(i => BI.MON[q * 3 + i]); vals = [0, 1, 2].map(i => sum(rows.filter(r => r.Bln === q * 3 + i).map(r => r.Pendapatan))); }
+  BI.bar('#dd-chart', { labels, series: [{ name: 'Revenue', data: vals }], height: 240, title: 'Revenue per ' + L[Math.min(lvl, 2)].toLowerCase() + (lvl ? ' · ' + path.join(' › ') : ''), onClick: i => { if (lvl < 2) { path = [...path, labels[i]]; dd(); } } });
+}
+dd();
 
-/* 4. stok */
-const rows = STK.map(s => ({ ...s, r: s.Stok / s.StokMinimum })).sort((a, b) => a.r - b.r);
-rows.forEach(s => { const d = h('div'); $('#stk').append(d); BI.bullet(d, { label: `${s.Produk} · ${s.Gudang}`, value: s.Stok, target: s.StokMinimum, max: Math.max(s.StokMinimum * 2.2, s.Stok * 1.1), bands: [s.StokMinimum, s.StokMinimum * 1.5] }); });
-const crit = rows.filter(s => s.r < 1);
-$('#stk-txt').innerHTML = `<b class="t">${crit.length} SKU di bawah stok minimum</b>Garis merah = stok minimum. Latar merah &lt; minimum, kuning &lt; 1,5× minimum, hijau aman. ${crit.length ? 'Prioritas pesan ulang: ' + crit.map(s => s.Produk).join(', ') + '.' : ''}`;
+/* 4. drill-through */
+let dtSel = null;
+const prods = BI.groupBy(E, 'Produk', r => r.Pendapatan).sort((a, b) => b.value - a.value).slice(0, 8);
+function dt() { BI.hbar('#dt-chart', { labels: prods.map(p => p.key), data: prods.map(p => p.value), rowH: 26, highlight: dtSel == null ? null : dtSel, onClick: i => { dtSel = i; $('#dt-go').disabled = false; dt(); } }); }
+dt();
+$('#dt-go').onclick = () => {
+  const p = prods[dtSel].key, rows = E.filter(r => r.Produk === p);
+  $('#dt-main').style.display = 'none'; $('#dt-detail').style.display = '';
+  $('#dt-ttl').textContent = 'Detail transaksi: ' + p;
+  BI.kpi('#dt-kpi', [{ label: 'Revenue', value: 'Rp ' + short(sum(rows.map(r => r.Pendapatan))) }, { label: 'Order', value: fmt(rows.length) }, { label: 'Qty', value: fmt(sum(rows.map(r => r.Qty))) }]);
+  BI.table('#dt-tbl', { cols: [{ k: 'OrderID', l: 'Order' }, { k: 'Tanggal', l: 'Tanggal' }, { k: 'Wilayah', l: 'Wilayah' }, { k: 'Channel', l: 'Channel' }, { k: 'Qty', l: 'Qty', r: 1 }, { k: 'Pendapatan', l: 'Rp', r: 1, f: fmt }], rows, filter: true, limit: 50, maxH: 260 });
+};
+$('#dt-back').onclick = () => { $('#dt-main').style.display = ''; $('#dt-detail').style.display = 'none'; };
 
 /* Praktik */
 const dl = $('#dl');
-dl.append(h('button', { class: 'btn pri', onclick: () => BI.download('data_logistik.csv', LOG) }, 'data_logistik.csv'), h('button', { class: 'btn pri', onclick: () => BI.download('data_stok.csv', STK) }, 'data_stok.csv'));
+[['penjualan_fakta.csv', star.fakta], ['dim_produk.csv', star.dimProduk], ['dim_wilayah.csv', star.dimWilayah], ['dim_pelanggan.csv', star.dimPelanggan], ['dim_tanggal.csv', star.dimTanggal]].forEach(([n, r]) => dl.append(h('button', { class: 'btn pri', onclick: () => BI.download(n, r) }, '' + n)));
+/* Langkah kerja bergambar: screenshot diambil langsung dari Power BI Desktop saat mengerjakan praktikum ini */
+let figN = 0; // nomor gambar otomatis berurutan
+const fig = (n, img, cap, sm) => `<figure class="shot${sm ? ' sm' : ''}">${img}<figcaption><b>Gambar ${++figN}.</b> ${cap}</figcaption></figure>`;
+const tip = t => `<div class="tip"><b>Perhatikan:</b> ${t}</div>`;
+document.addEventListener('click', e => { const f = e.target.closest('figure.shot'); if (f) f.classList.toggle('zoom'); });
+$('#steps').classList.add('guide');
 BI.steps('#steps', [
-  { t: 'Muat data', tm: '5\'', b: 'Muat dua CSV. Pastikan AktualHari &amp; EstimasiHari Number.' },
-  { t: 'Measure operasional', tm: '20\'', b: 'Buat measure pada kotak di atas; uji On-time % terhadap hitungan manual di Excel (filter Terkirim).' },
-  { t: 'Status per kurir', tm: '20\'', b: 'Stacked bar 100% Status per Kurir (Legend = Status). Atur warna: Terkirim hijau, Dalam Perjalanan biru, Tertunda kuning, Gagal merah.' },
-  { t: 'Alert &amp; stok', tm: '20\'', b: 'Tabel pengecualian (filter Status ∈ Tertunda, Gagal). Conditional formatting aturan warna (lihat di bawah) + ikon. Bullet/KPI untuk stok vs minimum (visual KPI atau gauge).' },
-  { t: 'Refresh &amp; layout', tm: '20\'', b: 'Letakkan alert di kiri atas; tampilkan "Terakhir diperbarui" (measure <code>NOW()</code> pada refresh). Di Service: Scheduled refresh / Automatic page refresh (Premium).' },
-  { t: 'Uji skenario', tm: '10\'', b: 'Ubah 20 baris Lintas Cepat jadi Tertunda di CSV, refresh: apakah alert terlihat dalam 5 detik?' },
-  { t: 'Refleksi', tm: '5\'', b: 'Aksi apa yang bisa diambil koordinator dari tiap visual?' }
+  { t: 'Siapkan: buka dashboard P09 dan buat cadangan (5\')', b: `
+<p>Praktikum ini melanjutkan file <code>P09_SalesDashboard.pbix</code> dari Pertemuan 9 (dataset sama). Buka file tersebut, lalu <b>File → Save as</b> dengan nama <code>P11_DashboardInteraktif.pbix</code> agar file P09 tetap utuh.</p>
+<ol class="sub"><li>Klik kanan tab halaman di bawah kanvas, pilih <b>Duplicate</b>.</li></ol>
+${fig(1, '<img src="img/p11/h01.jpg" alt="Duplicate page">', 'Klik kanan tab halaman → Duplicate. Salinan halaman menjadi cadangan sebelum dashboard diubah.', true)}
+<ol class="sub" start="2"><li>Klik dua kali nama tab untuk mengganti nama: halaman utama menjadi <b>Ringkasan</b>, salinannya <b>Cadangan P09</b>.</li></ol>
+${fig(2, '<img src="img/p11/h02.jpg" alt="Nama halaman">', 'Tab halaman setelah diganti namanya.', true)}` },
+
+  { t: 'Slicer: Wilayah (Dropdown) dan Kategori (Tile) (20\')', b: `
+<p>Slicer Tahun sudah ada dari P09 (gaya <i>Between</i>). Tambahkan dua slicer lagi sehingga total ada 3.</p>
+<ol class="sub"><li>Klik area kosong kanvas, pilih ikon <b>Slicer</b>, lalu seret <b>dim_wilayah[Wilayah]</b> ke <b>Field</b>.</li>
+<li>Buka <b>Format visual → Visual → Slicer settings → Options → Style</b> dan pilih <b>Dropdown</b>.</li></ol>
+${fig(3, '<img src="img/p11/h03.jpg" alt="Style slicer">', 'Slicer Wilayah awalnya berupa daftar (Vertical list). Pilihan Dropdown menghemat ruang.')}
+<ol class="sub" start="3"><li>Agar posisinya rapi, buka <b>Format visual → General → Properties</b>: Height 75, Width 300, Horizontal 640, Vertical 5.</li></ol>
+${fig(4, '<img src="img/p11/h04.jpg" alt="Properties slicer">', 'Ukuran dan posisi diisi angka. Slicer Wilayah kini berada di baris atas, di samping judul.')}
+<ol class="sub" start="4"><li>Ulangi untuk <b>dim_produk[Kategori]</b> dengan Style <b>Tile</b> (Height 75, Width 560, Horizontal 955, Vertical 5). Jika judul dashboard tertimpa, kecilkan lebar text box judul menjadi 600.</li></ol>
+<ol class="sub" start="5"><li>Ubah juga slicer <b>Tahun</b> dari P09. Gaya <i>Between</i> (penggeser) sulit diklik karena hanya ada dua tahun dan kotaknya sempit. Pilih slicer Tahun, lalu ganti <b>Style</b> menjadi <b>Tile</b>.</li></ol>
+${fig(5, '<img src="img/p11/h27.jpg" alt="Style Tile untuk Tahun">', 'Slicer Tahun bergaya Between. Ganti Style menjadi Tile.', true)}
+<ol class="sub" start="6"><li>Masih di <b>Slicer settings</b>, buka <b>Selection</b> dan aktifkan <b>Single select</b> agar satu klik langsung berpindah tahun. Klik tile <b>2024</b>.</li></ol>
+${fig(5, '<img src="img/p11/h28.jpg" alt="Single select">', 'Tahun kini berupa dua tombol 2023 dan 2024. Single select memastikan hanya satu tahun aktif.', true)}
+${fig(5, '<img src="img/p11/h05.jpg" alt="Tiga slicer">', 'Tiga slicer di baris atas: Wilayah (Dropdown), Kategori (Tile), dan Tahun (Tile, 2024 terpilih).')}
+<ol class="sub" start="7"><li>Uji: klik <b>Elektronik</b>. Semua KPI dan grafik langsung tersaring. Klik lagi untuk membatalkan.</li></ol>
+${fig(6, '<img src="img/p11/h06.jpg" alt="Uji slicer Elektronik">', 'Kategori Elektronik: Revenue 524M, Top 5 menyisakan 4 produk elektronik.')}
+${tip('Pencapaian turun menjadi 81% karena revenue <i>satu kategori</i> dibandingkan dengan target <i>seluruh perusahaan</i>. Target di dataset ini tidak dirinci per kategori/wilayah, jadi KPI Pencapaian hanya bermakna tanpa filter kategori atau wilayah.')}` },
+
+  { t: 'Edit interactions: atur efek klik antar-visual (20\')', b: `
+<ol class="sub"><li>Klik visual <b>Revenue per Wilayah</b>, lalu buka tab <b>Format → Edit interactions</b>. Ikon kecil muncul di pojok kanan atas visual lain: <b>Filter</b> (ikon grafik), <b>Highlight</b>, dan <b>None</b> (lingkaran dicoret).</li>
+<li>Pada line chart <b>Revenue vs Target</b>, klik ikon <b>None</b>. Biarkan Top 5 produk dan KPI card tetap pada bawaannya.</li></ol>
+${fig(7, '<img src="img/p11/h07.jpg" alt="Edit interactions">', 'Mode Edit interactions. Kotak tengah: ikon pada line chart (None dipilih). Kotak kanan bawah: ikon pada Top 5 produk.')}
+<p>Alasannya: target hanya tersedia per bulan secara nasional. Jika tren ikut tersaring wilayah, garis revenue satu wilayah akan dibandingkan dengan target nasional sehingga menyesatkan. Klik lagi <b>Edit interactions</b> untuk keluar dari mode ini.</p>
+<ol class="sub" start="3"><li>Uji: klik batang <b>Jawa</b>.</li></ol>
+${fig(8, '<img src="img/p11/h08.jpg" alt="Klik Jawa">', 'Setelah klik Jawa: KPI tersaring (Revenue 305M), Top 5 menyorot porsi Jawa (biru tua), dan tren tetap menampilkan total nasional.')}` },
+
+  { t: 'Hierarki drill-down Tahun › Kuartal › Bulan (15\')', b: `
+<ol class="sub"><li>Urutkan dahulu <b>dim_tanggal[Bulan]</b>: pilih kolom Bulan di panel Data, lalu <b>Column tools → Sort by column → BulanNo</b> (sama seperti P09).</li>
+<li>Klik kanan <b>Tahun</b> di dim_tanggal, lalu pilih <b>Create hierarchy</b>.</li></ol>
+${fig(9, '<img src="img/p11/h09.jpg" alt="Create hierarchy">', 'Klik kanan kolom Tahun → Create hierarchy. Muncul field baru bernama Tahun Hierarchy.', true)}
+<ol class="sub" start="3"><li>Klik kanan <b>Kuartal</b> → <b>Add to hierarchy → Tahun Hierarchy</b>. Ulangi untuk <b>Bulan</b>.</li></ol>
+${fig(10, '<img src="img/p11/h10.jpg" alt="Add to hierarchy">', 'Menambahkan Kuartal ke hierarki yang sudah ada.', true)}
+${fig(11, '<img src="img/p11/h11.jpg" alt="Isi hierarki">', 'Urutan level: Tahun → Kuartal → Bulan.', true)}
+<ol class="sub" start="4"><li>Tambahkan halaman baru (tombol <b>+</b>) bernama <b>Tren Periode</b>. Buat <b>Clustered column chart</b>: seret <b>Tahun Hierarchy</b> ke X-axis dan <b>Revenue</b> ke Y-axis.</li></ol>
+${fig(12, '<img src="img/p11/h12.jpg" alt="Column chart hierarki">', 'Ketiga level hierarki masuk ke X-axis. Panah drill (kotak bawah) muncul di bawah visual.')}
+<ol class="sub" start="5"><li>Klik panah <b>↓</b> (Drill down) sampai aktif, lalu klik batang <b>2024</b>.</li></ol>
+${fig(13, '<img src="img/p11/h13.jpg" alt="Drill ke kuartal">', 'Masuk ke level Kuartal 2024. Q4 paling tinggi.', true)}
+<ol class="sub" start="6"><li>Klik batang <b>Q4</b> untuk turun ke level bulan. Gunakan panah <b>↑</b> untuk naik kembali ke level sebelumnya.</li></ol>
+${fig(14, '<img src="img/p11/h14.jpg" alt="Drill ke bulan">', 'Level Bulan pada Q4 2024: Desember menjadi puncak, November terlemah.', true)}
+<p>Panah <b>⇊</b> menampilkan level berikutnya untuk <i>semua</i> batang sekaligus. Beri judul yang menjelaskan cara pakai, misalnya <i>"aktifkan panah bawah lalu klik batang untuk drill-down"</i>.</p>` },
+
+  { t: 'Drill-through ke halaman Detail Produk (20\')', b: `
+<ol class="sub"><li>Tambahkan halaman baru bernama <b>Detail Produk</b>. Tanpa memilih visual apa pun, seret <b>dim_produk[Produk]</b> ke kotak <b>Drill through → Add drill-through fields here</b>. Tombol <b>Back</b> (panah kiri) otomatis muncul di pojok kiri atas.</li></ol>
+${fig(15, '<img src="img/p11/h15.jpg" alt="Drill-through field">', 'Field Produk menjadi filter drill-through, dan tombol Back ditambahkan otomatis.')}
+<ol class="sub" start="2"><li>Isi halaman: <b>Table</b> (OrderID, Tanggal, Channel, Qty, Revenue, Wilayah, Produk), dua <b>Card</b> (Revenue dan Qty), serta text box judul <i>Detail Transaksi per Produk</i>.</li></ol>
+${fig(16, '<img src="img/p11/h16.jpg" alt="Halaman detail">', 'Halaman Detail Produk sebelum dipakai: masih menampilkan semua transaksi.')}
+<ol class="sub" start="3"><li>Uji di halaman <b>Ringkasan</b>: klik kanan batang <b>Smartphone X1</b> pada Top 5 produk, lalu pilih <b>Drill through → Detail Produk</b>.</li></ol>
+${fig(17, '<img src="img/p11/h17.jpg" alt="Menu drill through">', 'Menu Drill through muncul pada setiap visual yang memuat field Produk.', true)}
+${fig(18, '<img src="img/p11/h18.jpg" alt="Hasil drill-through">', 'Hasil: hanya transaksi Smartphone X1 tahun 2024 (Revenue 333M, Qty 112). Filter Tahun ikut terbawa karena opsi Keep all filters aktif.')}
+${tip('di Power BI Desktop, tombol (Back, navigator, bookmark) dijalankan dengan <b>Ctrl + klik</b>. Klik biasa hanya memilih tombol untuk diedit. Setelah dipublikasikan, cukup klik biasa.')}` },
+
+  { t: 'Tombol navigasi dan Sync slicers (10\')', b: `
+<ol class="sub"><li>Sembunyikan halaman yang tidak perlu dibuka langsung: klik kanan tab <b>Cadangan P09</b> dan <b>Detail Produk</b> → <b>Hide</b>.</li>
+<li>Di halaman Ringkasan: <b>Insert → Buttons → Navigator → Page navigator</b>.</li></ol>
+${fig(19, '<img src="img/p11/h19.jpg" alt="Page navigator">', 'Menu Navigator berisi Page navigator dan Bookmark navigator.', true)}
+<ol class="sub" start="3"><li>Navigator otomatis berisi tombol untuk setiap halaman. Pada <b>Format navigator → Visual → Pages</b>, matikan <b>Show hidden pages</b> agar hanya tersisa Ringkasan dan Tren Periode. Pindahkan navigator ke kiri bawah (Properties: H 60, W 500, Horizontal 12, Vertical 1005).</li></ol>
+${fig(20, '<img src="img/p11/h20.jpg" alt="Show hidden pages off">', 'Show hidden pages = Off, sehingga halaman tersembunyi tidak menjadi tombol.')}
+<ol class="sub" start="4"><li>Ulangi pembuatan Page navigator di halaman <b>Tren Periode</b> agar pengguna bisa kembali.</li></ol>
+${fig(21, '<img src="img/p11/h21.jpg" alt="Navigator di Tren Periode">', 'Tombol halaman yang sedang aktif berwarna biru.')}
+<ol class="sub" start="5"><li>Buka <b>View → Sync slicers</b>. Pilih slicer <b>Wilayah</b>, lalu centang kolom sinkron (ikon panah melingkar) untuk <b>Ringkasan</b> dan <b>Tren Periode</b>. Lakukan hal yang sama untuk slicer <b>Kategori</b>.</li></ol>
+${fig(22, '<img src="img/p11/h22.jpg" alt="Sync slicers">', 'Kolom kiri = sinkronkan pilihan, kolom kanan (ikon mata) = tampilkan slicer di halaman itu.')}
+<p>Slicer Tahun sengaja <b>tidak</b> disinkronkan agar halaman Tren Periode tetap bisa membandingkan 2023 dan 2024. Karena slicer ikut tampil di Tren Periode, geser grafik di halaman itu ke bawah (Vertical 100) agar tidak tertimpa.</p>
+${fig(23, '<img src="img/p11/h23.jpg" alt="Uji sinkronisasi">', 'Uji: memilih Fashion di Tren Periode. Saat kembali ke Ringkasan, Fashion tetap terpilih.')}` },
+
+  { t: 'Bookmark dan tombol bookmark (10\')', b: `
+<ol class="sub"><li>Di halaman Ringkasan, klik Kategori <b>Elektronik</b>. Buka <b>View → Bookmarks</b>, klik <b>Add</b>, lalu klik dua kali nama "Bookmark 1" dan ganti menjadi <b>Elektronik 2024</b>.</li></ol>
+${fig(24, '<img src="img/p11/h24.jpg" alt="Tambah bookmark">', 'Bookmark menyimpan kondisi tampilan saat itu, termasuk pilihan slicer Elektronik.')}
+<ol class="sub" start="2"><li>Klik Elektronik lagi untuk membatalkan pilihan, lalu <b>Add</b> bookmark kedua bernama <b>Semua Kategori</b>.</li>
+<li><b>Insert → Buttons → Navigator → Bookmark navigator</b>. Letakkan di samping navigator halaman (Horizontal 540, Vertical 1005). Jika tombol tertutup text box insight, kecilkan tinggi text box tersebut.</li>
+<li>Uji dengan <b>Ctrl + klik</b> tombol <b>Elektronik 2024</b>.</li></ol>
+${fig(25, '<img src="img/p11/h25.jpg" alt="Uji bookmark">', 'Satu klik tombol bookmark langsung menerapkan filter Elektronik. Tombol Semua Kategori mengembalikan tampilan awal.')}
+${fig(26, '<img src="img/p11/h26.jpg" alt="Dashboard akhir P11">', 'Dashboard akhir: 3 slicer, interaksi yang diatur, tombol navigasi halaman, tombol bookmark, dan format Rupiah (Rp jt) dari Pertemuan 9. Simpan dengan Ctrl+S.')}` }
 ]);
-BI.table('#rule', { sort: false, cols: [{ k: 'a', l: 'Kondisi' }, { k: 'b', l: 'Warna' }, { k: 'c', l: 'Ikon/teks' }, { k: 'd', l: 'Tindakan' }], rows: [{ a: 'On-time ≥ 90%', b: 'Hijau', c: '✔ Normal', d: 'Pantau' }, { a: '80–89%', b: 'Kuning', c: '⚠ Waspada', d: 'Telusuri penyebab' }, { a: '< 80%', b: 'Merah', c: '✖ Kritis', d: 'Eskalasi ke kurir' }] });
-BI.checklist('#chk', ['On-time % cocok dengan hitungan manual', 'Status per kurir tampil dengan warna konsisten', 'Aturan warna memakai ikon/teks juga', 'Daftar pengecualian tersedia', 'Stok vs minimum dengan peringatan', 'Ada keterangan waktu pembaruan terakhir', 'Skenario uji alert berhasil'], 'p11');
 
 BI.quiz('#quiz', [
-  { q: 'Dashboard operasional dibedakan dari strategis karena…', o: ['Warna lebih banyak', 'Fokus pada status terkini dan tindakan segera', 'Lebih panjang', 'Tidak pakai angka'], a: 1, e: 'Operasional: apa yang harus ditindak sekarang.' },
-  { q: 'Warna alert sebaiknya…', o: ['Satu-satunya penanda', 'Dilengkapi ikon/teks', 'Acak', 'Dihindari'], a: 1, e: 'Aksesibilitas buta warna.' },
-  { q: 'On-time % dihitung…', o: ['Tepat waktu ÷ total terkirim', 'Gagal ÷ total', 'Aktual − estimasi', 'Estimasi ÷ aktual'], a: 0, e: 'Proporsi terkirim yang memenuhi SLA.' },
-  { q: 'Keterangan "terakhir diperbarui" penting karena…', o: ['Dekorasi', 'Pengguna perlu tahu kesegaran data', 'Wajib hukum', 'Mengurangi beban server'], a: 1, e: 'Kepercayaan terhadap data.' },
-  { q: 'Bullet chart untuk stok menunjukkan…', o: ['Tren', 'Nilai aktual vs target/minimum dengan pita kualitatif', 'Peta', 'Distribusi'], a: 1, e: 'Aktual dibanding ambang.' },
-  { q: 'Metrik Error Rate pengiriman:', o: ['Gagal/retur ÷ total pengiriman', 'Terkirim ÷ total', 'Biaya ÷ jarak', 'Hari ÷ kota'], a: 0, e: 'Proporsi pengiriman bermasalah.' }
+  { q: 'Mode "Highlight" pada klik batang kategori…', o: ['Menghapus visual lain', 'Menyorot bagian terkait dan mempertahankan total sebagai konteks', 'Menyembunyikan data', 'Menutup laporan'], a: 1, e: 'Highlight menjaga konteks keseluruhan.' },
+  { q: 'Slicer terbaik untuk rentang tanggal:', o: ['Dropdown 365 opsi', 'Between / relative date', 'Tile', 'Tabel'], a: 1, e: 'Rentang waktu = between/relative date.' },
+  { q: 'Drill-through berbeda dari drill-down karena…', o: ['Sama saja', 'Berpindah ke halaman detail dengan membawa konteks', 'Menghapus data', 'Hanya tampilan'], a: 1, e: 'Drill-down masuk hierarki; drill-through berpindah halaman.' },
+  { q: 'Mengapa tidak menambahkan slicer sebanyak mungkin?', o: ['Tidak ada alasan', 'Beban kognitif & ruang meningkat', 'Dilarang', 'Warna'], a: 1, e: 'Setiap kontrol harus punya tujuan.' },
+  { q: 'Sync slicers berfungsi untuk…', o: ['Menyalin file', 'Menyamakan pilihan slicer di beberapa halaman', 'Mengganti tema', 'Mempercepat refresh'], a: 1, e: 'Pilihan di satu halaman ikut berlaku di halaman lain.' },
+  { q: 'Bookmark dipakai untuk…', o: ['Menyimpan kondisi tampilan/filter', 'Menghapus visual', 'Mengunci akses', 'Mengimpor data'], a: 0, e: 'Menyimpan state laporan.' }
 ]);
 </script>

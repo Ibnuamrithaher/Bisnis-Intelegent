@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pertemuan 13 – Deployment, Kolaborasi &amp; Keamanan | Bisnis Intelegent · Bisnis Digital</title>
+<title>Pertemuan 13 – Operational &amp; Logistics Dashboard | Bisnis Intelegent · Bisnis Digital</title>
 <style>:root{
   --bg:#f5f7fb;--card:#fff;--ink:#1b2437;--mut:#5d6b85;--line:#dfe5f0;--acc:#2563eb;--acc2:#0ea5e9;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;
   --c1:#2563eb;--c2:#f59e0b;--c3:#10b981;--c4:#ef4444;--c5:#8b5cf6;--c6:#14b8a6;--c7:#ec4899;--c8:#64748b;
@@ -257,8 +257,8 @@ figure.shot.zoom img{cursor:zoom-out}
 @media print{.hv::before,.hv::after{display:none}.hv .rv{opacity:1;transform:none}.hv .card{box-shadow:none;border:1px solid #ccc}}
 </style></head><body class="hv">
 <header class="hero"><div class="wrap">
- <div class="meta"><span class="pill">Pertemuan 13 / 14</span><span class="pill">Minggu ke-14 RPS</span><span class="pill">45' teori + 100' praktik</span></div>
- <h1>Deployment, Kolaborasi &amp; Keamanan</h1><p>Publish ke cloud, berbagi, role, dan Row-Level Security</p>
+ <div class="meta"><span class="pill">Pertemuan 13 / 16</span><span class="pill">Minggu ke-12 RPS</span><span class="pill">45' teori + 100' praktik</span></div>
+ <h1>Operational &amp; Logistics Dashboard</h1><p>Pemantauan pengiriman, SLA, stok, alert berbasis warna</p>
 </div></header>
 <nav class="tabs"><div class="wrap">
  <button data-pane="ringkasan">Ringkasan</button><button data-pane="teori">Teori · 45'</button><button data-pane="praktik">Praktik · 100'</button><button data-pane="kuis">Kuis</button><button data-pane="tugas">Rangkuman & Tugas</button>
@@ -266,65 +266,71 @@ figure.shot.zoom img{cursor:zoom-out}
 <main><div class="wrap">
 <section class="pane" id="ringkasan">
 <div class="bento">
- <div class="card b-hero"><span class="eyebrow">Kemampuan akhir</span><p class="lead">Mahasiswa mampu melakukan publikasi, kolaborasi, dan pengelolaan keamanan laporan BI (Deployment &amp; Security).</p><p class="small muted">CPMK-3 · CPMK-5 · Referensi: Sherman, Bab 14</p></div>
- <div class="card b-top"><span class="eyebrow">Pokok bahasan</span><ol><li>Publish ke Power BI Service / Tableau Cloud</li><li>Sharing &amp; kolaborasi</li><li>Row-Level Security (RLS)</li></ol></div>
+ <div class="card b-hero"><span class="eyebrow">Kemampuan akhir</span><p class="lead">Mahasiswa mampu merancang Dashboard Operasional &amp; Logistik (Operational Dashboard).</p><p class="small muted">CPMK-3 · CPMK-4 · Referensi: Wexler, Kasus 11: Operational Metrics</p></div>
+ <div class="card b-top"><span class="eyebrow">Pokok bahasan</span><ol><li>Skenario: pemantauan pengiriman lapangan</li><li>Metrik: delivery time, error rate, stock level</li><li>Dashboard strategis vs operasional</li></ol></div>
  <div class="card b-how"><span class="eyebrow">Cara memakai</span><ul class="small"><li>Ikuti agenda dengan tombol <b>timer</b>.</li><li>Di tab Teori, <b>klik, geser, dan ubah</b> setiap visualisasi.</li><li>Progres praktik tersimpan di browser.</li></ul>
   <div class="row"><button class="btn pri" data-goto="teori">Mulai teori</button><button class="btn" data-goto="praktik">Langsung praktik</button></div></div>
- <div class="card b-ag1"><span class="eyebrow">Capaian pembelajaran (CPMK)</span><ul class="small"><li><b>CPMK-3</b> (Psikomotorik · Analisis & Visualisasi): Membangun laporan interaktif, analitik data, dan dashboard bisnis yang komunikatif menggunakan perangkat lunak BI terkini.</li><li><b>CPMK-5</b> (Keterampilan Khusus · Berbasis Proyek): Menghasilkan proyek solusi BI akhir secara mandiri atau berkelompok yang merepresentasikan kompetensi nyata sebagai seorang BI Analyst atau Data Specialist.</li></ul></div>
- <div class="card b-ag2"><span class="eyebrow">Sumber referensi</span><ol class="small"><li>Rick Sherman. <i>Business Intelligence Guidebook: From Data Integration to Analytics</i> (1st Edition). Morgan Kaufmann, 2014. <span class="chip">dipakai: Bab 14</span></li><li class="muted">Steve Wexler, Jeffrey Shaffer, Andy Cotgreave. <i>The Big Book of Dashboards: Visualizing Your Data Using Real-World Business Scenarios</i> (1st Edition). Wiley, 2017.</li></ol></div>
+ <div class="card b-ag1"><span class="eyebrow">Capaian pembelajaran (CPMK)</span><ul class="small"><li><b>CPMK-3</b> (Psikomotorik · Analisis & Visualisasi): Membangun laporan interaktif, analitik data, dan dashboard bisnis yang komunikatif menggunakan perangkat lunak BI terkini.</li><li><b>CPMK-4</b> (Afektif/Kognitif · Pengambilan Keputusan): Merumuskan rekomendasi bisnis dan informasi strategis yang siap pakai berdasarkan hasil interpretasi visualisasi data bisnis.</li></ul></div>
+ <div class="card b-ag2"><span class="eyebrow">Sumber referensi</span><ol class="small"><li class="muted">Rick Sherman. <i>Business Intelligence Guidebook: From Data Integration to Analytics</i> (1st Edition). Morgan Kaufmann, 2014.</li><li>Steve Wexler, Jeffrey Shaffer, Andy Cotgreave. <i>The Big Book of Dashboards: Visualizing Your Data Using Real-World Business Scenarios</i> (1st Edition). Wiley, 2017. <span class="chip">dipakai: Kasus 11: Operational Metrics</span></li></ol></div>
 </div>
 </section>
 <section class="pane" id="teori">
- <h2>1. Laporan yang hanya ada di laptop Anda tidak berguna</h2>
+ <h2>1. Dua jenis dashboard, dua pertanyaan berbeda</h2>
  <div class="card">
-  <p>Mengirim file .pbix lewat email berarti: versi ganda, data tidak ter-refresh, dan siapa pun yang memegang file bisa melihat semua data. Layanan cloud (Power BI Service / Tableau Cloud) memberi <b>satu sumber kebenaran</b>, refresh terjadwal, kolaborasi, dan kontrol akses.</p>
+  <p>Direktur bertanya <i>"apakah performa pengiriman membaik?"</i> (strategis). Koordinator gudang bertanya <i>"paket mana yang bermasalah sekarang, dan siapa yang harus saya telepon?"</i> (operasional). Desainnya sangat berbeda.</p>
+  <div id="so-seg"></div>
+  <div class="grid2" style="align-items:start"><div id="so-view"></div><div class="tblwrap"><table class="tbl"><thead><tr><th>Aspek</th><th>Strategis</th><th>Operasional</th></tr></thead><tbody>
+   <tr><td>Pertanyaan</td><td>Apakah kita di jalur?</td><td>Apa yang harus ditindak sekarang?</td></tr>
+   <tr><td>Pengguna</td><td>Direksi, manajer senior</td><td>Supervisor, koordinator</td></tr>
+   <tr><td>Rentang waktu</td><td>Bulan/kuartal/tahun</td><td>Jam/hari ini</td></tr>
+   <tr><td>Pembaruan</td><td>Harian/mingguan</td><td>Menit/real time</td></tr>
+   <tr><td>Isi utama</td><td>Tren, target, perbandingan</td><td>Status, pengecualian, alert</td></tr>
+   <tr><td>Detail</td><td>Ringkas, drill bila perlu</td><td>Rinci, daftar yang bisa ditindak</td></tr>
+  </tbody></table></div></div>
  </div>
 
- <h2>2. Alur publikasi</h2>
+ <h2>2. Monitor operasional (simulasi langsung)</h2>
  <div class="card">
-  <div class="flow" id="fl"></div>
-  <div class="grid2"><div id="fl-info" class="callout"></div><div id="fl-err" class="callout warn"></div></div>
- </div>
-
- <h2>3. Peran &amp; hak akses workspace</h2>
- <div class="card">
-  <p class="muted">Klik peran untuk menyorot kemampuannya. Prinsip <b>least privilege</b>: berikan akses minimum yang cukup. (Ringkasan untuk belajar; periksa dokumentasi produk terbaru untuk detail.)</p>
-  <div id="rl-seg"></div>
-  <div class="tblwrap"><table class="tbl" id="rl-tbl"></table></div>
-  <div id="rl-txt" class="callout"></div>
- </div>
-
- <h2>4. Row-Level Security (RLS): simulator</h2>
- <div class="card">
-  <p>RLS menyaring <b>baris</b> data berdasarkan identitas pembaca. Satu laporan, banyak pembaca, masing-masing hanya melihat bagiannya.</p>
-  <div class="controls" id="rls-ctl"></div>
-  <pre><code id="rls-dax"></code></pre>
-  <div class="grid2"><div><div id="rls-kpi"></div><div id="rls-chart"></div></div><div><h4>Tabel akses (Akses[Email] → Wilayah)</h4><div id="rls-acc"></div><div id="rls-txt" class="callout" style="margin-top:10px"></div></div></div>
- </div>
-
- <h2>5. Refresh &amp; tata kelola</h2>
- <div class="card">
-  <div class="grid2">
-   <div><h4>Perencana refresh</h4><div class="controls" id="rf-ctl"></div><div id="rf-out"></div></div>
-   <div><h4>Praktik tata kelola</h4><ul class="small"><li><b>Workspace terpisah</b>: Dev → Test → Prod (deployment pipeline).</li><li><b>Sertifikasi dataset</b>: tandai dataset resmi agar tim tidak membuat KPI sendiri-sendiri.</li><li><b>Sensitivity label</b> untuk data rahasia.</li><li><b>Penamaan konsisten</b> dan dokumentasi pemilik laporan.</li><li><b>Tinjau akses</b> berkala; hapus yang sudah pindah tugas.</li></ul></div>
+  <p class="muted">Data bergerak tiap 1,5 detik. Ubah ambang alert, atau tekan <b>Injeksi gangguan</b> untuk mensimulasikan kurir yang memburuk, lalu lihat seberapa cepat dashboard memberi tahu.</p>
+  <div class="row"><button class="btn pri" id="lv-play">⏸ Jeda</button><button class="btn" id="lv-bad">⚠ Injeksi gangguan kurir</button><button class="btn" id="lv-fix">✔ Pulihkan</button><span class="chip" id="lv-clock"></span></div>
+  <div class="controls" id="lv-ctl"></div>
+  <div id="lv-alert"></div>
+  <div class="dash-frame"><div id="lv-kpi"></div>
+   <div class="grid3">
+    <div class="card"><h4>On-time keseluruhan</h4><div id="lv-gauge"></div></div>
+    <div class="card"><h4>On-time per kurir</h4><div id="lv-cur"></div></div>
+    <div class="card"><h4>Status saat ini</h4><div id="lv-pie"></div></div>
+   </div>
+   <div class="card"><h4>Daftar pengecualian (perlu tindakan)</h4><div id="lv-tbl"></div></div>
   </div>
  </div>
+
+ <h2>3. Warna alert yang fungsional</h2>
+ <div class="card">
+  <p>±8% pria dan ±0,5% wanita mengalami buta warna merah-hijau. Warna <b>tidak boleh menjadi satu-satunya pembawa makna</b>. Tekan tombol untuk menyimulasikan tampilan hitam-putih.</p>
+  <div class="row"><button class="btn" id="cb-btn">Simulasi tanpa warna</button></div>
+  <div class="grid2" id="cb-box"><div class="card"><h4>❌ Hanya warna</h4><div id="cb-bad"></div></div><div class="card"><h4>✅ Warna + ikon + teks</h4><div id="cb-good"></div></div></div>
+ </div>
+
+ <h2>4. Stok: bullet chart</h2>
+ <div class="card"><div id="stk"></div><div id="stk-txt" class="callout"></div></div>
 </section>
 
 <section class="pane" id="praktik">
- <div class="callout ok"><b class="t">Output</b>Laporan ter-publish di workspace, dibagikan ke 1 rekan (Viewer), 2 role RLS (Manajer Jawa, Manajer Sumatera) teruji dengan "View as", serta screenshot bukti.</div>
- <div class="card"><h3>Dataset</h3><div class="row" id="dl"></div></div>
+ <div class="callout ok"><b class="t">Output</b><code>P13_OperationalDashboard.pbix</code>: KPI On-time %, status per kurir, daftar pengecualian berwarna, bullet stok vs minimum, dan catatan frekuensi refresh.</div>
+ <div class="card"><h3>Dataset</h3><div id="dl" class="row"></div></div>
  <div class="card"><h3>Langkah kerja</h3><div id="steps"></div></div>
- <div class="card"><h3>Aturan RLS</h3>
-  <pre><code>-- RLS statis: role "Manajer Jawa" pada tabel Dim_Wilayah
-[Wilayah] = "Jawa"
-
--- RLS dinamis: tabel Akses (Email, Wilayah) + role "Manajer" pada Dim_Wilayah
-[Wilayah] = LOOKUPVALUE ( Akses[Wilayah], Akses[Email], USERPRINCIPALNAME () )</code></pre>
-  <p class="small muted">Catatan: RLS hanya berlaku bagi pengguna dengan peran Viewer. Admin/Member/Contributor workspace melihat semua data.</p></div>
- <div class="card"><h3>Skenario uji</h3><div id="test"></div></div>
+ <div class="card"><h3>Measure operasional</h3><pre><code>Jumlah Pengiriman = COUNTROWS ( Logistik )
+Terkirim = CALCULATE ( [Jumlah Pengiriman], Logistik[Status] = "Terkirim" )
+Terkirim Tepat Waktu = CALCULATE ( [Jumlah Pengiriman], Logistik[Status] = "Terkirim",
+                         FILTER ( Logistik, Logistik[AktualHari] &lt;= Logistik[EstimasiHari] ) )
+On-time % = DIVIDE ( [Terkirim Tepat Waktu], [Terkirim] )
+Error Rate = DIVIDE ( CALCULATE ( [Jumlah Pengiriman], Logistik[Status] = "Gagal/Retur" ), [Jumlah Pengiriman] )
+Rata-rata Hari Kirim = AVERAGE ( Logistik[AktualHari] )
+Status Stok = IF ( MIN ( Stok[Stok] ) &lt; MIN ( Stok[StokMinimum] ), "Kritis", "Aman" )</code></pre></div>
+ <div class="card"><h3>Aturan warna</h3><div id="rule"></div></div>
  <div class="card"><h3>Checklist</h3><div id="chk"></div></div>
- <div class="callout"><b class="t">Padanan Tableau</b>Publish: Server → Publish Workbook ke Tableau Cloud. Keamanan baris: User Filter (Server → Create User Filter) atau <code>USERNAME()</code> pada Data Source Filter.</div>
+ <div class="callout"><b class="t">Padanan Tableau</b>Parameter ambang + calculated field status; Dashboard Actions untuk filter; Data Source → Refresh schedule di Tableau Cloud.</div>
 </section>
 
 <section class="pane" id="kuis"><h2>Kuis Pertemuan 13</h2><div id="quiz"></div></section>
@@ -332,8 +338,8 @@ figure.shot.zoom img{cursor:zoom-out}
 
 
 <section class="pane" id="tugas">
- <div class="card"><h3>Rangkuman</h3><ul><li>Publish = memindahkan laporan ke layanan cloud untuk kolaborasi dan refresh.</li><li>Berikan hak akses minimal yang dibutuhkan (least privilege).</li><li>RLS memfilter baris data per pengguna menggunakan aturan DAX.</li><li>Selalu uji RLS dengan "View as role" sebelum membagikan.</li></ul></div>
- <div class="card"><h3>Tugas: Publish &amp; RLS</h3><p>Publikasikan dashboard dan buat 2 role RLS (Manajer Jawa, Manajer Sumatera). Sertakan screenshot pengujian.</p><h4>Kriteria penilaian</h4><ul><li>Keberhasilan deployment (50%)</li><li>Ketepatan konfigurasi RLS (50%)</li></ul>
+ <div class="card"><h3>Rangkuman</h3><ul><li>Dashboard operasional menjawab "apa yang perlu ditindak sekarang?"</li><li>Warna alert harus konsisten dan tidak bergantung warna saja (tambahkan ikon/teks).</li><li>Data operasional butuh refresh berkala; tampilkan waktu pembaruan terakhir.</li><li>Dashboard strategis: tren dan target; operasional: status dan pengecualian.</li></ul></div>
+ <div class="card"><h3>Tugas: Dashboard Pemantauan Pengiriman</h3><p>Buat dashboard operasional untuk koordinator gudang dengan alert on-time % dan stok kritis.</p><h4>Kriteria penilaian</h4><ul><li>Ketepatan pemetaan status pengiriman (50%)</li><li>Penggunaan warna fungsional (50%)</li></ul>
   <p class="small muted">Bobot nilai mata kuliah: 40% tugas, 30% UTS, 30% UAS.</p></div>
  <div class="card"><h3>Catatan & refleksi pribadi</h3><p class="small muted">Tersimpan otomatis di browser Anda. Apa satu hal paling berguna hari ini? Apa yang masih membingungkan?</p><textarea id="notes" rows="5" placeholder="Tulis di sini…"></textarea>
   <div class="row"><button class="btn" onclick="window.print()">Cetak / simpan PDF halaman ini</button></div></div>
@@ -1032,98 +1038,96 @@ const BI = (() => {
 <script>
 
 const {h, $, fmt, rp, short, pct} = BI;
-const star = BI.data.star(BI.data.sales(900, 7));
-const wm = {}; star.dimWilayah.forEach(w => wm[w.WilayahID] = w.Wilayah);
-const E = star.fakta.map(r => ({ ...r, Wilayah: wm[r.WilayahID] }));
-const sum = BI.sum;
+const sum = BI.sum, avg = BI.avg;
+const LOG = BI.data.logistics(500, 3), STK = BI.data.stok();
+const KUR = [...new Set(LOG.map(r => r.Kurir))];
 
-/* 2. alur */
-const FL = [
-  ['Desktop (.pbix)', 'Laporan dibuat dan diuji di Power BI Desktop. Sumber data, model, dan visual berada dalam satu file.', 'Menggunakan path lokal (C:\\...) yang tidak bisa diakses cloud.'],
-  ['Publish', 'Home → Publish → pilih workspace. Dataset dan report diunggah sebagai dua item.', 'Publish ke "My workspace" (pribadi) sehingga tim tidak bisa melihat.'],
-  ['Workspace', 'Ruang kerja kolaboratif berisi dataset, report, dashboard. Akses diatur lewat peran.', 'Semua orang dijadikan Admin.'],
-  ['Konfigurasi dataset', 'Kredensial sumber data, gateway (untuk sumber on-premises), dan jadwal refresh.', 'Lupa gateway: refresh gagal karena sumber tidak terjangkau.'],
-  ['Bagikan / App', 'Share link, atau kemas sebagai App untuk audiens luas dengan navigasi rapi.', 'Membagikan ke grup besar tanpa RLS.'],
-  ['Pengguna', 'Pembaca membuka lewat browser/ponsel. RLS menyaring data sesuai identitas.', 'Tidak menguji "View as" sebelum membagikan.']
-];
-FL.forEach((f, i) => { if (i) $('#fl').append(h('span', { class: 'arr' }, '→')); $('#fl').append(h('span', { class: 'node', id: 'fl' + i, onclick: () => fp(i) }, f[0])); });
-function fp(i) { FL.forEach((_, k) => $('#fl' + k).classList.toggle('on', k === i)); $('#fl-info').innerHTML = `<b class="t">${FL[i][0]}</b>${FL[i][1]}`; $('#fl-err').innerHTML = `<b class="t">⚠ Kesalahan umum</b>${FL[i][2]}`; }
-fp(0);
+/* 1. strategis vs operasional */
+BI.seg('#so-seg', [['s', 'Dashboard strategis'], ['o', 'Dashboard operasional']], 's', v => {
+  const el = $('#so-view'); el.innerHTML = '';
+  if (v === 's') {
+    const mon = BI.MON.map((_, i) => 80 + Math.sin(i / 2) * 5 + i * 0.6 + (i === 9 ? -6 : 0));
+    el.append(h('div', { class: 'card' }, h('h4', {}, 'On-time % per bulan vs target 90%'), h('div', { id: 'so1' }))); BI.line('#so1', { labels: BI.MON, series: [{ name: 'On-time %', data: mon }], target: 90, targetLabel: 'target 90%', height: 220, fmt: v => v.toFixed(0) + '%', yMin: 70 });
+  } else {
+    el.append(h('div', { class: 'card' }, h('h4', {}, 'Perlu tindakan sekarang'), h('div', { id: 'so2' })));
+    BI.table('#so2', { cols: [{ k: 'Resi', l: 'Resi' }, { k: 'Kurir', l: 'Kurir' }, { k: 'KotaTujuan', l: 'Kota' }, { k: 'tel', l: 'Telat', r: 1, f: v => '+' + v + ' hari', cls: v => (v > 2 ? 'bad' : 'warnc') }], rows: LOG.filter(r => r.Status === 'Tertunda').slice(0, 6).map(r => ({ ...r, tel: Math.max(1, r.AktualHari - r.EstimasiHari) })), sort: false });
+  }
+});
 
-/* 3. peran */
-const ROLES = ['Admin', 'Member', 'Contributor', 'Viewer'];
-const PERM = [
-  ['Melihat &amp; berinteraksi dengan laporan', ['✔', '✔', '✔', '✔']],
-  ['Membuat / mengedit laporan di workspace', ['✔', '✔', '✔', '—']],
-  ['Publish laporan ke workspace', ['✔', '✔', '✔', '—']],
-  ['Publish / memperbarui App', ['✔', '✔', '—', '—']],
-  ['Membagikan item ke pengguna lain', ['✔', '✔', '—', '—']],
-  ['Mengelola anggota workspace', ['✔', '◐ terbatas', '—', '—']],
-  ['Menghapus workspace', ['✔', '—', '—', '—']],
-  ['Dibatasi oleh RLS', ['tidak', 'tidak', 'tidak', 'YA']]
-];
-const tb = $('#rl-tbl');
-tb.append(h('thead', {}, h('tr', {}, h('th', {}, 'Kemampuan'), ROLES.map(r => h('th', { id: 'rh-' + r }, r)))));
-tb.append(h('tbody', {}, PERM.map(([p, v]) => h('tr', {}, h('td', { html: p }), v.map((x, i) => h('td', { class: 'rc' + i + ' ' + (x === '✔' || x === 'YA' ? 'good' : x.startsWith('◐') ? 'warnc' : ''), style: 'text-align:center' }, x))))));
-const rdesc = ['Pemilik penuh: konfigurasi, akses, penghapusan. Berikan hanya pada sedikit orang.', 'Dapat bekerja penuh pada konten dan menerbitkan App; bagus untuk analis utama.', 'Dapat menerbitkan dan mengedit laporan, tetapi tidak membagikan atau mengelola akses.', 'Hanya melihat. RLS berlaku untuk peran ini; ideal untuk pemakai bisnis.'];
-BI.seg('#rl-seg', ROLES.map((r, i) => [i, r]), 0, i => { BI.$$('#rl-tbl td').forEach(td => { td.style.opacity = td.className.includes('rc' + i) ? 1 : 0.35; }); $('#rl-txt').innerHTML = `<b class="t">${ROLES[i]}</b>${rdesc[i]}`; });
-
-/* 4. RLS */
-const ACC = [{ Email: 'andi@perusahaan.co.id', Peran: 'Manajer Jawa', Wilayah: 'Jawa' }, { Email: 'sari@perusahaan.co.id', Peran: 'Manajer Sumatera', Wilayah: 'Sumatera' }, { Email: 'budi@perusahaan.co.id', Peran: 'Manajer Sulawesi', Wilayah: 'Sulawesi' }, { Email: 'direktur@perusahaan.co.id', Peran: 'Direktur', Wilayah: '*' }, { Email: 'tamu@gmail.com', Peran: '(tidak terdaftar)', Wilayah: null }];
-const RS = { user: ACC[0].Email, on: true, mode: 'dyn' };
-BI.select('#rls-ctl', 'Lihat sebagai (View as)', ACC.map(a => [a.Email, a.Email + ' — ' + a.Peran]), RS.user, v => { RS.user = v; rl(); });
-BI.select('#rls-ctl', 'Metode', [['dyn', 'RLS dinamis (tabel Akses)'], ['static', 'RLS statis (role per wilayah)']], 'dyn', v => { RS.mode = v; rl(); });
-$('#rls-ctl').append(h('label', {}, h('input', { type: 'checkbox', checked: '', onchange(e) { RS.on = e.target.checked; rl(); } }), ' RLS aktif'));
-BI.table('#rls-acc', { cols: [{ k: 'Email', l: 'Email' }, { k: 'Wilayah', l: 'Wilayah', f: v => (v == null ? '∅' : v === '*' ? '(semua)' : v) }], rows: ACC, sort: false });
-function rl() {
-  const u = ACC.find(a => a.Email === RS.user);
-  $('#rls-dax').textContent = RS.mode === 'dyn' ? '[Wilayah] = LOOKUPVALUE ( Akses[Wilayah], Akses[Email], USERPRINCIPALNAME () )\n-- USERPRINCIPALNAME() saat ini = "' + u.Email + '"' : '-- Role "' + (u.Wilayah && u.Wilayah !== '*' ? 'Manajer ' + u.Wilayah : '(tidak ada role)') + '"\n[Wilayah] = "' + (u.Wilayah && u.Wilayah !== '*' ? u.Wilayah : '?') + '"';
-  let allowed;
-  if (!RS.on) allowed = BI.REGION; else if (u.Wilayah == null) allowed = []; else if (u.Wilayah === '*') allowed = RS.mode === 'dyn' ? BI.REGION : []; else allowed = BI.REGION.filter(w => w.startsWith(u.Wilayah));
-  const rows = E.filter(r => allowed.includes(r.Wilayah));
-  BI.kpi('#rls-kpi', [{ label: 'Revenue terlihat', value: 'Rp ' + short(sum(rows.map(r => r.Pendapatan))) }, { label: 'Order terlihat', value: fmt(rows.length) }]);
-  BI.bar('#rls-chart', { labels: BI.REGION.map(x => x.split(' ')[0]), series: [{ name: 'Revenue', data: BI.REGION.map(w => (allowed.includes(w) ? sum(E.filter(r => r.Wilayah === w).map(r => r.Pendapatan)) : 0)) }], height: 200 });
-  let t;
-  if (!RS.on) t = '<span class="chip bad">❌ RLS nonaktif</span> Semua pembaca melihat semua wilayah. Itulah risiko membagikan tanpa RLS.';
-  else if (u.Wilayah == null) t = '<span class="chip warn">∅</span> Email tidak ada di tabel Akses → filter menghasilkan kosong → pengguna tidak melihat data (aman secara bawaan).';
-  else if (u.Wilayah === '*' && RS.mode === 'static') t = '<span class="chip warn">⚠</span> Pada RLS statis, Direktur tidak punya role: tidak melihat apa pun. Perlu role tanpa filter (atau gunakan RLS dinamis dengan "*").';
-  else t = `<span class="chip ok">✔</span> ${u.Email} hanya melihat: <b>${allowed.join(', ')}</b>.`;
-  $('#rls-txt').innerHTML = t;
+/* 2. live monitor */
+const TH = { g: 90, y: 80 };
+BI.slider('#lv-ctl', 'Ambang hijau (≥)', 70, 99, 1, TH.g, v => { TH.g = v; lv(); }, v => v + '%');
+BI.slider('#lv-ctl', 'Ambang kuning (≥)', 50, 95, 1, TH.y, v => { TH.y = v; lv(); }, v => v + '%');
+let ship = LOG.slice(0, 300).map(r => ({ ...r, late: r.AktualHari > r.EstimasiHari })), tick = 0, play = true, bad = null, nid = 90001;
+const stColor = s => ({ Terkirim: 'var(--c3)', 'Dalam Perjalanan': 'var(--c1)', Tertunda: 'var(--c2)', 'Gagal/Retur': 'var(--c4)' }[s]);
+function step() {
+  const r = BI.rng(tick++ + 100);
+  for (let i = 0; i < 6; i++) { // selesaikan pengiriman
+    const cand = ship.filter(s => s.Status === 'Dalam Perjalanan'); if (!cand.length) break;
+    const s = cand[Math.floor(r() * cand.length)], pl = (s.Kurir === bad ? 0.55 : 0.14) + s.JarakSkala * 0.012, x = r();
+    if (x < pl * 0.55) { s.Status = 'Tertunda'; s.late = true; s.AktualHari = s.EstimasiHari + 1 + Math.floor(r() * 3); }
+    else if (x < pl * 0.55 + (s.Kurir === bad ? 0.08 : 0.02)) s.Status = 'Gagal/Retur';
+    else { s.Status = 'Terkirim'; s.late = x < pl; }
+  }
+  for (let i = 0; i < 3; i++) { const k = KUR[Math.floor(r() * KUR.length)], d = LOG[Math.floor(r() * LOG.length)]; ship.push({ ...d, Resi: 'RSI' + (nid++), Kurir: k, Status: 'Dalam Perjalanan', late: false }); }
+  if (ship.length > 600) ship = ship.slice(-600);
+  lv();
 }
-rl();
-
-/* 5. refresh */
-const rf = { n: 4, lic: 'pro' };
-BI.slider('#rf-ctl', 'Refresh per hari', 1, 12, 1, 4, v => { rf.n = v; rfr(); });
-BI.select('#rf-ctl', 'Kapasitas', [['pro', 'Lisensi per pengguna (Pro) · umumnya maks. 8/hari'], ['prem', 'Kapasitas Premium · umumnya maks. 48/hari']], 'pro', v => { rf.lic = v; rfr(); });
-function rfr() {
-  const max = rf.lic === 'pro' ? 8 : 48, gap = (24 / rf.n).toFixed(1).replace('.', ',');
-  $('#rf-out').innerHTML = `<div class="callout ${rf.n > max ? 'bad' : 'ok'}"><b class="t">Setiap ±${gap} jam</b>${rf.n > max ? 'Melebihi batas umum kapasitas ini. Kurangi frekuensi atau pakai kapasitas lebih tinggi.' : 'Sesuai batas umum. Pastikan sumber data siap sebelum jadwal dimulai.'} Jadwalkan di luar jam sibuk sumber data.</div>`;
+const tone = v => (v >= TH.g ? 'var(--c3)' : v >= TH.y ? 'var(--c2)' : 'var(--c4)');
+function lv() {
+  const done = ship.filter(s => s.Status === 'Terkirim'), ot = done.filter(s => !s.late).length / (done.length || 1) * 100;
+  const cnt = s => ship.filter(x => x.Status === s).length;
+  BI.kpi('#lv-kpi', [{ label: 'Total aktif', value: fmt(ship.length) }, { label: 'On-time %', value: ot.toFixed(1).replace('.', ',') + '%', sub: ot >= TH.g ? '🟢 normal' : ot >= TH.y ? '🟡 waspada' : '🔴 kritis' }, { label: 'Dalam perjalanan', value: fmt(cnt('Dalam Perjalanan')) }, { label: 'Tertunda', value: fmt(cnt('Tertunda')), sub: '⚠ perlu follow up' }, { label: 'Gagal/retur', value: fmt(cnt('Gagal/Retur')), sub: 'error rate ' + pct(cnt('Gagal/Retur') / ship.length) }]);
+  BI.gauge('#lv-gauge', { value: ot, min: 50, max: 100, zones: [{ to: TH.y, color: 'var(--c4)' }, { to: TH.g, color: 'var(--c2)' }, { to: 100, color: 'var(--c3)' }], fmt: v => v.toFixed(0) + '%' });
+  const kv = KUR.map(k => { const d = done.filter(s => s.Kurir === k); return d.filter(s => !s.late).length / (d.length || 1) * 100; });
+  BI.hbar('#lv-cur', { labels: KUR, data: kv, rowH: 30, fmt: v => v.toFixed(0), valFmt: v => v.toFixed(0) + '%', colorBy: (i, v) => tone(v) });
+  BI.pie('#lv-pie', { labels: ['Terkirim', 'Dalam Perjalanan', 'Tertunda', 'Gagal/Retur'], data: ['Terkirim', 'Dalam Perjalanan', 'Tertunda', 'Gagal/Retur'].map(cnt), donut: true, colors: ['var(--c3)', 'var(--c1)', 'var(--c2)', 'var(--c4)'] });
+  const worst = KUR.map((k, i) => ({ k, v: kv[i] })).filter(x => x.v < TH.y);
+  $('#lv-alert').innerHTML = worst.length ? worst.map(w => `<div class="callout bad"><b class="t">🔴 ALERT: ${w.k}</b>On-time ${w.v.toFixed(0)}% di bawah ambang kuning (${TH.y}%). Hubungi koordinator kurir dan alihkan paket prioritas.</div>`).join('') : '';
+  const ex = ship.filter(s => s.Status === 'Tertunda' || s.Status === 'Gagal/Retur').slice(-8).reverse();
+  $('#lv-tbl').innerHTML = ''; BI.table('#lv-tbl', { cols: [{ k: 'Resi', l: 'Resi' }, { k: 'Kurir', l: 'Kurir' }, { k: 'KotaTujuan', l: 'Kota' }, { k: 'Status', l: 'Status', f: v => (v === 'Tertunda' ? '⏳ ' : '✖ ') + v, cls: v => (v === 'Tertunda' ? 'warnc' : 'bad') }, { k: 'late', l: 'Telat', r: 1, f: (v, r) => '+' + Math.max(1, r.AktualHari - r.EstimasiHari) + ' hr' }], rows: ex, sort: false });
+  $('#lv-clock').textContent = 'Pembaruan terakhir: tick #' + tick;
 }
-rfr();
+$('#lv-play').onclick = e => { play = !play; e.target.textContent = play ? '⏸ Jeda' : '▶ Lanjut'; };
+$('#lv-bad').onclick = () => { bad = 'Lintas Cepat'; };
+$('#lv-fix').onclick = () => { bad = null; };
+setInterval(() => { if (play) step(); }, 1500);
+lv();
+
+/* 3. buta warna */
+const sts = [['Terkirim', 'var(--c3)', '✔'], ['Tertunda', 'var(--c2)', '⏳'], ['Gagal', 'var(--c4)', '✖']];
+sts.forEach(([t, c]) => $('#cb-bad').append(h('span', { style: `display:inline-block;width:46px;height:20px;border-radius:4px;background:${c};margin:4px` })));
+sts.forEach(([t, c, i]) => $('#cb-good').append(h('span', { style: `display:inline-block;padding:2px 10px;border-radius:99px;background:${c};color:#111;margin:4px;font-weight:700;font-size:.85rem` }, i + ' ' + t)));
+$('#cb-btn').onclick = () => { $('#cb-box').style.filter = $('#cb-box').style.filter ? '' : 'grayscale(1)'; };
+
+/* 4. stok */
+const rows = STK.map(s => ({ ...s, r: s.Stok / s.StokMinimum })).sort((a, b) => a.r - b.r);
+rows.forEach(s => { const d = h('div'); $('#stk').append(d); BI.bullet(d, { label: `${s.Produk} · ${s.Gudang}`, value: s.Stok, target: s.StokMinimum, max: Math.max(s.StokMinimum * 2.2, s.Stok * 1.1), bands: [s.StokMinimum, s.StokMinimum * 1.5] }); });
+const crit = rows.filter(s => s.r < 1);
+$('#stk-txt').innerHTML = `<b class="t">${crit.length} SKU di bawah stok minimum</b>Garis merah = stok minimum. Latar merah &lt; minimum, kuning &lt; 1,5× minimum, hijau aman. ${crit.length ? 'Prioritas pesan ulang: ' + crit.map(s => s.Produk).join(', ') + '.' : ''}`;
 
 /* Praktik */
 const dl = $('#dl');
-[['penjualan_fakta.csv', star.fakta], ['dim_wilayah.csv', star.dimWilayah], ['dim_produk.csv', star.dimProduk], ['dim_tanggal.csv', star.dimTanggal], ['akses_wilayah.csv', ACC.filter(a => a.Wilayah && a.Wilayah !== '*').map(a => ({ Email: a.Email, Wilayah: a.Wilayah === 'Jawa' ? 'Jawa' : a.Wilayah }))]].forEach(([n, r]) => dl.append(h('button', { class: 'btn pri', onclick: () => BI.download(n, r) }, '' + n)));
+dl.append(h('button', { class: 'btn pri', onclick: () => BI.download('data_logistik.csv', LOG) }, 'data_logistik.csv'), h('button', { class: 'btn pri', onclick: () => BI.download('data_stok.csv', STK) }, 'data_stok.csv'));
 BI.steps('#steps', [
-  { t: 'Siapkan akun', tm: '5\'', b: 'Masuk ke app.powerbi.com dengan akun institusi. Buat workspace "BI-NamaAnda" (jika diizinkan).' },
-  { t: 'Publish', tm: '15\'', b: 'Di Desktop: <b>Home → Publish → pilih workspace</b>. Buka tautan hasil. Periksa bahwa dataset dan report muncul.' },
-  { t: 'Bagikan', tm: '15\'', b: 'Report → Share → masukkan email rekan (atau tambahkan sebagai Viewer pada workspace). Coba juga membuat App.' },
-  { t: 'Buat RLS', tm: '25\'', b: 'Desktop: <b>Modeling → Manage roles</b> → New: "Manajer Jawa" (Dim_Wilayah: [Wilayah] = "Jawa") dan "Manajer Sumatera". Uji dengan <b>View as</b>. Publish ulang, lalu di Service: Dataset → Security → tambahkan anggota ke role.' },
-  { t: 'Refresh terjadwal', tm: '20\'', b: 'Dataset → Settings → Data source credentials → Scheduled refresh (aktifkan, 1–2 kali sehari). Catat bila membutuhkan gateway.' },
-  { t: 'Uji skenario', tm: '15\'', b: 'Kerjakan tabel uji di bawah dengan teman sebagai pengguna Viewer.' },
-  { t: 'Refleksi', tm: '5\'', b: 'Risiko apa bila laporan dibagikan lewat file .pbix?' }
+  { t: 'Muat data', tm: '5\'', b: 'Muat dua CSV. Pastikan AktualHari &amp; EstimasiHari Number.' },
+  { t: 'Measure operasional', tm: '20\'', b: 'Buat measure pada kotak di atas; uji On-time % terhadap hitungan manual di Excel (filter Terkirim).' },
+  { t: 'Status per kurir', tm: '20\'', b: 'Stacked bar 100% Status per Kurir (Legend = Status). Atur warna: Terkirim hijau, Dalam Perjalanan biru, Tertunda kuning, Gagal merah.' },
+  { t: 'Alert &amp; stok', tm: '20\'', b: 'Tabel pengecualian (filter Status ∈ Tertunda, Gagal). Conditional formatting aturan warna (lihat di bawah) + ikon. Bullet/KPI untuk stok vs minimum (visual KPI atau gauge).' },
+  { t: 'Refresh &amp; layout', tm: '20\'', b: 'Letakkan alert di kiri atas; tampilkan "Terakhir diperbarui" (measure <code>NOW()</code> pada refresh). Di Service: Scheduled refresh / Automatic page refresh (Premium).' },
+  { t: 'Uji skenario', tm: '10\'', b: 'Ubah 20 baris Lintas Cepat jadi Tertunda di CSV, refresh: apakah alert terlihat dalam 5 detik?' },
+  { t: 'Refleksi', tm: '5\'', b: 'Aksi apa yang bisa diambil koordinator dari tiap visual?' }
 ]);
-[['Pengguna Jawa membuka laporan', 'Hanya data Jawa tampil'], ['Pengguna Sumatera membuka laporan', 'Hanya data Sumatera tampil'], ['Pengguna tanpa role dibuka', 'Tidak ada data / akses ditolak'], ['Admin membuka laporan', 'Melihat semua (RLS tidak berlaku)'], ['Refresh dijadwalkan', 'Status refresh berhasil di Refresh history']].forEach(([a, b], i) => { const r = h('div', { class: 'row', style: 'border-bottom:1px dashed var(--line);padding:6px 0' }, h('label', { style: 'flex:1;min-width:220px' }, h('input', { type: 'checkbox' }), ' ' + a), h('span', { class: 'chip' }, 'Hasil harapan: ' + b)); $('#test').append(r); });
-BI.checklist('#chk', ['Laporan ter-publish di workspace', 'Dibagikan ke rekan (Viewer)', 'Dua role RLS dibuat & diuji View as', 'Anggota ditambahkan ke role di Service', 'Refresh terjadwal diatur', 'Screenshot bukti dikumpulkan'], 'p13');
+BI.table('#rule', { sort: false, cols: [{ k: 'a', l: 'Kondisi' }, { k: 'b', l: 'Warna' }, { k: 'c', l: 'Ikon/teks' }, { k: 'd', l: 'Tindakan' }], rows: [{ a: 'On-time ≥ 90%', b: 'Hijau', c: '✔ Normal', d: 'Pantau' }, { a: '80–89%', b: 'Kuning', c: '⚠ Waspada', d: 'Telusuri penyebab' }, { a: '< 80%', b: 'Merah', c: '✖ Kritis', d: 'Eskalasi ke kurir' }] });
+BI.checklist('#chk', ['On-time % cocok dengan hitungan manual', 'Status per kurir tampil dengan warna konsisten', 'Aturan warna memakai ikon/teks juga', 'Daftar pengecualian tersedia', 'Stok vs minimum dengan peringatan', 'Ada keterangan waktu pembaruan terakhir', 'Skenario uji alert berhasil'], 'p13');
 
 BI.quiz('#quiz', [
-  { q: 'Keuntungan utama publish ke cloud dibanding mengirim file .pbix:', o: ['Ukuran file kecil', 'Satu sumber kebenaran, refresh, dan kontrol akses', 'Grafik lebih bagus', 'Tidak perlu data'], a: 1, e: 'Kolaborasi & tata kelola.' },
-  { q: 'Prinsip least privilege berarti…', o: ['Semua Admin', 'Beri akses minimum yang dibutuhkan', 'Tanpa akses', 'Akses sementara selamanya'], a: 1, e: 'Kurangi risiko kebocoran.' },
-  { q: 'RLS membatasi…', o: ['Kolom', 'Baris data yang boleh dilihat pengguna', 'Ukuran file', 'Warna'], a: 1, e: 'Row-Level Security.' },
-  { q: 'Email tidak ada di tabel Akses (RLS dinamis) →', o: ['Melihat semua', 'Tidak melihat data', 'Error server', 'Menjadi Admin'], a: 1, e: 'Filter menghasilkan kosong.' },
-  { q: 'Pengujian RLS dilakukan dengan…', o: ['Menebak', 'View as role', 'Menghapus data', 'Mengubah tema'], a: 1, e: 'Uji sebelum dibagikan.' },
-  { q: 'RLS tidak membatasi pengguna dengan peran…', o: ['Viewer', 'Admin/Member/Contributor pada workspace', 'Semua', 'Tidak ada'], a: 1, e: 'Peran penyunting melewati RLS.' }
+  { q: 'Dashboard operasional dibedakan dari strategis karena…', o: ['Warna lebih banyak', 'Fokus pada status terkini dan tindakan segera', 'Lebih panjang', 'Tidak pakai angka'], a: 1, e: 'Operasional: apa yang harus ditindak sekarang.' },
+  { q: 'Warna alert sebaiknya…', o: ['Satu-satunya penanda', 'Dilengkapi ikon/teks', 'Acak', 'Dihindari'], a: 1, e: 'Aksesibilitas buta warna.' },
+  { q: 'On-time % dihitung…', o: ['Tepat waktu ÷ total terkirim', 'Gagal ÷ total', 'Aktual − estimasi', 'Estimasi ÷ aktual'], a: 0, e: 'Proporsi terkirim yang memenuhi SLA.' },
+  { q: 'Keterangan "terakhir diperbarui" penting karena…', o: ['Dekorasi', 'Pengguna perlu tahu kesegaran data', 'Wajib hukum', 'Mengurangi beban server'], a: 1, e: 'Kepercayaan terhadap data.' },
+  { q: 'Bullet chart untuk stok menunjukkan…', o: ['Tren', 'Nilai aktual vs target/minimum dengan pita kualitatif', 'Peta', 'Distribusi'], a: 1, e: 'Aktual dibanding ambang.' },
+  { q: 'Metrik Error Rate pengiriman:', o: ['Gagal/retur ÷ total pengiriman', 'Terkirim ÷ total', 'Biaya ÷ jarak', 'Hari ÷ kota'], a: 0, e: 'Proporsi pengiriman bermasalah.' }
 ]);
 
 </script>

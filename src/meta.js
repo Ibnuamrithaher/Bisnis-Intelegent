@@ -1,4 +1,4 @@
-// Metadata 14 pertemuan (diambil dari RPS). Agenda: [durasi menit, judul, deskripsi].
+// Metadata 16 slot pertemuan: 14 materi RPS + slot kosong P07-P08. Agenda: [durasi menit, judul, deskripsi].
 const ag = list => { let t = 0; return list.map(([d, tt, x]) => { const m = `${t}–${t + d}'`; t += d; return { m, d, t: tt, x }; }); };
 
 module.exports = [
@@ -56,7 +56,15 @@ module.exports = [
   summary: ['Mulai dari pertanyaan, bukan dari jenis grafik.', 'Bar untuk perbandingan, line untuk tren, scatter untuk hubungan, pie hanya untuk sedikit bagian dari keseluruhan.', 'Sumbu bar harus mulai dari nol; hindari 3D dan dekorasi tak berguna.', 'Warna dipakai untuk menyorot, bukan menghias.'],
   tugas: { judul: 'Before & After Grafik', desc: 'Pilih 3 grafik buruk dari internet/berita. Tulis masalahnya dan buat versi perbaikan di tool BI.', kriteria: ['Kebenaran pemilihan jenis grafik (50%)', 'Komunikasi visual efektif (50%)'] } },
 
-{ n: 7, week: 7, title: 'Sales Executive Dashboard', sub: 'Kebutuhan direktur penjualan: KPI, target, growth, dan tren bulanan',
+{ n: 7, week: null, empty: true, title: 'Belum diisi', sub: 'Materi pertemuan ini belum tersedia',
+  goal: '', cpmk: [], ref: '', topics: [], agT: [], agP: [], summary: [],
+  tugas: { judul: 'Belum tersedia', desc: '', kriteria: [] } },
+
+{ n: 8, week: null, empty: true, title: 'Belum diisi', sub: 'Materi pertemuan ini belum tersedia',
+  goal: '', cpmk: [], ref: '', topics: [], agT: [], agP: [], summary: [],
+  tugas: { judul: 'Belum tersedia', desc: '', kriteria: [] } },
+
+{ n: 9, week: 7, title: 'Sales Executive Dashboard', sub: 'Kebutuhan direktur penjualan: KPI, target, growth, dan tren bulanan',
   goal: 'Mahasiswa mampu merancang Dashboard Eksekutif Penjualan (Sales Executive Dashboard).',
   cpmk: ['CPMK-3: dashboard bisnis', 'CPMK-4: rekomendasi bisnis'], ref: 'Wexler, Kasus 1: Corporate Dashboard',
   topics: ['Skenario bisnis: kebutuhan Direktur Penjualan', 'KPI utama: Total Revenue, Target, Growth', 'Analisis tren penjualan bulanan'],
@@ -65,7 +73,7 @@ module.exports = [
   summary: ['Dashboard eksekutif: sedikit KPI, jawaban sekilas, detail pada klik.', 'KPI wajib punya pembanding (target, periode lalu).', 'Letakkan informasi terpenting di kiri atas.', 'Judul visual sebaiknya menyatakan insight, bukan hanya label.'],
   tugas: { judul: 'Sales Executive Dashboard', desc: 'Bangun dashboard 1 halaman untuk Direktur Penjualan dari dataset yang diberikan, lengkap dengan 3 insight dan 1 rekomendasi tertulis.', kriteria: ['Ketajaman analisis metrik penjualan (50%)', 'Estetika & kemudahan navigasi (50%)'] } },
 
-{ n: 8, week: 9, title: 'Marketing Analytics Dashboard', sub: 'CTR, Conversion Rate, ROI, CAC, funnel, dan perbandingan saluran',
+{ n: 10, week: 9, title: 'Marketing Analytics Dashboard', sub: 'CTR, Conversion Rate, ROI, CAC, funnel, dan perbandingan saluran',
   goal: 'Mahasiswa mampu merancang Dashboard Performa Pemasaran Digital (Marketing Analytics Dashboard).',
   cpmk: ['CPMK-3', 'CPMK-4'], ref: 'Wexler, Kasus 3: Marketing Dashboard',
   topics: ['Skenario: analisis kampanye iklan digital', 'Metrik: CTR, Conversion Rate, ROI, CAC', 'Perbandingan performa antar saluran'],
@@ -74,16 +82,16 @@ module.exports = [
   summary: ['CTR = Klik/Impresi; CVR = Order/Klik; CAC = Biaya/Order baru; ROAS = Pendapatan/Biaya.', 'ROI = (Pendapatan − Biaya)/Biaya (idealnya laba, bukan pendapatan).', 'Funnel menunjukkan tahap kebocoran terbesar sehingga tindakan lebih terarah.', 'Saluran dengan ROI tinggi belum tentu bisa di-scale; lihat juga volume.'],
   tugas: { judul: 'Marketing Dashboard & Rekomendasi Anggaran', desc: 'Bangun dashboard evaluasi iklan dan rekomendasikan realokasi anggaran Rp 100 juta.', kriteria: ['Ketepatan perhitungan metrik (50%)', 'Desain aplikatif untuk tim marketing (50%)'] } },
 
-{ n: 9, week: 10, title: 'Interaktivitas Lanjut', sub: 'Slicer, filter, highlight vs filter, drill-down, drill-through',
+{ n: 11, week: 10, title: 'Interaktivitas Lanjut', sub: 'Slicer, filter, highlight vs filter, drill-down, drill-through',
   goal: 'Mahasiswa mampu menerapkan fitur interaktivitas tingkat lanjut pada laporan BI.',
   cpmk: ['CPMK-3'], ref: 'Wexler, Bagian Fitur Interaktif',
   topics: ['Filter & slicer yang efisien', 'Interaksi antar grafik: highlight vs filter', 'Drill-down & drill-through'],
   agT: ag([[5, 'Pemantik', 'Dashboard padat: bagaimana membuat tetap bersih?'], [12, 'Jenis slicer & filter', 'Eksperimen tipe dan penempatannya'], [13, 'Highlight vs Filter', 'Ubah mode interaksi dan lihat dampaknya'], [12, 'Drill-down & drill-through', 'Navigasi Tahun → Kuartal → Bulan → Transaksi'], [3, 'Rangkuman & kuis', 'Cek pemahaman']]),
-  agP: ag([[5, 'Persiapan', 'Buka dashboard minggu 7/9'], [20, 'Slicer & filter', 'Slicer wilayah, tanggal, kategori; sync slicer'], [20, 'Edit interactions', 'Atur highlight/filter/none'], [20, 'Drill-down', 'Hierarki tanggal & produk'], [20, 'Drill-through & tombol', 'Halaman detail, tombol navigasi, bookmark'], [10, 'Uji UX', 'Tukar laptop; pengguna baru mencoba 5 tugas'], [5, 'Refleksi', 'Checklist']]),
+  agP: ag([[5, 'Persiapan', 'Buka dashboard P09/P10'], [20, 'Slicer & filter', 'Slicer wilayah, tanggal, kategori; sync slicer'], [20, 'Edit interactions', 'Atur highlight/filter/none'], [20, 'Drill-down', 'Hierarki tanggal & produk'], [20, 'Drill-through & tombol', 'Halaman detail, tombol navigasi, bookmark'], [10, 'Uji UX', 'Tukar laptop; pengguna baru mencoba 5 tugas'], [5, 'Refleksi', 'Checklist']]),
   summary: ['Slicer = filter yang terlihat; panel filter = filter tersembunyi.', 'Highlight menjaga konteks keseluruhan; filter menyaring.', 'Drill-down menyelam dalam hierarki; drill-through pindah halaman dengan konteks.', 'Interaktivitas harus mengurangi beban kognitif, bukan menambahnya.'],
   tugas: { judul: 'Upgrade Interaktivitas', desc: 'Tambahkan minimal 3 slicer, 1 hierarki drill-down, 1 halaman drill-through, dan 2 tombol navigasi pada dashboard sebelumnya. Rekam video 1 menit demo.', kriteria: ['Kestabilan interaktivitas (50%)', 'Efisiensi penggunaan ruang (50%)'] } },
 
-{ n: 10, week: 11, title: 'HR / People Analytics Dashboard', sub: 'Demografi, kehadiran, attrition, dan penyajian data sensitif',
+{ n: 12, week: 11, title: 'HR / People Analytics Dashboard', sub: 'Demografi, kehadiran, attrition, dan penyajian data sensitif',
   goal: 'Mahasiswa mampu merancang Dashboard Sumber Daya Manusia (HR / People Analytics Dashboard).',
   cpmk: ['CPMK-3', 'CPMK-4'], ref: 'Wexler, Kasus 7: Human Resources',
   topics: ['Skenario: manajemen karyawan & turnover', 'Metrik HR: demografi, rasio kehadiran, tingkat attrition', 'Visualisasi sebaran karyawan & performa'],
@@ -92,7 +100,7 @@ module.exports = [
   summary: ['Attrition % = karyawan keluar / rata-rata headcount × 100%.', 'Analisis dalam kelompok kecil berisiko membuka identitas; terapkan ambang minimum.', 'Korelasi bukan kausalitas: lakukan wawancara untuk memastikan.', 'Jelaskan metrik; "attrition tinggi" tidak berarti sama di semua industri.'],
   tugas: { judul: 'People Analytics Dashboard', desc: 'Bangun dashboard HR 1 halaman dan 1 halaman catatan etika data. Berikan 3 rekomendasi retensi.', kriteria: ['Ketepatan interpretasi data kepegawaian (50%)', 'Efektivitas penyajian data sensitif (50%)'] } },
 
-{ n: 11, week: 12, title: 'Operational & Logistics Dashboard', sub: 'Pemantauan pengiriman, SLA, stok, alert berbasis warna',
+{ n: 13, week: 12, title: 'Operational & Logistics Dashboard', sub: 'Pemantauan pengiriman, SLA, stok, alert berbasis warna',
   goal: 'Mahasiswa mampu merancang Dashboard Operasional & Logistik (Operational Dashboard).',
   cpmk: ['CPMK-3', 'CPMK-4'], ref: 'Wexler, Kasus 11: Operational Metrics',
   topics: ['Skenario: pemantauan pengiriman lapangan', 'Metrik: delivery time, error rate, stock level', 'Dashboard strategis vs operasional'],
@@ -101,7 +109,7 @@ module.exports = [
   summary: ['Dashboard operasional menjawab "apa yang perlu ditindak sekarang?"', 'Warna alert harus konsisten dan tidak bergantung warna saja (tambahkan ikon/teks).', 'Data operasional butuh refresh berkala; tampilkan waktu pembaruan terakhir.', 'Dashboard strategis: tren dan target; operasional: status dan pengecualian.'],
   tugas: { judul: 'Dashboard Pemantauan Pengiriman', desc: 'Buat dashboard operasional untuk koordinator gudang dengan alert on-time % dan stok kritis.', kriteria: ['Ketepatan pemetaan status pengiriman (50%)', 'Penggunaan warna fungsional (50%)'] } },
 
-{ n: 12, week: 13, title: 'Time-Series & Time Intelligence', sub: 'Date table, YoY, MoM, YTD, rata-rata bergerak, dan musiman',
+{ n: 14, week: 13, title: 'Time-Series & Time Intelligence', sub: 'Date table, YoY, MoM, YTD, rata-rata bergerak, dan musiman',
   goal: 'Mahasiswa mampu melakukan analisis berbasis waktu tingkat lanjut (Time-Series Analytics).',
   cpmk: ['CPMK-3', 'CPMK-4'], ref: 'Wexler, Komponen Tren Terapan',
   topics: ['Tren waktu (YoY, MoM)', 'Fungsi Time Intelligence', 'Periode saat ini vs periode lalu'],
@@ -110,7 +118,7 @@ module.exports = [
   summary: ['Time intelligence membutuhkan tabel tanggal yang kontinu dan unik.', 'YoY = (Tahun ini − Tahun lalu)/Tahun lalu; MoM serupa untuk bulan.', 'Bandingkan periode yang setara (apple to apple), terutama musiman.', 'Rata-rata bergerak membantu melihat tren dari fluktuasi harian.'],
   tugas: { judul: 'Analisis Tren 2 Tahun', desc: 'Buat laporan yang membandingkan YoY & MoM, tampilkan YTD, dan jelaskan pola musiman penjualan.', kriteria: ['Kebenaran formula time intelligence (50%)', 'Ketajaman membaca grafik tren (50%)'] } },
 
-{ n: 13, week: 14, title: 'Deployment, Kolaborasi & Keamanan', sub: 'Publish ke cloud, berbagi, role, dan Row-Level Security',
+{ n: 15, week: 14, title: 'Deployment, Kolaborasi & Keamanan', sub: 'Publish ke cloud, berbagi, role, dan Row-Level Security',
   goal: 'Mahasiswa mampu melakukan publikasi, kolaborasi, dan pengelolaan keamanan laporan BI (Deployment & Security).',
   cpmk: ['CPMK-3', 'CPMK-5'], ref: 'Sherman, Bab 14',
   topics: ['Publish ke Power BI Service / Tableau Cloud', 'Sharing & kolaborasi', 'Row-Level Security (RLS)'],
@@ -119,11 +127,11 @@ module.exports = [
   summary: ['Publish = memindahkan laporan ke layanan cloud untuk kolaborasi dan refresh.', 'Berikan hak akses minimal yang dibutuhkan (least privilege).', 'RLS memfilter baris data per pengguna menggunakan aturan DAX.', 'Selalu uji RLS dengan "View as role" sebelum membagikan.'],
   tugas: { judul: 'Publish & RLS', desc: 'Publikasikan dashboard dan buat 2 role RLS (Manajer Jawa, Manajer Sumatera). Sertakan screenshot pengujian.', kriteria: ['Keberhasilan deployment (50%)', 'Ketepatan konfigurasi RLS (50%)'] } },
 
-{ n: 14, week: 15, title: 'Proyek End-to-End & Data Storytelling', sub: 'Reviu alur BI, narasi untuk direksi, finalisasi dashboard, peer review',
+{ n: 16, week: 15, title: 'Proyek End-to-End & Data Storytelling', sub: 'Reviu alur BI, narasi untuk direksi, finalisasi dashboard, peer review',
   goal: 'Mahasiswa mampu mengintegrasikan seluruh materi pembelajaran ke dalam satu proyek analisis data komprehensif.',
   cpmk: ['CPMK-4', 'CPMK-5'], ref: 'Sherman & Wexler (seluruh bab terkait)',
   topics: ['Reviu alur BI end-to-end', 'Data storytelling untuk direksi', 'Finishing estetika laporan'],
-  agT: ag([[5, 'Pemantik', 'Dashboard bagus, tapi apa pesannya?'], [10, 'Peta alur end-to-end', 'Reviu 13 pertemuan dalam satu peta'], [15, 'Kanvas storytelling', 'Susun Big Idea, konteks, konflik, resolusi'], [12, 'Audit dashboard', 'Penilaian dengan rubrik interaktif'], [3, 'Persiapan UAS', 'Format presentasi dan penilaian']]),
+  agT: ag([[5, 'Pemantik', 'Dashboard bagus, tapi apa pesannya?'], [10, 'Peta alur end-to-end', 'Reviu 14 pertemuan terisi dalam satu peta'], [15, 'Kanvas storytelling', 'Susun Big Idea, konteks, konflik, resolusi'], [12, 'Audit dashboard', 'Penilaian dengan rubrik interaktif'], [3, 'Persiapan UAS', 'Format presentasi dan penilaian']]),
   agP: ag([[5, 'Persiapan', 'Buka proyek kelompok'], [25, 'Finalisasi dashboard', 'Rapikan model, measure, visual'], [20, 'Optimasi interaktivitas', 'Filter, drill, navigasi'], [20, 'Peer review', 'Silang kelompok memakai rubrik'], [20, 'Skrip presentasi', 'Alur 7 menit dengan Big Idea'], [5, 'Latihan presentasi', 'Latihan singkat'], [5, 'Penutup', 'Rencana perbaikan']]),
   summary: ['Satu dashboard, satu pesan utama (Big Idea).', 'Story arc: konteks → konflik → resolusi → ajakan bertindak.', 'Uji dengan audiens nyata: apa yang terbaca dalam 5 detik?', 'UAS menilai kebenaran teknis, kualitas visual, dan komunikasi.'],
   tugas: { judul: 'Persiapan Presentasi UAS', desc: 'Finalisasi dashboard komprehensif, skrip presentasi 7 menit, dan lembar perbaikan hasil peer review.', kriteria: ['Kelengkapan fitur dashboard komprehensif (50%)', 'Kemampuan mengomunikasikan temuan data (50%)'] } }
