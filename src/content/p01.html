@@ -182,15 +182,26 @@ function $$(s) { return BI.$$(s); }
 /* Praktik */
 BI.dlButton('#dl', 'Unduh data penjualan', 'data_penjualan.csv', () => BI.data.sales(600));
 BI.steps('#steps', [
-  { t: 'Siapkan lingkungan', tm: '10\'', b: 'Buka Power BI Desktop (login opsional). Simpan file kosong sebagai <code>P01_NamaAnda.pbix</code>. Letakkan CSV di folder yang mudah ditemukan.' },
-  { t: 'Tur interface', tm: '15\'', b: 'Pindah antara Report, Data, Model view. Buka <b>Home → Get data</b> untuk melihat daftar konektor. Ambil screenshot tiap view.' },
-  { t: 'Impor CSV', tm: '20\'', b: '<b>Home → Get data → Text/CSV</b> → pilih <code>data_penjualan.csv</code> → periksa pratinjau (delimiter koma, UTF-8) → <b>Load</b>. Cek di Data view: 600 baris.' },
-  { t: 'Visual 1 – Kartu', tm: '8\'', b: 'Pilih visual <b>Card</b>, seret <code>Pendapatan</code> (Sum). Format angka menjadi mata uang/ringkas.' },
-  { t: 'Visual 2 – Bar per kategori', tm: '8\'', b: 'Clustered bar: Axis = <code>Kategori</code>, Values = <code>Pendapatan</code>. Urutkan menurun.' },
-  { t: 'Visual 3 – Tren bulanan', tm: '9\'', b: 'Line chart: Axis = <code>Tanggal</code> (hierarki → turun ke Bulan), Values = <code>Pendapatan</code>.' },
-  { t: 'Eksplorasi', tm: '15\'', b: 'Klik batang kategori dan perhatikan visual lain ikut menyorot. Coba filter pane, tooltip, dan tema (View → Themes).' },
-  { t: 'Simpan & kumpulkan', tm: '10\'', b: 'Simpan file, kumpulkan .pbix dan 4 screenshot sesuai instruksi dosen.' }
+  { t: 'Siapkan lingkungan', tm: '10\'', b: 'Buka Power BI Desktop (login opsional), lalu pilih <b>Blank report</b>. Letakkan CSV di folder yang mudah ditemukan. File disimpan sebagai <code>P01_NamaAnda.pbix</code> pada langkah terakhir atau langsung dengan <b>Ctrl+S</b>.' },
+  { t: 'Tur interface', tm: '15\'', b: `Pindah antara Report, Table, dan Model view lewat ikon di sisi kiri. Buka <b>Home → Get data</b> untuk melihat daftar konektor. Ambil screenshot tiap view.
+<figure class="shot sm"><img src="img/p01/h01.jpg" alt="Menu Get data"><figcaption><b>Gambar 1.</b> <b>Get data</b> (kotak 1) menampilkan konektor; <b>Text/CSV</b> (kotak 2) dipakai pada langkah berikutnya.</figcaption></figure>` },
+  { t: 'Impor CSV', tm: '20\'', b: `<b>Home → Get data → Text/CSV</b> → pilih <code>data_penjualan.csv</code>.
+<figure class="shot"><img src="img/p01/h02.jpg" alt="Pratinjau CSV"><figcaption><b>Gambar 2.</b> Periksa File Origin UTF-8 dan Delimiter Comma (kotak 1), lalu <b>Load</b> (kotak 2).</figcaption></figure>
+<p>Buka <b>Table view</b> untuk memeriksa jumlah baris.</p>
+<figure class="shot"><img src="img/p01/h03.jpg" alt="Table view 600 baris"><figcaption><b>Gambar 3.</b> Ikon Table view (kotak 1). Keterangan di kiri bawah harus menunjukkan <b>600 rows</b> (kotak 2).</figcaption></figure>
+<figure class="shot sm"><img src="img/p01/h04.jpg" alt="Model view"><figcaption><b>Gambar 4.</b> <b>Model view</b> (kotak 1) menampilkan tabel dan kolomnya (kotak 2). Baru ada satu tabel, jadi belum ada relasi.</figcaption></figure>` },
+  { t: 'Visual 1 – Kartu', tm: '8\'', b: `Kembali ke Report view. Centang <code>Pendapatan</code>, lalu pilih visual <b>Card</b>.
+<figure class="shot"><img src="img/p01/h05.jpg" alt="Membuat kartu"><figcaption><b>Gambar 5.</b> Centang Pendapatan (kotak 1), pilih Card (kotak 2), hasilnya kartu total (kotak 3).</figcaption></figure>` },
+  { t: 'Visual 2 – Bar per kategori', tm: '8\'', b: `Klik area kosong kanvas, centang <code>Pendapatan</code> dan <code>Kategori</code>, lalu pilih <b>Clustered bar chart</b>. Urutan otomatis menurun.
+<figure class="shot"><img src="img/p01/h06.jpg" alt="Membuat bar chart"><figcaption><b>Gambar 6.</b> Centang dua kolom (kotak 1), pilih Clustered bar (kotak 2); pastikan Y-axis = Kategori dan X-axis = Sum of Pendapatan (kotak 3).</figcaption></figure>` },
+  { t: 'Visual 3 – Tren bulanan', tm: '9\'', b: `Klik area kosong, centang <code>Pendapatan</code>, pilih <b>Line chart</b>, lalu centang <code>Tanggal</code>. Di X-axis hapus <i>Quarter</i> dan <i>Day</i> sehingga tersisa Year dan Month. Bila sumbu masih per tahun, klik ikon <b>Expand all down one level</b> di atas visual.
+<figure class="shot sm"><img src="img/p01/h07.jpg" alt="Tiga visual"><figcaption><b>Gambar 7.</b> Hasil akhir: kartu (kotak 1), bar per kategori (kotak 2), dan tren per bulan (kotak 3).</figcaption></figure>` },
+  { t: 'Eksplorasi', tm: '15\'', b: `Klik batang kategori dan perhatikan visual lain ikut berubah. Klik lagi untuk membatalkan. Coba filter pane, tooltip, dan tema.
+<figure class="shot sm"><img src="img/p01/h08.jpg" alt="Klik silang"><figcaption><b>Gambar 8.</b> Batang Fashion diklik (kotak 1): kartu berubah dari 737M menjadi 91M (kotak 2) dan tren ikut tersaring.</figcaption></figure>
+<figure class="shot"><img src="img/p01/h09.jpg" alt="Menu tema"><figcaption><b>Gambar 9.</b> Tema ada di tab <b>Design</b> (kotak 1), pilih salah satu pada galeri (kotak 2).</figcaption></figure>` },
+  { t: 'Simpan & kumpulkan', tm: '10\'', b: 'Tekan <b>Ctrl+S</b>, beri nama <code>P01_NamaAnda.pbix</code>, lalu kumpulkan .pbix dan 4 screenshot sesuai instruksi dosen.' }
 ]);
+document.addEventListener('click', e => { const f = e.target.closest('figure.shot'); if (f) f.classList.toggle('zoom'); });
 BI.checklist('#chk', ['Power BI Desktop terbuka dan file tersimpan', 'Saya bisa menyebut fungsi panel Fields dan Visualizations', 'CSV berhasil dimuat (600 baris)', 'Kartu total pendapatan dibuat', 'Bar kategori dan line bulanan dibuat', 'Saya mencoba klik silang antar visual', 'File .pbix dan screenshot dikumpulkan'], 'p1');
 
 BI.quiz('#quiz', [

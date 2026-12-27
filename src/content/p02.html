@@ -161,13 +161,33 @@ dl.append(h('button', { class: 'btn pri', onclick: () => BI.download('penjualan.
   h('button', { class: 'btn pri', onclick: () => BI.download('pelanggan.csv', star.dimPelanggan) }, 'pelanggan.csv'),
   h('button', { class: 'btn', onclick: () => BI.downloadText('toko_online.sql', BI.sqlDump({ pelanggan: star.dimPelanggan, produk: star.dimProduk })) }, 'toko_online.sql'));
 BI.steps('#steps', [
-  { t: 'Siapkan sumber', tm: '10\'', b: 'Simpan <code>penjualan.csv</code>. Buka <code>produk.csv</code> di Excel → Save As <code>produk.xlsx</code>. Jalankan <code>toko_online.sql</code> di SQLite/MySQL (atau minta dosen menyediakan server lab).' },
-  { t: 'Extract CSV', tm: '20\'', b: '<b>Get data → Text/CSV</b> → pilih <code>penjualan.csv</code>. Periksa pratinjau: Delimiter = Comma, File Origin = 65001 UTF-8. Klik <b>Transform Data</b> (bukan Load) agar bisa memeriksa tipe data di Power Query.' },
-  { t: 'Extract Excel', tm: '20\'', b: '<b>Get data → Excel workbook</b> → pilih sheet <i>produk</i> → Transform Data → <b>Use First Row as Headers</b> bila perlu.' },
-  { t: 'Extract database', tm: '20\'', b: '<b>Get data → Database</b> (SQL Server/MySQL/ODBC SQLite). Masukkan server &amp; database, pilih tabel <code>pelanggan</code>. Pilih mode <b>Import</b>.' },
-  { t: 'Load & verifikasi', tm: '15\'', b: '<b>Close &amp; Apply</b>. Di Data view cek jumlah baris: penjualan 600, produk 16, pelanggan sesuai SQL. Buat visual Card <i>Count of OrderID</i> untuk membuktikan 600.' },
-  { t: 'Simulator & dokumentasi', tm: '15\'', b: 'Selesaikan simulator error di atas, lalu tulis catatan: sumber, metode koneksi, jumlah baris, masalah yang muncul.' }
+  { t: 'Siapkan sumber', tm: '10\'', b: `Simpan <code>penjualan.csv</code>. Buka <code>produk.csv</code> di Excel → <b>Save As</b> <code>produk.xlsx</code>. Untuk database, jalankan Laragon lalu buka HeidiSQL:
+<figure class="shot"><img src="img/p02/h12.jpg" alt="Klik Start All (kotak 1)."><figcaption><b>Gambar 1.</b> Klik <b>Start All</b> (kotak 1).</figcaption></figure>
+<figure class="shot"><img src="img/p02/h13.jpg" alt="Apache dan MySQL berstatus started (kotak 1). Klik Database "><figcaption><b>Gambar 2.</b> Apache dan MySQL berstatus <i>started</i> (kotak 1). Klik <b>Database</b> (kotak 2).</figcaption></figure>
+<figure class="shot"><img src="img/p02/h14.jpg" alt="Pilih Laragon.MySQL (kotak 1), lalu Open (kotak 2)."><figcaption><b>Gambar 3.</b> Pilih <b>Laragon.MySQL</b> (kotak 1), lalu <b>Open</b> (kotak 2).</figcaption></figure>
+<p>Buka tab query baru (<b>Ctrl+T</b>), ketik perintah berikut, lalu tekan <b>F9</b>. Setelah itu tekan <b>F5</b> dan klik database <code>toko_online</code> di panel kiri.</p>
+<pre><code>CREATE DATABASE toko_online;</code></pre>
+<figure class="shot sm"><img src="img/p02/h15.jpg" alt="Menu File (kotak 1) → Run SQL file (kotak 2), pilih toko_onl"><figcaption><b>Gambar 4.</b> Menu <b>File</b> (kotak 1) → <b>Run SQL file</b> (kotak 2), pilih <code>toko_online.sql</code> dengan encoding UTF-8. Database <code>toko_online</code> harus sedang dipilih.</figcaption></figure>
+<div class="tip"><b>Perhatikan:</b> skrip diawali <code>DROP TABLE IF EXISTS</code> untuk tabel <code>pelanggan</code> dan <code>produk</code>. Jalankan hanya pada database latihan yang baru dibuat.</div>` },
+  { t: 'Extract CSV', tm: '20\'', b: `<b>Get data → Text/CSV</b> → pilih <code>penjualan.csv</code>.
+<figure class="shot"><img src="img/p02/h01.jpg" alt="Periksa File Origin 65001 UTF-8 dan Delimiter Comma (kotak 1"><figcaption><b>Gambar 5.</b> Periksa File Origin 65001 UTF-8 dan Delimiter Comma (kotak 1), lalu klik <b>Transform Data</b>, bukan Load (kotak 2).</figcaption></figure>
+<figure class="shot"><img src="img/p02/h02.jpg" alt="Power Query Editor: kueri penjualan (kotak 1), Applied Steps"><figcaption><b>Gambar 6.</b> Power Query Editor: kueri <i>penjualan</i> (kotak 1), Applied Steps (kotak 2), dan jumlah 11 kolom, 600 baris (kotak 3).</figcaption></figure>` },
+  { t: 'Extract Excel', tm: '20\'', b: `Tetap di Power Query Editor: <b>Home → New Source → Excel Workbook</b> → pilih <code>produk.xlsx</code>. Bila baris pertama belum menjadi judul kolom, klik <b>Use First Row as Headers</b>.
+<figure class="shot sm"><img src="img/p02/h03.jpg" alt="New Source (kotak 1) → Excel Workbook (kotak 2)."><figcaption><b>Gambar 7.</b> <b>New Source</b> (kotak 1) → <b>Excel Workbook</b> (kotak 2).</figcaption></figure>
+<figure class="shot sm"><img src="img/p02/h04.jpg" alt="Centang sheet produk (kotak 1), lalu OK (kotak 2)."><figcaption><b>Gambar 8.</b> Centang sheet <i>produk</i> (kotak 1), lalu <b>OK</b> (kotak 2).</figcaption></figure>` },
+  { t: 'Extract database', tm: '20\'', b: `<b>New Source → More → MySQL database</b>. Bila Power BI meminta komponen tambahan, pasang <b>MySQL Connector/NET</b> lalu buka ulang Power BI.
+<figure class="shot sm"><img src="img/p02/h05.jpg" alt="Pilih MySQL database (kotak 1), lalu Connect (kotak 2)."><figcaption><b>Gambar 9.</b> Pilih <b>MySQL database</b> (kotak 1), lalu <b>Connect</b> (kotak 2).</figcaption></figure>
+<figure class="shot sm"><img src="img/p02/h06.jpg" alt="Server localhost, database toko_online (kotak 1), lalu OK (k"><figcaption><b>Gambar 10.</b> Server <code>localhost</code>, database <code>toko_online</code> (kotak 1), lalu <b>OK</b> (kotak 2). Bila diminta login, pilih tab <b>Database</b>, user <code>root</code> tanpa kata sandi.</figcaption></figure>
+<figure class="shot sm"><img src="img/p02/h07.jpg" alt="Centang toko_online.pelanggan saja (kotak 1), lalu OK (kotak"><figcaption><b>Gambar 11.</b> Centang <code>toko_online.pelanggan</code> saja (kotak 1), lalu <b>OK</b> (kotak 2).</figcaption></figure>` },
+  { t: 'Load & verifikasi', tm: '15\'', b: `<figure class="shot"><img src="img/p02/h08.jpg" alt="Tiga kueri sudah ada (kotak 2). Klik Close & Apply (kotak 1)"><figcaption><b>Gambar 12.</b> Tiga kueri sudah ada (kotak 2). Klik <b>Close & Apply</b> (kotak 1).</figcaption></figure>
+<p>Buka <b>Model view</b>. Power BI biasanya mendeteksi dua relasi otomatis.</p>
+<figure class="shot"><img src="img/p02/h09.jpg" alt="Tabel pelanggan (kotak 1), penjualan (kotak 2), dan produk ("><figcaption><b>Gambar 13.</b> Tabel pelanggan (kotak 1), penjualan (kotak 2), dan produk (kotak 3) terhubung.</figcaption></figure>
+<p>Kembali ke Report view. Centang <code>OrderID</code> dari tabel penjualan sehingga muncul tabel, ubah agregasinya menjadi Count, lalu ganti visualnya menjadi <b>Card</b>.</p>
+<figure class="shot sm"><img src="img/p02/h10.jpg" alt="Buka panah pada kolom OrderID (kotak 1), pilih Count (kotak "><figcaption><b>Gambar 14.</b> Buka panah pada kolom OrderID (kotak 1), pilih <b>Count</b> (kotak 2).</figcaption></figure>
+<figure class="shot sm"><img src="img/p02/h11.jpg" alt="Kartu menunjukkan 600, sama dengan jumlah baris sumber (kota"><figcaption><b>Gambar 15.</b> Kartu menunjukkan <b>600</b>, sama dengan jumlah baris sumber (kotak 1).</figcaption></figure>` },
+  { t: 'Simulator & dokumentasi', tm: '15\'', b: 'Selesaikan simulator error di bawah, lalu tulis catatan: sumber, metode koneksi, jumlah baris, masalah yang muncul. Simpan sebagai <code>P02_NamaAnda.pbix</code>.' }
 ]);
+document.addEventListener('click', e => { const f = e.target.closest('figure.shot'); if (f) f.classList.toggle('zoom'); });
 BI.checklist('#chk', ['CSV termuat; delimiter &amp; encoding benar', 'Excel termuat; header benar', 'Tabel database termuat (Import)', 'Jumlah baris = sumber (600 / 16 / sesuai SQL)', 'Tidak ada error di Query Settings', 'Catatan rekonsiliasi dibuat'], 'p2');
 
 /* Simulator error */

@@ -132,11 +132,23 @@ bsim();
 /* Praktik */
 BI.dlButton('#dl', 'Unduh data marketing', 'data_marketing.csv', () => BI.data.marketing(11));
 BI.steps('#steps', [
-  { t: 'Muat & periksa', tm: '5\'', b: 'Muat CSV; tipe data angka; urutkan Bulan memakai kolom <code>BulanNo</code> (Sort by column).' },
-  { t: 'Measure marketing', tm: '20\'', b: 'Buat 7 measure pada kotak di atas. Cek ROAS per saluran manual untuk 1 saluran.' },
-  { t: 'Funnel chart', tm: '20\'', b: 'Buat tabel kecil (Enter data) Tahap &amp; Nilai: Impresi, Klik, Order — atau unpivot kolom. Visual Funnel; tampilkan % dari tahap sebelumnya di tooltip.' },
-  { t: 'Perbandingan saluran', tm: '20\'', b: 'Bar ROI terurut (warna kondisional: &lt;0 merah). Scatter Biaya vs Pendapatan, Size = Order, Legend = Channel.' },
-  { t: 'Layout & kondisional', tm: '20\'', b: 'Tambah slicer Bulan. Conditional formatting CAC pada tabel. Judul berupa insight.' },
+  { t: 'Muat & periksa', tm: '5\'', b: `Muat CSV; tipe data angka; ganti nama tabel <code>data_marketing</code> menjadi <code>Marketing</code> (rumus measure memakai nama itu); urutkan Bulan memakai kolom <code>BulanNo</code> (Sort by column).
+<figure class="shot sm"><img src="img/p10/h01.jpg" alt="Klik kanan tabel → Rename (kotak 1) → Marketing."><figcaption><b>Gambar 1.</b> Klik kanan tabel → <b>Rename</b> (kotak 1) → <code>Marketing</code>.</figcaption></figure>
+<figure class="shot"><img src="img/p10/h02.jpg" alt="Di Table view, klik kolom Bulan (kotak 1) → Sort by column ("><figcaption><b>Gambar 2.</b> Di Table view, klik kolom Bulan (kotak 1) → <b>Sort by column</b> (kotak 2) → <b>BulanNo</b> (kotak 3).</figcaption></figure>` },
+  { t: 'Measure marketing', tm: '20\'', b: `Buat 7 measure pada kotak di atas, lalu set format CTR, CVR, dan ROI menjadi persentase. Cek ROAS per saluran manual untuk 1 saluran.
+<br><figure class="shot"><img src="img/p10/h03.jpg" alt="New measure (kotak 1), ketik rumus di formula bar lalu Enter"><figcaption><b>Gambar 3.</b> <b>New measure</b> (kotak 1), ketik rumus di formula bar lalu Enter (kotak 2). Tujuh measure muncul di daftar kolom (kotak 3).</figcaption></figure>` },
+  { t: 'Funnel chart', tm: '20\'', b: `Visual Funnel: centang Impresi, Klik, dan Order sehingga ketiganya masuk ke Values (Category dikosongkan). Persentase di bawah grafik adalah tahap terakhir dibanding tahap pertama. Alternatif: buat tabel Tahap &amp; Nilai lewat Enter data.
+<br><figure class="shot sm"><img src="img/p10/h04.jpg" alt="Funnel dengan tiga nilai: Impresi, Klik, Order."><figcaption><b>Gambar 4.</b> Funnel dengan tiga nilai: Impresi, Klik, Order.</figcaption></figure>` },
+  { t: 'Perbandingan saluran', tm: '20\'', b: `Bar ROI terurut (warna kondisional: &lt;0 merah). Scatter Biaya vs Pendapatan, Values = Channel, Size = Order (masukkan Channel ke Legend juga bila ingin warnanya berbeda).
+<p><b>Warna kondisional bar ROI:</b></p>
+<figure class="shot sm"><img src="img/p10/h05.jpg" alt="Format visual → Bars (kotak 1) → tombol fx di bagian Color ("><figcaption><b>Gambar 5.</b> Format visual → <b>Bars</b> (kotak 1) → tombol <b>fx</b> di bagian Color (kotak 2).</figcaption></figure>
+<figure class="shot"><img src="img/p10/h06.jpg" alt="Field = ROI (kotak 1); aturan: nilai ≥ -100 dan &lt; 0 (tipe"><figcaption><b>Gambar 6.</b> Field = ROI (kotak 1); aturan: nilai ≥ -100 dan &lt; 0 (tipe Number) berwarna merah (kotak 2) → <b>OK</b> (kotak 3).</figcaption></figure>
+<figure class="shot sm"><img src="img/p10/h07.jpg" alt="Scatter: Channel di Values (kotak 1), Biaya dan Pendapatan d"><figcaption><b>Gambar 7.</b> Scatter: Channel di Values (kotak 1), Biaya dan Pendapatan di sumbu (kotak 2), Order di Size (kotak 3).</figcaption></figure>` },
+  { t: 'Layout & kondisional', tm: '20\'', b: `Tambah slicer Bulan dan kartu ROAS, ROI, CAC. Conditional formatting CAC pada tabel. Judul berupa insight.
+<p><b>CAC pada tabel</b> (makin kecil makin baik, jadi nilai tinggi yang diberi warna merah):</p>
+<figure class="shot sm"><img src="img/p10/h08.jpg" alt="Panah pada CAC → Conditional formatting (kotak 1) → Backgrou"><figcaption><b>Gambar 8.</b> Panah pada CAC → <b>Conditional formatting</b> (kotak 1) → <b>Background color</b> (kotak 2).</figcaption></figure>
+<figure class="shot"><img src="img/p10/h09.jpg" alt="Gradient: Minimum putih (kotak 1), Maximum merah muda (kotak"><figcaption><b>Gambar 9.</b> Gradient: Minimum putih (kotak 1), Maximum merah muda (kotak 2).</figcaption></figure>
+<figure class="shot"><img src="img/p10/h10.jpg" alt="Contoh susunan dashboard. Angka mengikuti data latihan; judu"><figcaption><b>Gambar 10.</b> Contoh susunan dashboard. Angka mengikuti data latihan; judul silakan ditulis dengan kalimat Anda sendiri.</figcaption></figure>` },
   { t: 'Rekomendasi realokasi', tm: '10\'', b: 'Gunakan simulator di tab Teori. Tulis rekomendasi: saluran yang dikurangi/ditambah dan alasan numerik.' },
   { t: 'Refleksi', tm: '5\'', b: 'Apa risiko memindahkan 20% anggaran ke saluran ROI tertinggi?' }
 ]);
@@ -150,4 +162,5 @@ BI.quiz('#quiz', [
   { q: 'Diminishing returns berarti…', o: ['Biaya 2× selalu menghasilkan 2×', 'Tambahan biaya memberi tambahan hasil yang makin kecil', 'Iklan tidak berguna', 'ROI selalu naik'], a: 1, e: 'Kurva respons melandai.' },
   { q: 'Saluran dengan ROI tertinggi belum tentu cocok ditambah anggaran karena…', o: ['Rugi', 'Skala/volume terbatas dan hasil menurun', 'Tidak ada data', 'Harga naik'], a: 1, e: 'Periksa kapasitas penyerapan.' }
 ]);
+document.addEventListener('click', e => { const f = e.target.closest('figure.shot'); if (f) f.classList.toggle('zoom'); });
 </script>

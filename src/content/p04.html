@@ -154,10 +154,19 @@ function dup() {
 const dl = $('#dl');
 [['penjualan_fakta.csv', star.fakta], ['dim_produk.csv', star.dimProduk], ['dim_pelanggan.csv', star.dimPelanggan], ['dim_wilayah.csv', star.dimWilayah], ['dim_tanggal.csv', star.dimTanggal]].forEach(([n, r]) => dl.append(h('button', { class: 'btn pri', onclick: () => BI.download(n, r) }, '' + n)));
 BI.steps('#steps', [
-  { t: 'Muat kelima tabel', tm: '5\'', b: 'Di file baru, matikan dulu relasi otomatis: File → Options and settings → Options → <i>CURRENT FILE: Data Load</i> → hilangkan centang <b>Autodetect new relationships after data is loaded</b>. Lalu Get data → Text/CSV untuk masing-masing. Pastikan tipe data kunci sama (Text untuk ID, Date untuk Tanggal).' },
+  { t: 'Muat kelima tabel', tm: '5\'', b: `Di file baru, matikan dulu relasi otomatis: File → Options and settings → Options → <i>CURRENT FILE: Data Load</i> → hilangkan centang <b>Autodetect new relationships after data is loaded</b>. Lalu Get data → Text/CSV untuk masing-masing. Pastikan tipe data kunci sama (Text untuk ID, Date untuk Tanggal).
+<figure class="shot"><img src="img/p04/h01.jpg" alt="Current File → Data Load (kotak 1), hilangkan centang Autode"><figcaption><b>Gambar 1.</b> Current File → <b>Data Load</b> (kotak 1), hilangkan centang Autodetect (kotak 2), <b>OK</b> (kotak 3).</figcaption></figure>
+<p><b>Periksa header.</b> <code>dim_pelanggan</code> dan <code>dim_wilayah</code> (semua kolomnya teks) bisa masuk sebagai <code>Column1, Column2, Column3</code>. Bila begitu: Transform data → pilih query → <b>Use First Row as Headers</b> → Close &amp; Apply.</p>
+<figure class="shot"><img src="img/p04/h02.jpg" alt="Judul kolom masih menjadi baris pertama (kotak 1); klik Use "><figcaption><b>Gambar 2.</b> Judul kolom masih menjadi baris pertama (kotak 1); klik <b>Use First Row as Headers</b> (kotak 2).</figcaption></figure>` },
   { t: 'Klasifikasi kolom', tm: '15\'', b: 'Isi lembar klasifikasi di bawah dan gambar sketsa star schema di kertas.' },
-  { t: 'Buat relasi di Model view', tm: '25\'', b: 'Seret <code>Dim_Produk[ProdukID]</code> → <code>Fakta[ProdukID]</code>. Ulangi untuk Pelanggan, Wilayah, Tanggal. Periksa bahwa kardinalitas <b>One to many (1:*)</b> dan arah filter <b>Single</b>.' },
-  { t: 'Uji propagasi filter', tm: '20\'', b: 'Report view: tabel/bar dengan <i>Kategori</i> (Dim_Produk), <i>Tahun</i> (Dim_Tanggal), <i>Sum of Pendapatan</i> (Fakta). Tambah slicer Wilayah dan Segmen; pastikan angka berubah.' },
+  { t: 'Buat relasi di Model view', tm: '25\'', b: `Seret <code>Dim_Produk[ProdukID]</code> → <code>Fakta[ProdukID]</code>. Ulangi untuk Pelanggan, Wilayah, Tanggal. Periksa bahwa kardinalitas <b>One to many (1:*)</b> dan arah filter <b>Single</b>.
+<p class="small">Cara lain selain menyeret: Home → <b>Manage relationships</b> → <b>New relationship</b>. Untuk dim_tanggal, klik sendiri kolom <code>Tanggal</code> di kedua pratinjau bila belum terpilih otomatis.</p>
+<figure class="shot sm"><img src="img/p04/h03.jpg" alt="From table dim_produk (kotak 1), To table penjualan_fakta (k"><figcaption><b>Gambar 3.</b> From table <code>dim_produk</code> (kotak 1), To table <code>penjualan_fakta</code> (kotak 2), cardinality One to many (kotak 3), <b>Save</b> (kotak 4).</figcaption></figure>
+<figure class="shot"><img src="img/p04/h04.jpg" alt="Model view setelah empat relasi 1:* dibuat: angka 1 di sisi "><figcaption><b>Gambar 4.</b> Model view setelah empat relasi 1:* dibuat: angka 1 di sisi dimensi, * di sisi fakta.</figcaption></figure>` },
+  { t: 'Uji propagasi filter', tm: '20\'', b: `Report view: tabel/bar dengan <i>Kategori</i> (Dim_Produk), <i>Tahun</i> (Dim_Tanggal), <i>Sum of Pendapatan</i> (Fakta). Tambah slicer Wilayah dan Segmen; pastikan angka berubah.
+<p><code>Tahun</code> bertipe angka sehingga otomatis dijumlahkan. Ubah menjadi <b>Don't summarize</b>.</p>
+<figure class="shot sm"><img src="img/p04/h05.jpg" alt="Panah pada field Sum of Tahun (kotak 1) → Don't summarize (k"><figcaption><b>Gambar 5.</b> Panah pada field <i>Sum of Tahun</i> (kotak 1) → <b>Don't summarize</b> (kotak 2).</figcaption></figure>
+<figure class="shot sm"><img src="img/p04/h06.jpg" alt="Slicer Wilayah = Jawa (kotak 2): angka tabel ikut berubah (k"><figcaption><b>Gambar 6.</b> Slicer Wilayah = Jawa (kotak 2): angka tabel ikut berubah (kotak 1). Tanpa filter, Total = 737.211.650.</figcaption></figure>` },
   { t: 'Dokumentasi', tm: '10\'', b: 'Screenshot Model view (semua garis 1:*) dan 1 visual lintas tabel; tulis 3 kalimat penjelasan.' }
 ]);
 /* Latihan lanjutan: dim_label_produk; Premium/Reguler membagi semua produk, Best Seller menumpuk di atasnya */
@@ -171,10 +180,14 @@ star.dimProduk.forEach(p => {
 });
 $('#m2m-dl').append(h('button', { class: 'btn pri', onclick: () => BI.download('dim_label_produk.csv', labelRows) }, 'dim_label_produk.csv'));
 BI.steps('#m2m-steps', [
-  { t: 'Muat dimensi label', b: 'Buka <code>P04_NamaAnda.pbix</code> → Get data → Text/CSV → <code>dim_label_produk.csv</code> → Load. Relasi otomatis sudah mati di file ini sejak langkah 1, jadi tabel masuk tanpa garis.' },
-  { t: 'Buat relasi many-to-many', b: 'Model view → seret <code>dim_label_produk[ProdukID]</code> → <code>penjualan_fakta[ProdukID]</code>. Power BI memberi peringatan dan memakai <b>Many to many (*:*)</b>, karena ProdukID berulang di kedua tabel. Cross-filter direction bawaannya <i>Both</i>: ubah menjadi <b>dim_label_produk filters penjualan_fakta</b> agar filter tetap satu arah dari dimensi ke fakta → Save.' },
-  { t: 'Visual per label', b: 'Report view → tabel baru: <i>Label</i> (dim_label_produk) + <i>Sum of Pendapatan</i>. Jumlahkan baris-barisnya: hasilnya <b>lebih besar dari Total</b>, tetapi Total tetap sama dengan total penjualan. Ini benar: produk Best Seller juga Premium atau Reguler, sehingga pendapatannya tampil di dua baris.' },
-  { t: 'Slicer label', b: 'Di halaman visual langkah 4, tambahkan slicer <i>Label</i>. Pilih <b>Best Seller</b>: tabel Kategori × Tahun hanya menampilkan pendapatan produk terlaris.' },
+  { t: 'Muat dimensi label', b: `Buka <code>P04_NamaAnda.pbix</code> → Get data → Text/CSV → <code>dim_label_produk.csv</code> → Load. Relasi otomatis sudah mati di file ini sejak langkah 1, jadi tabel masuk tanpa garis.
+<p>Seperti tadi, bila kolomnya terbaca <code>Column1, Column2</code>, gunakan Transform Data → <b>Use First Row as Headers</b>.</p>` },
+  { t: 'Buat relasi many-to-many', b: `Model view → seret <code>dim_label_produk[ProdukID]</code> → <code>penjualan_fakta[ProdukID]</code>. Power BI memberi peringatan dan memakai <b>Many to many (*:*)</b>, karena ProdukID berulang di kedua tabel. Cross-filter direction bawaannya <i>Both</i>: ubah menjadi <b>dim_label_produk filters penjualan_fakta</b> agar filter tetap satu arah dari dimensi ke fakta → Save.
+<figure class="shot sm"><img src="img/p04/h07.jpg" alt="Cardinality Many to many (kotak 1), pilih Single dari dim_la"><figcaption><b>Gambar 7.</b> Cardinality Many to many (kotak 1), pilih Single dari dim_label_produk (kotak 2); peringatan many-to-many (kotak 3) wajar.</figcaption></figure>` },
+  { t: 'Visual per label', b: `Report view → tabel baru: <i>Label</i> (dim_label_produk) + <i>Sum of Pendapatan</i>. Jumlahkan baris-barisnya: hasilnya <b>lebih besar dari Total</b>, tetapi Total tetap sama dengan total penjualan. Ini benar: produk Best Seller juga Premium atau Reguler, sehingga pendapatannya tampil di dua baris.
+<figure class="shot"><img src="img/p04/h08.jpg" alt="Baris per label (kotak 1) bila dijumlahkan lebih besar darip"><figcaption><b>Gambar 8.</b> Baris per label (kotak 1) bila dijumlahkan lebih besar daripada Total.</figcaption></figure>` },
+  { t: 'Slicer label', b: `Di halaman visual langkah 4, tambahkan slicer <i>Label</i>. Pilih <b>Best Seller</b>: tabel Kategori × Tahun hanya menampilkan pendapatan produk terlaris.
+<figure class="shot"><img src="img/p04/h09.jpg" alt="Pilih Best Seller (kotak 1): tabel Kategori × Tahun ikut ter"><figcaption><b>Gambar 9.</b> Pilih Best Seller (kotak 1): tabel Kategori × Tahun ikut terfilter (kotak 2).</figcaption></figure>` },
   { t: 'Jelaskan', b: 'Tulis 2 kalimat: mengapa relasi ini many-to-many, dan mengapa baris per label tidak boleh dijumlahkan untuk mendapatkan total.' }
 ]);
 const labRev = l => sum(star.fakta.filter(f => labelRows.some(r => r.ProdukID === f.ProdukID && r.Label === l)).map(f => f.Pendapatan));
@@ -194,4 +207,5 @@ BI.quiz('#quiz', [
   { q: 'Filter mengalir dari…', o: ['Fakta ke dimensi', 'Dimensi (sisi 1) ke fakta (sisi banyak)', 'Acak', 'Hanya visual'], a: 1, e: 'Arah default: single dari dimensi ke fakta.' },
   { q: 'Manfaat utama star schema:', o: ['Data lebih rapi, konsisten, dan cepat dianalisis', 'Menghilangkan kebutuhan ETL', 'Mengganti DAX', 'Menyembunyikan data'], a: 0, e: 'Struktur sederhana, tidak redundan.' }
 ]);
+document.addEventListener('click', e => { const f = e.target.closest('figure.shot'); if (f) f.classList.toggle('zoom'); });
 </script>
