@@ -578,11 +578,16 @@ const BI = (() => {
     c = prep(c);
     const rows = o.rows.length, cols = o.cols.length, W = 640, ml = 80, mt = 26, cw = (W - ml - 8) / cols, ch = o.cellH || 28, H = mt + rows * ch + 6;
     const svg = S('svg', { viewBox: `0 0 ${W} ${H}` }); c.append(svg);
-    const flat = o.matrix.flat(), mn = Math.min(...flat), mx = Math.max(...flat), color = o.color || 'var(--c1)';
+    const flat = o.matrix.flat(), num = flat.filter(v => v != null), mn = Math.min(...num), mx = Math.max(...num), color = o.color || 'var(--c1)';
     o.cols.forEach((l, j) => T(svg, ml + j * cw + cw / 2, mt - 8, l, { 'text-anchor': 'middle' }));
     o.rows.forEach((l, i) => {
       T(svg, ml - 8, mt + i * ch + ch / 2 + 4, l, { 'text-anchor': 'end' });
       o.matrix[i].forEach((v, j) => {
+        if (v == null) { // sel disembunyikan (mis. ambang privasi)
+          S('rect', { x: ml + j * cw + 1, y: mt + i * ch + 1, width: cw - 2, height: ch - 2, rx: 4, fill: 'var(--ink)', opacity: 0.06 }, svg);
+          if (o.show) T(svg, ml + j * cw + cw / 2, mt + i * ch + ch / 2 + 4, o.nullText || '–', { 'text-anchor': 'middle', style: 'fill:var(--ink);opacity:.6;font-size:10px' });
+          return;
+        }
         const t = mx === mn ? 0.5 : (v - mn) / (mx - mn);
         const r = S('rect', { x: ml + j * cw + 1, y: mt + i * ch + 1, width: cw - 2, height: ch - 2, rx: 4, fill: color, opacity: 0.08 + 0.92 * t }, svg);
         hover(r, () => `<b>${l} · ${o.cols[j]}</b><br>${(o.tipFmt || fmt)(v)}`);
@@ -837,7 +842,7 @@ const BI = (() => {
     let o = '-- Skrip contoh Bisnis Intelegent (kompatibel SQLite/MySQL)' + NL;
     Object.keys(tables).forEach(t => {
       const rows = tables[t], ks = Object.keys(rows[0]);
-      o += NL + 'DROP TABLE IF EXISTS ' + t + ';' + NL + 'CREATE TABLE ' + t + ' (' + ks.map(k => k + (typeof rows[0][k] === 'number' ? ' NUMERIC' : ' VARCHAR(100)')).join(', ') + ');' + NL;
+      o += NL + 'DROP TABLE IF EXISTS ' + t + ';' + NL + 'CREATE TABLE ' + t + ' (' + ks.map(k => k + (typeof rows[0][k] !== 'number' ? ' VARCHAR(100)' : rows.every(r => Number.isInteger(r[k])) ? ' INT' : ' DECIMAL(15,2)')).join(', ') + ');' + NL;
       rows.forEach(r => { o += 'INSERT INTO ' + t + ' VALUES (' + ks.map(k => typeof r[k] === 'number' ? r[k] : "'" + String(r[k]).replace(/'/g, "''") + "'").join(',') + ');' + NL; });
     }); return o;
   }

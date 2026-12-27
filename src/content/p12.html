@@ -35,13 +35,20 @@
  <div class="card">
   <p>Data HR sensitif. Dua praktik dasar: <b>agregasi minimum</b> (jangan tampilkan kelompok kurang dari 5 orang) dan <b>akses berdasarkan peran</b> (RLS, Pertemuan 15). Coba filter di bawah.</p>
   <div class="controls" id="pv-ctl"></div>
-  <div class="grid2"><div id="pv-out" class="callout"></div><div><label class="small"><input type="checkbox" id="pv-mask" checked> Terapkan ambang minimum (n &lt; 5 disembunyikan)</label><div id="pv-tbl"></div></div></div>
+  <div class="grid2"><div id="pv-out" class="callout"></div><div><label class="small"><input type="checkbox" id="pv-mask" checked> Terapkan ambang minimum (n &lt; 5 disembunyikan)</label><p class="small muted">Ringkasan per departemen untuk filter di atas, tanpa baris per orang.</p><div id="pv-tbl"></div></div></div>
  </div>
 </section>
 
 <section class="pane" id="praktik">
  <div class="callout ok"><b class="t">Output</b><code>P12_HRDashboard.pbix</code> (1 halaman utama + catatan etika) dan 3 rekomendasi retensi berbasis data.</div>
- <div class="card"><h3>Dataset</h3><p class="small">320 karyawan fiktif (tanpa nama). Kolom: ID, Departemen, Gender, Usia, MasaKerjaTahun, Gaji, KehadiranPct, SkorKinerja, Status, AlasanKeluar.</p><div id="dl"></div></div>
+ <div class="card"><h3>Dataset: dua sumber yang wajib digabung</h3>
+  <p class="small">320 karyawan fiktif (tanpa nama). Data HR jarang berada di satu tempat, jadi praktikum ini memakai dua sumber yang terhubung lewat kolom <code>ID</code>. Tanpa salah satunya, dashboard tidak bisa diselesaikan.</p>
+  <div class="tblwrap"><table class="tbl"><thead><tr><th>Sumber</th><th>Peran</th><th>Kolom</th></tr></thead><tbody>
+   <tr><td><code>data_hr.sql</code> → database <code>bi_hr</code>, tabel <code>karyawan</code></td><td>Data induk karyawan (sistem HR)</td><td>ID, Departemen, Gender, Usia, MasaKerjaTahun, Gaji, Status</td></tr>
+   <tr><td><code>kinerja_hr.csv</code></td><td>Ekspor absensi, penilaian, dan wawancara keluar</td><td>ID, KehadiranPct, SkorKinerja, AlasanKeluar</td></tr>
+  </tbody></table></div>
+  <div id="dl"></div>
+ </div>
  <div class="card"><h3>Langkah kerja</h3><div id="steps"></div></div>
  <div class="card"><h3>Measure HR</h3><pre><code>Headcount Total = COUNTROWS ( HR )
 Karyawan Aktif = CALCULATE ( [Headcount Total], HR[Status] = "Aktif" )
@@ -53,9 +60,25 @@ Rata-rata Kehadiran = AVERAGE ( HR[KehadiranPct] ) / 100
 Kelompok Usia (calculated column) =
 SWITCH ( TRUE (),
   HR[Usia] &lt; 25, "&lt;25",
-  HR[Usia] &lt; 35, "25–34",
-  HR[Usia] &lt; 45, "35–44",
-  "45+" )</code></pre></div>
+  HR[Usia] &lt; 35, "25-34",
+  HR[Usia] &lt; 45, "35-44",
+  "45+" )
+
+Urutan Usia (calculated column) =
+SWITCH ( TRUE (), HR[Usia] &lt; 25, 1, HR[Usia] &lt; 35, 2, HR[Usia] &lt; 45, 3, 4 )
+
+Kelompok Masa Kerja (calculated column) =
+SWITCH ( TRUE (),
+  HR[MasaKerjaTahun] &lt; 1, "&lt;1 th",
+  HR[MasaKerjaTahun] &lt; 2, "1-2 th",
+  HR[MasaKerjaTahun] &lt; 5, "2-5 th",
+  "5+ th" )
+
+Urutan Masa Kerja (calculated column) =
+SWITCH ( TRUE (), HR[MasaKerjaTahun] &lt; 1, 1, HR[MasaKerjaTahun] &lt; 2, 2, HR[MasaKerjaTahun] &lt; 5, 3, 4 )
+
+Attrition % Aman (measure ambang privasi) =
+IF ( [Headcount Total] &gt;= 5, [Attrition %] )</code></pre></div>
  <div class="card"><h3>Template rekomendasi retensi</h3><div id="rec"></div><div id="rec-out" class="callout ok"></div></div>
  <div class="card"><h3>Checklist</h3><div id="chk"></div></div>
  <div class="callout"><b class="t">Padanan Tableau</b>Binning: klik kanan Usia → Create → Bins (size 5). Parameter untuk ambang minimum; filter pada <code>COUNTD([ID]) &gt;= 5</code>.</div>
@@ -106,7 +129,7 @@ hr();
 
 /* 3. pola */
 const rate = (rows) => rows.length ? rows.filter(r => r.Status === 'Keluar').length / rows.length : 0;
-BI.heat('#hm', { rows: DEP, cols: BK, matrix: DEP.map(d => BK.map(b => rate(HR.filter(r => r.Departemen === d && bucket(r.MasaKerjaTahun) === b)))), show: true, fmt: v => (v * 100).toFixed(0) + '%', tipFmt: v => pct(v), color: 'var(--c4)', cellH: 30 });
+BI.heat('#hm', { rows: DEP, cols: BK, matrix: DEP.map(d => BK.map(b => { const c = HR.filter(r => r.Departemen === d && bucket(r.MasaKerjaTahun) === b); return c.length < 5 ? null : rate(c); })), nullText: 'n<5', show: true, fmt: v => (v * 100).toFixed(0) + '%', tipFmt: v => pct(v), color: 'var(--c4)', cellH: 30 });
 BI.scatter('#sc', { points: HR.map(r => ({ x: r.KehadiranPct, y: r.SkorKinerja + (Math.sin(r.Gaji) * 0.15), g: r.Status, label: r.ID })), groupColors: { Aktif: 'var(--c1)', Keluar: 'var(--c4)' }, xLabel: 'Kehadiran %', yLabel: 'Skor kinerja', yZero: false, xFmt: v => v, yFmt: v => v.toFixed(0), r: 4, height: 280 });
 const byB = BK.map(b => rate(HR.filter(r => bucket(r.MasaKerjaTahun) === b))), u2 = rate(HR.filter(r => r.MasaKerjaTahun < 2)), lowAtt = rate(HR.filter(r => r.KehadiranPct < 85)), hiAtt = rate(HR.filter(r => r.KehadiranPct >= 85));
 $('#pat-txt').innerHTML = `<b class="t">Temuan awal</b>Attrition memuncak pada masa kerja <b>1–2 tahun (${pct(byB[1])})</b>, bukan pada tahun pertama (${pct(byB[0])}); gabungan kelompok &lt;2 tahun mencapai <b>${pct(u2)}</b> vs <b>${pct(byB[3])}</b> pada 5+ tahun. Karyawan dengan kehadiran &lt;85% keluar <b>${pct(lowAtt)}</b> vs <b>${pct(hiAtt)}</b>. Prioritaskan retensi pada <b>dua tahun pertama</b> — bukan hanya onboarding — dan pantau tren kehadiran sebagai sinyal dini.`;
@@ -122,12 +145,18 @@ function pvr() {
   const rows = HR.filter(r => (!pv.d || r.Departemen === pv.d) && (!pv.a || ag(r.Usia) === pv.a) && (!pv.g || r.Gender === pv.g));
   const hide = $('#pv-mask').checked && rows.length < 5;
   $('#pv-out').innerHTML = hide ? `<b class="t">Disembunyikan</b>Kelompok ini hanya ${rows.length} orang (&lt;5). Menampilkan rata-rata gaji/kinerja dapat mengungkap identitas individu.` : `<b class="t">Kelompok: ${rows.length} orang</b>Rata-rata gaji: <b>${rows.length ? rp(avg(rows.map(r => r.Gaji))) : '-'}</b><br>Attrition: <b>${pct(rate(rows))}</b>${rows.length < 5 ? '<br><span class="chip bad">⚠ kelompok kecil, risiko identifikasi</span>' : ''}`;
-  BI.table('#pv-tbl', { cols: [{ k: 'ID', l: 'ID' }, { k: 'Departemen', l: 'Dept' }, { k: 'Usia', l: 'Usia', r: 1 }, { k: 'Gaji', l: 'Gaji', r: 1, f: v => (hide ? '•••' : fmt(v)) }], rows: hide ? [] : rows, limit: 8, maxH: 200, sort: false });
+  const mask = $('#pv-mask').checked, small = r => mask && r.n < 5;
+  const grp = DEP.map(d => { const c = rows.filter(r => r.Departemen === d); return { dep: d, n: c.length, gaji: c.length ? avg(c.map(r => r.Gaji)) : 0, att: rate(c) }; }).filter(r => r.n);
+  BI.table('#pv-tbl', { cols: [{ k: 'dep', l: 'Dept' }, { k: 'n', l: 'Orang', r: 1, f: (v, r) => (small(r) ? '<5' : fmt(v)) }, { k: 'gaji', l: 'Rata-rata gaji', r: 1, f: (v, r) => (small(r) ? '•••' : rp(v)) }, { k: 'att', l: 'Attrition', r: 1, f: (v, r) => (small(r) ? '•••' : pct(v)) }], rows: grp, maxH: 260, sort: false });
 }
 pvr();
 
 /* Praktik */
-BI.dlButton('#dl', 'Unduh data HR', 'data_hr.csv', () => BI.data.hr(320, 5));
+const hrPick = ks => BI.data.hr(320, 5).map(r => Object.fromEntries(ks.map(k => [k, r[k]])));
+$('#dl').append(
+  h('button', { class: 'btn pri', onclick: () => BI.downloadText('data_hr.sql', 'CREATE DATABASE IF NOT EXISTS bi_hr;\nUSE bi_hr;\n' + BI.sqlDump({ karyawan: hrPick(['ID', 'Departemen', 'Gender', 'Usia', 'MasaKerjaTahun', 'Gaji', 'Status']) })) }, 'Unduh data_hr.sql'),
+  ' ',
+  h('button', { class: 'btn pri', onclick: () => BI.download('kinerja_hr.csv', hrPick(['ID', 'KehadiranPct', 'SkorKinerja', 'AlasanKeluar'])) }, 'Unduh kinerja_hr.csv'));
 /* Langkah kerja bergambar: screenshot diambil langsung dari Power BI Desktop saat mengerjakan praktikum ini */
 let figN = 0; // nomor gambar otomatis berurutan
 const fig = (n, img, cap, sm) => `<figure class="shot${sm ? ' sm' : ''}">${img}<figcaption><b>Gambar ${++figN}.</b> ${cap}</figcaption></figure>`;
@@ -135,17 +164,58 @@ const tip = t => `<div class="tip"><b>Perhatikan:</b> ${t}</div>`;
 document.addEventListener('click', e => { const f = e.target.closest('figure.shot'); if (f) f.classList.toggle('zoom'); });
 $('#steps').classList.add('guide');
 BI.steps('#steps', [
-  { t: 'Muat data HR ke Power BI Desktop (10\')', b: `
-<p>Unduh <code>data_hr.csv</code> dari tombol di atas, lalu buka Power BI Desktop pada laporan kosong.</p>
-<ol class="sub"><li>Tab <b>Home</b> → <b>Get data</b> (kotak 1) → <b>Text/CSV</b> (kotak 2).</li></ol>
-${fig(1, '<img src="img/p12/h01.jpg" alt="Get data Text/CSV">', 'Menu Get data. Text/CSV dipakai untuk semua berkas berekstensi .csv.')}
-<ol class="sub" start="2"><li>Pilih berkasnya. Pada jendela pratinjau, pastikan <b>File Origin</b> = <i>65001: Unicode (UTF-8)</i> (kotak 1) dan <b>Delimiter</b> = <i>Comma</i> (kotak 2) agar huruf beraksen dan nama kolom tidak rusak. Klik <b>Load</b> (kotak 3).</li></ol>
-${fig(2, '<img src="img/p12/h02.jpg" alt="Pratinjau CSV">', 'Pratinjau 10 kolom: ID, Departemen, Gender, Usia, MasaKerjaTahun, Gaji, KehadiranPct, SkorKinerja, Status, AlasanKeluar. Kolom angka sudah rata kanan, artinya tipe datanya sudah benar.')}
-<ol class="sub" start="3"><li>Tabel masuk dengan nama <code>data_hr</code>. Klik kanan nama tabel di panel <b>Data</b> (kotak 1) → <b>Rename</b> (kotak 2), ubah menjadi <b>HR</b> supaya rumus DAX lebih pendek.</li></ol>
-${fig(3, '<img src="img/p12/h03.jpg" alt="Rename tabel">', 'Menu klik kanan tabel. Rename hanya mengubah nama di model, bukan nama berkas CSV.', true)}
-${tip('bila kolom <b>Gaji</b> atau <b>KehadiranPct</b> terbaca sebagai Text, buka <b>Transform data</b> dan ubah tipenya menjadi <i>Decimal Number</i>. Measure rata-rata tidak bisa dibuat di atas kolom teks.')}` },
+  { t: 'Siapkan database dari berkas .sql (10\')', b: `
+<p>Unduh <code>data_hr.sql</code> dan <code>kinerja_hr.csv</code> dari tombol di atas. Siapkan MySQL atau MariaDB (XAMPP/Laragon), lalu jalankan servernya.</p>
+<ol class="sub"><li>Buka <b>Laragon</b>, lalu klik <b>Start All</b> (kotak 1).</li></ol>
+${fig(0, '<img src="img/p12/h35.jpg" alt="Laragon Start All">', 'Laragon sebelum server dijalankan.')}
+<ol class="sub" start="2"><li>Tunggu sampai Apache dan MySQL berstatus <i>started</i> (kotak 1). MySQL harus memakai port <b>3306</b>. Klik <b>Database</b> (kotak 2) untuk membuka HeidiSQL.</li></ol>
+${fig(0, '<img src="img/p12/h36.jpg" alt="Laragon berjalan">', 'Server sudah berjalan.')}
+<ol class="sub" start="3"><li>Pada Session manager, pilih <b>Laragon.MySQL</b> (kotak 1), lalu <b>Open</b> (kotak 2). User bawaan <code>root</code> tanpa kata sandi.</li></ol>
+${fig(0, '<img src="img/p12/h37.jpg" alt="Session manager">', 'Session manager HeidiSQL.')}
+<ol class="sub" start="4"><li>Buka menu <b>File</b> (kotak 1) → <b>Run SQL file</b> (kotak 2).</li></ol>
+${fig(0, '<img src="img/p12/h38.jpg" alt="Run SQL file">', 'Run SQL file menjalankan seluruh isi skrip tanpa membukanya di editor.', true)}
+<ol class="sub" start="5"><li>Pilih <code>data_hr.sql</code>, atur <b>Encoding</b> = <i>UTF-8</i> (kotak 1), lalu <b>Open</b> (kotak 2). Log di bagian bawah HeidiSQL akan melaporkan berkas sudah dijalankan.</li></ol>
+${fig(0, '<img src="img/p12/h39.jpg" alt="Pilih berkas SQL">', 'Memilih UTF-8 menghindari peringatan deteksi encoding otomatis.')}
+<ol class="sub" start="6"><li>Tekan <b>Ctrl+T</b> untuk tab query baru, ketik query berikut (kotak 1), tekan <b>F9</b> (kotak 3). Hasilnya harus <b>245</b> Aktif dan <b>75</b> Keluar (kotak 2). Bila database <code>bi_hr</code> belum terlihat di panel kiri, tekan <b>F5</b>.</li></ol>
+<pre><code>SELECT Status, COUNT(*) AS jumlah
+FROM bi_hr.karyawan
+GROUP BY Status;</code></pre>
+${fig(0, '<img src="img/p12/h40.jpg" alt="Hasil query">', 'Data induk karyawan sudah masuk ke MySQL. Panel kiri di komputer Anda bisa berisi database lain.')}
+<p class="small">Memakai XAMPP: jalankan MySQL dari XAMPP Control Panel, buka phpMyAdmin, tab <b>Import</b> → pilih <code>data_hr.sql</code> → <b>Import</b>.</p>
+${tip('skrip ini menghapus lalu membuat ulang tabel <code>karyawan</code> di database <code>bi_hr</code>.')}` },
 
-  { t: 'Enam measure inti HR (20\')', b: `
+  { t: 'Hubungkan SQL dan CSV di Power BI (15\')', b: `
+<p><b>Pasang MySQL Connector/NET</b> (cukup sekali per komputer; lewati bila sudah terpasang). Power BI memakainya untuk berbicara dengan MySQL.</p>
+<ol class="sub"><li>Buka <code>https://dev.mysql.com/downloads/connector/net/</code>. Pilih <b>Operating System</b> = <i>Microsoft Windows</i> (kotak 1), lalu klik <b>Download</b> (kotak 2).</li></ol>
+${fig(0, '<img src="img/p12/h41.jpg" alt="Halaman unduh Connector NET">', 'Halaman unduhan resmi MySQL. Nomor versi bisa lebih baru dari yang terlihat di gambar.')}
+<ol class="sub" start="2"><li>Akun Oracle tidak wajib. Klik <b>No thanks, just start my download</b> (kotak 1).</li></ol>
+${fig(0, '<img src="img/p12/h42.jpg" alt="Unduh tanpa login">', 'Unduhan bisa dilakukan tanpa login.')}
+<ol class="sub" start="3"><li>Setelah berkas <code>.msi</code> selesai diunduh, klik <b>Open file</b> (kotak 1). Ikuti wizard pemasangan sampai <b>Finish</b>, lalu tutup dan buka ulang Power BI.</li></ol>
+${fig(0, '<img src="img/p12/h43.jpg" alt="Berkas msi terunduh">', 'Berkas pemasang Connector/NET pada daftar unduhan.', true)}
+<p><b>Hubungkan kedua sumber.</b></p>
+<ol class="sub"><li>Buka Power BI Desktop pada laporan kosong. <b>Get data → More</b>, ketik <i>mysql</i>, pilih <b>MySQL database</b> (kotak 1) → <b>Connect</b> (kotak 2).</li></ol>
+${fig(0, '<img src="img/p12/h23.jpg" alt="Get Data MySQL">', 'Konektor MySQL database pada jendela Get Data.')}
+<ol class="sub" start="2"><li>Isi Server <code>localhost</code> dan Database <code>bi_hr</code> (kotak 1), lalu <b>OK</b> (kotak 2).</li></ol>
+${fig(0, '<img src="img/p12/h24.jpg" alt="Server dan database">', 'Alamat server dan nama database yang dibuat oleh data_hr.sql.')}
+<ol class="sub" start="3"><li>Pilih tab <b>Database</b> (kotak 1), isi akun MySQL Anda (kotak 2), lalu <b>Connect</b> (kotak 3). Bawaan XAMPP/Laragon: user <code>root</code> dengan kata sandi kosong; hanya untuk latihan di komputer sendiri.</li></ol>
+${fig(0, '<img src="img/p12/h25.jpg" alt="Login database">', 'Gunakan tab Database, bukan tab Windows.')}
+<ol class="sub" start="4"><li>Centang <code>bi_hr.karyawan</code> (kotak 1), lalu klik <b>Transform Data</b> (kotak 2), bukan Load.</li></ol>
+${fig(0, '<img src="img/p12/h26.jpg" alt="Navigator tabel karyawan">', 'Data induk karyawan dari database: 7 kolom.')}
+<ol class="sub" start="5"><li>Di Power Query: <b>Home → New Source</b> (kotak 1) → <b>Text/CSV</b> (kotak 2), lalu pilih <code>kinerja_hr.csv</code>.</li></ol>
+${fig(0, '<img src="img/p12/h27.jpg" alt="New Source Text CSV">', 'Sumber kedua ditambahkan dari dalam Power Query.')}
+<ol class="sub" start="6"><li>Pastikan <b>File Origin</b> UTF-8 dan <b>Delimiter</b> Comma (kotak 1), lalu <b>OK</b> (kotak 2).</li></ol>
+${fig(0, '<img src="img/p12/h28.jpg" alt="Pratinjau kinerja_hr.csv">', 'Berkas CSV berisi kehadiran, skor kinerja, dan alasan keluar.')}
+<ol class="sub" start="7"><li>Klik query <code>bi_hr karyawan</code>, lalu <b>Home → Merge Queries</b>. Pilih <code>kinerja_hr</code> sebagai tabel kedua. Bila muncul <b>Privacy levels</b>, pilih <i>Organizational</i> untuk kedua sumber (kotak 1) → <b>Save</b> (kotak 2). Jangan mencentang <i>Ignore Privacy Levels</i>.</li></ol>
+${fig(0, '<img src="img/p12/h29.jpg" alt="Privacy levels">', 'Tingkat privasi mencegah data satu sumber terkirim ke sumber lain tanpa disadari.')}
+<ol class="sub" start="8"><li>Klik kolom <b>ID</b> pada tabel atas (kotak 1) dan tabel bawah (kotak 2). <b>Join Kind</b> = <i>Left Outer</i> (kotak 3). Pastikan keterangan menunjukkan 320 dari 320 baris cocok (kotak 4), lalu <b>OK</b>.</li></ol>
+${fig(0, '<img src="img/p12/h30.jpg" alt="Jendela Merge">', 'ID adalah kunci yang menghubungkan data SQL dengan data CSV.')}
+<ol class="sub" start="9"><li>Klik ikon panah ganda pada kolom <code>kinerja_hr</code>. Centang tiga kolom selain ID (kotak 1), hilangkan centang awalan nama (kotak 2), lalu <b>OK</b> (kotak 3).</li></ol>
+${fig(0, '<img src="img/p12/h31.jpg" alt="Expand kolom">', 'Kolom ID tidak diambil lagi karena sudah ada di tabel karyawan.', true)}
+<ol class="sub" start="10"><li>Ubah nama query <code>bi_hr karyawan</code> menjadi <b>HR</b>. Klik kanan <code>kinerja_hr</code> → hilangkan centang <b>Enable load</b> (kotak 1). Klik <b>Close &amp; Apply</b>.</li></ol>
+${fig(0, '<img src="img/p12/h32.jpg" alt="Enable load">', 'CSV tetap dipakai dalam gabungan, tetapi tidak menjadi tabel terpisah di model.', true)}
+${tip('tabel <b>HR</b> harus berisi 320 baris dan 10 kolom. Jika kurang dari 320 baris cocok, periksa apakah kolom ID yang dipilih benar. MySQL harus menyala saat Anda menekan <b>Refresh</b>. Jika Power BI meminta komponen tambahan, periksa kembali pemasangan <b>MySQL Connector/NET</b>; peringatan koneksi tidak terenkripsi boleh dilanjutkan hanya untuk server lokal.')}` },
+
+  { t: 'Enam measure inti HR (15\')', b: `
 <p>Semua angka pada dashboard berasal dari measure, bukan dari kolom mentah. Rumus lengkapnya ada di kotak <b>Measure HR</b> di bawah halaman ini.</p>
 <ol class="sub"><li>Pilih tabel <b>HR</b> di panel Data, lalu buka tab <b>Table tools</b> → <b>New measure</b>. Pita berubah menjadi <b>Measure tools</b> (kotak 1).</li>
 <li>Ketik rumus pada baris rumus (kotak 2), lalu tekan <b>Enter</b> atau klik tanda centang (kotak 3).</li></ol>
@@ -175,7 +245,7 @@ ${fig(10, '<img src="img/p12/h10.jpg" alt="Size dan position">', 'Angka ini satu
 ${fig(11, '<img src="img/p12/h11.jpg" alt="Baris KPI">', 'Baris KPI: Headcount Total 320, Karyawan Aktif 245, Attrition % 23,4%, Rata-rata Masa Kerja 3,18 tahun.')}
 ${tip('bagian <b>Properties</b> menutup kembali setiap kali Anda memilih visual lain. Buka ulang <b>General → Properties</b> sebelum mengisi Size dan Position kartu berikutnya.')}` },
 
-  { t: 'Baris demografi: usia, gender, departemen (15\')', b: `
+  { t: 'Baris demografi: usia, gender, departemen (10\')', b: `
 <ol class="sub"><li>Buat <b>Clustered column chart</b>: X-axis = <b>Kelompok Usia</b>, Y-axis = <b>Headcount Total</b>. Letakkan di Horizontal 16, Vertical 154, Height 250, Width 400.</li>
 <li>Grafik akan terurut dari batang tertinggi. Klik <b>…</b> (More options) di pojok visual → <b>Sort by</b> (kotak 1) → <b>Kelompok Usia</b> (kotak 2) → <b>Sort ascending</b> (kotak 3).</li></ol>
 ${fig(12, '<img src="img/p12/h12.jpg" alt="Sort axis">', 'Sort by column pada langkah 3 hanya menentukan urutan internal; grafik tetap perlu disuruh mengurut berdasarkan kategori, bukan berdasarkan nilai.')}
@@ -191,10 +261,15 @@ ${fig(14, '<img src="img/p12/h14.jpg" alt="Constant line">', 'Isi 0.12, bukan 12
 ${fig(15, '<img src="img/p12/h15.jpg" alt="Attrition per departemen">', 'Hasilnya: enam dari tujuh departemen berada di atas patokan 12%. Garis patokan mengubah angka menjadi penilaian — tanpa garis, pembaca tidak tahu 20% itu baik atau buruk.', true)}
 <ol class="sub" start="3"><li>Buat <b>Clustered bar chart</b>: Y-axis = <b>AlasanKeluar</b>, X-axis = measure <b>Karyawan Keluar</b> (Horizontal 450, Width 380).</li></ol>
 ${fig(16, '<img src="img/p12/h17.jpg" alt="Alasan keluar">', 'Pakai measure <i>Karyawan Keluar</i>, bukan <i>Headcount Total</i> yang difilter. Karena karyawan aktif tidak punya alasan keluar, measure ini membuat kategori kosong hilang dengan sendirinya.', true)}
-<ol class="sub" start="4"><li>Buat <b>Matrix</b>: Rows = Departemen, Columns = <b>Kelompok Masa Kerja</b>, Values = <b>Attrition %</b> (Horizontal 844, Width 414).</li>
-<li>Buka <b>Format visual → Visual → Cell elements</b> (kotak 1). Pastikan <b>Series</b> = <i>Attrition %</i> (kotak 2), lalu nyalakan <b>Background color</b> (kotak 3).</li></ol>
-${fig(17, '<img src="img/p12/h16.jpg" alt="Cell elements">', 'Cell elements mengubah matriks menjadi heatmap. Bila Series salah, warna akan mengikuti measure lain dan polanya menyesatkan.', true)}
-${fig(18, '<img src="img/p12/h18.jpg" alt="Matriks heatmap">', 'Matriks Departemen × kelompok masa kerja. Warna membuat mata langsung menemukan sel paling merah tanpa membaca semua angka.', true)}
+<ol class="sub" start="4"><li>Buat measure ambang privasi: <code>Attrition % Aman = IF ( [Headcount Total] &gt;= 5, [Attrition %] )</code> (kotak 1), lalu atur formatnya <i>Percentage</i> dengan 1 desimal (kotak 2). Sel berisi kurang dari 5 orang menjadi kosong.</li></ol>
+${fig(0, '<img src="img/p12/h33.jpg" alt="Measure Attrition Aman">', 'Measure ambang privasi beserta formatnya.')}
+<ol class="sub" start="5">
+<li>Buat <b>Matrix</b>: Rows = Departemen, Columns = <b>Kelompok Masa Kerja</b>, Values = <b>Attrition % Aman</b> (Horizontal 844, Width 414).</li>
+<li>Buka <b>Format visual → Visual → Cell elements</b>. Pastikan <b>Series</b> = <i>Attrition % Aman</i> (kotak 1), nyalakan <b>Background color</b> (kotak 2), lalu klik <b>fx</b> (kotak 3).</li></ol>
+${fig(0, '<img src="img/p12/h16.jpg" alt="Cell elements">', 'Cell elements mengubah matriks menjadi heatmap.', true)}
+<ol class="sub" start="7"><li>Pada jendela fx, atur nilai kosong menjadi <i>Don\'t format</i> (kotak 1), warna <b>Minimum</b> putih (kotak 2), warna <b>Maximum</b> merah (kotak 3), lalu <b>OK</b> (kotak 4).</li></ol>
+${fig(0, '<img src="img/p12/h34.jpg" alt="Gradasi warna">', 'Gradasi putih ke merah: makin merah, makin tinggi attrition.')}
+${fig(0, '<img src="img/p12/h18.jpg" alt="Matriks heatmap">', 'Matriks Departemen × kelompok masa kerja. Sel paling merah langsung terlihat, dan sel berisi kurang dari 5 orang dikosongkan. Sel kosong lainnya berarti tidak ada yang keluar.', true)}
 ${tip('baca baris <b>Total</b> di bawah matriks: attrition tertinggi ada pada kelompok <b>1–2 tahun (42,0%)</b>, bukan pada &lt;1 tahun (28,1%). Digabung, kelompok <b>&lt;2 tahun</b> menyumbang 45 dari 75 karyawan keluar (<b>35,7%</b> dari 126 orang). Artinya risiko terbesar justru muncul setelah masa percobaan lewat — pakai batas &lt;2 tahun, bukan &lt;1 tahun, saat menulis rekomendasi.')}` },
 
   { t: 'Judul, catatan privasi, dan simpan (5\')', b: `
@@ -202,11 +277,11 @@ ${tip('baca baris <b>Total</b> di bawah matriks: attrition tertinggi ada pada ke
 ${fig(19, '<img src="img/p12/h19.jpg" alt="Insert text box">', 'Text box dipakai untuk judul halaman. Judul tiap visual diatur terpisah lewat Format visual → General → Title.')}
 <ol class="sub" start="2"><li>Tambahkan satu text box lagi di bawah dashboard (Vertical 672, Width 1242, Height 40) berisi catatan privasi (kotak 1). Toolbar pemformatan muncul saat text box sedang disunting (kotak 2).</li></ol>
 ${fig(20, '<img src="img/p12/h20.jpg" alt="Catatan privasi">', 'Catatan privasi: dashboard tidak menampilkan nama atau ID karyawan, kelompok &lt;5 orang tidak ditampilkan, dan data bersifat fiktif.')}
-${fig(21, '<img src="img/p12/h21.jpg" alt="Dashboard HR akhir">', 'Dashboard akhir: 4 kartu KPI, 3 visual demografi, 3 visual attrition, dan catatan privasi. Klik gambar untuk memperbesar.')}
+${fig(21, '<img src="img/p12/h21.jpg" alt="Dashboard HR akhir">', 'Dashboard akhir: 4 kartu KPI, 3 visual demografi, 3 visual attrition, dan catatan privasi. Matriks memakai <i>Attrition % Aman</i>. Klik gambar untuk memperbesar.')}
 <ol class="sub" start="3"><li><b>Ctrl+S</b> → <b>More options… → Save as → Browse this device</b>. Isi nama berkas <code>P12_HRDashboard.pbix</code> (kotak 1) lalu <b>Save</b> (kotak 2).</li></ol>
-${fig(22, '<img src="img/p12/h22.jpg" alt="Simpan pbix">', 'Simpan di folder yang sama dengan data_hr.csv agar jalur data tetap ditemukan saat berkas dibuka di komputer lain.')}` },
+${fig(22, '<img src="img/p12/h22.jpg" alt="Simpan pbix">', 'Simpan di folder yang sama dengan kinerja_hr.csv agar jalur data tetap ditemukan saat berkas dibuka di komputer lain.')}` },
 
-  { t: 'Rekomendasi retensi dan refleksi (10\')', b: `
+  { t: 'Rekomendasi retensi dan refleksi (5\')', b: `
 <ol class="sub"><li>Gunakan template di bawah halaman ini untuk menyusun <b>3 rekomendasi</b>. Setiap rekomendasi harus menyebut temuan, tindakan, dan target terukur.</li>
 <li>Isi checklist untuk memastikan tidak ada langkah yang terlewat.</li>
 <li>Refleksi: data apa yang sebaiknya tidak pernah masuk ke dashboard yang dibagikan luas? Catat jawabannya di halaman kedua laporan.</li></ol>
@@ -217,12 +292,12 @@ const opts = { f: ['Attrition tinggi pada karyawan <2 tahun', 'Departemen Custom
 [['f', 'Temuan'], ['a', 'Tindakan'], ['m', 'Target terukur']].forEach(([k, l]) => BI.select('#rec', l, opts[k], rec[k], v => { rec[k] = v; rc(); }));
 function rc() { $('#rec-out').innerHTML = `<b class="t">Rekomendasi</b>Karena <b>${rec.f}</b>, kami usulkan <b>${rec.a}</b> dengan target <b>${rec.m}</b>.`; }
 rc();
-BI.checklist('#chk', ['Measure HR berfungsi (Attrition % cocok dengan hitungan manual)', 'Kelompok usia terurut benar', 'Attrition per departemen dengan garis patokan', 'Alasan keluar ditampilkan', 'Matriks masa kerja memakai gradasi warna', 'Tidak ada nama/ID individual di dashboard', 'File disimpan sebagai P12_HRDashboard.pbix', '3 rekomendasi retensi ditulis'], 'p12');
+BI.checklist('#chk', ['Data SQL dan CSV tergabung lewat ID (tabel HR: 320 baris, 10 kolom)', 'Measure HR berfungsi (Attrition % cocok dengan hitungan manual)', 'Kelompok usia terurut benar', 'Attrition per departemen dengan garis patokan', 'Alasan keluar ditampilkan', 'Matriks masa kerja memakai gradasi warna', 'Sel matriks berisi kurang dari 5 orang dikosongkan (Attrition % Aman)', 'Tidak ada nama/ID individual di dashboard', 'File disimpan sebagai P12_HRDashboard.pbix', '3 rekomendasi retensi ditulis'], 'p12');
 
 BI.quiz('#quiz', [
   { q: 'Attrition % (sederhana) =', o: ['Aktif ÷ total', 'Keluar ÷ total karyawan pada periode', 'Gaji ÷ headcount', 'Kehadiran ÷ 100'], a: 1, e: 'Proporsi karyawan yang keluar.' },
   { q: 'Mengapa kelompok <5 orang disembunyikan?', o: ['Terlalu kecil untuk grafik', 'Mencegah identifikasi individu', 'Software membatasi', 'Warna'], a: 1, e: 'Agregasi minimum melindungi privasi.' },
-  { q: 'Attrition tinggi di tahun pertama menyarankan…', o: ['Naikkan harga', 'Perbaiki onboarding & ekspektasi peran', 'Hentikan rekrutmen', 'Tidak ada tindakan'], a: 1, e: 'Intervensi pada fase awal.' },
+  { q: 'Attrition memuncak pada masa kerja 1–2 tahun. Tindakan yang paling tepat…', o: ['Naikkan harga', 'Perkuat pendampingan & jalur karier selama dua tahun pertama', 'Hentikan rekrutmen', 'Cukup onboarding di minggu pertama'], a: 1, e: 'Risiko puncak muncul setelah masa awal, jadi retensi harus mencakup dua tahun pertama.' },
   { q: 'Korelasi antara kehadiran rendah dan keluar berarti…', o: ['Absen menyebabkan keluar', 'Hubungan yang perlu diselidiki, belum tentu kausal', 'Selalu salah', 'Selalu benar'], a: 1, e: 'Korelasi ≠ kausalitas.' },
   { q: 'Pengelompokan usia ke kelompok dibuat dengan…', o: ['Slicer', 'Calculated column (SWITCH) atau binning', 'Relasi', 'Gateway'], a: 1, e: 'SWITCH(TRUE(),…) membuat kelompok.' },
   { q: 'Garis patokan 12% pada grafik berguna untuk…', o: ['Dekorasi', 'Membandingkan tiap departemen dengan acuan', 'Mengurutkan', 'Menyembunyikan data'], a: 1, e: 'Pembanding memberi makna angka.' }
